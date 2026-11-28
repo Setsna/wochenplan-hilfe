@@ -380,6 +380,11 @@
     var kopf = h('tr'); bs.kopf.forEach(function (c) { kopf.appendChild(h('th', { scope: 'col', text: c })); });
     return { el: h('div', { klasse: 'b-tabelle' }, h('table', {}, h('thead', {}, kopf), tb)), schritte: versteckt.map(function (tr) { return function () { zeig(tr); }; }) };
   };
+  // Bild aus assets/bilder/. Erscheint mit einem Schritt, darunter optional eine Bildunterschrift.
+  BAU.bild = function (bs) {
+    var fig = h('figure', { klasse: 'b-bild zu' }, h('img', { src: '../assets/bilder/' + bs.datei, alt: bs.alt, loading: 'lazy' }), bs.unter ? h('figcaption', { text: bs.unter }) : null);
+    return { el: fig, schritte: [function () { zeig(fig); }] };
+  };
   BAU.frage = function (bs) {
     var box = h('div', { klasse: 'b-frage' });
     [].concat(bs.text).forEach(function (z) { box.appendChild(h('p', { klasse: 'gross', text: z })); });

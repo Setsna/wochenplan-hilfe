@@ -57,6 +57,10 @@ ul.b-liste li { padding:10px 14px; border-radius:10px; margin-bottom:8px; backgr
 .b-frage .gross { font-size:24px; font-weight:bold; color:var(--dunkel); }
 .b-frage .hinweis { font-style:normal; }
 .b-frage .loesung { background:#DFF2E6; border-radius:8px; padding:8px 12px; font-weight:bold; color:var(--gruen); }
+.b-bild { margin:0; }
+.b-bild img { display:block; max-width:100%; height:auto; border-radius:12px; border:1px solid var(--gitter); background:#fff; }
+.b-bild figcaption { margin-top:6px; font-size:18px; color:var(--dunkel); }
+.b-bild.neu { background:transparent !important; }
 .neu { background-color:var(--feld) !important; }
 .b-tabelle tr.neu td { background:var(--feld); }
 

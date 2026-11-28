@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Maßstab und Rauminhalt üben · Woche 4</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=11">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Maßstab und Rauminhalt üben</h1>
+  <p id="kopfUnter">Mathe · Klasse 4 · Woche 4</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Maßstab und Rauminhalt üben","woche":4,"aufgaben":{"1":"M","2":"K","3":"L","4":"Z","5":"R","6":"W","7":"Z"},"themen":{"M":{"titel":"Maßstab üben","bausteine":[{"typ":"liste","zeilen":["Maßstab 1 : 100: 1 cm in der Zeichnung sind 1 m in Wirklichkeit.","Von der Zeichnung in die Wirklichkeit: mal 100.","Von der Wirklichkeit in die Zeichnung: 1 m wird 1 cm."]}],"merk":"Maßstab 1 : 100: 1 cm in der Zeichnung sind 1 m in Wirklichkeit.","probe":{"typ":"fragen","liste":[{"teile":["Maßstab 1 : 100. 9 cm in der Zeichnung sind ",{"a":"9"}," m."],"r":["9"],"tipp":"1 cm sind 1 m."},{"teile":["Maßstab 1 : 100. In Wirklichkeit 6 m. In der Zeichnung ",{"a":"6"}," cm."],"r":["600/100"],"tipp":"1 m wird 1 cm."},{"teile":["Maßstab 1 : 200. 3 cm in der Zeichnung sind ",{"a":"6"}," m."],"r":["3*2"],"tipp":"1 cm sind 2 m."}]}},"K":{"titel":"Der Grundriss vom Klassenraum","bausteine":[{"typ":"liste","zeilen":["1.  Messt Länge und Breite des Klassenraums.","2.  Maßstab 1 : 100: 1 m wird 1 cm.","3.  Zeichnet den Grundriss ins Kästchenheft.","4.  Zeichnet Tische, Schränke und Regale ein.","5.  Zeigt euren Grundriss Herrn Hahn."]}],"ohneProbe":"Das macht ihr zu zweit mit Maßband und Lineal."},"L":{"titel":"Liter und Milliliter","bausteine":[{"typ":"liste","titel":"Drei Schreibweisen","zeilen":["1,25 l","Das Komma trennt Liter und Milliliter.","1,25 l = 1 l 250 ml","1 l 250 ml = 1.250 ml","Achte auf die Einheit: l oder ml."]}],"merk":"1 l = 1.000 ml.","probe":{"typ":"einheiten","gross":"l","klein":"ml","faktor":1000,"maxGross":5,"grossName":"Liter","kleinName":"Milliliter","arten":["komma","kommaZuKlein","zuGemischt","bisGross"]}},"Z":{"titel":"Mengen für ein Rezept","bausteine":[{"typ":"liste","zeilen":["Rechne erst für 1 Glas.","Dann mal die Anzahl der Gläser.","1 l = 1.000 ml."]}],"merk":"Erst für 1 Glas, dann mal die Anzahl.","probe":{"typ":"fragen","liste":[{"teile":["Für 1 Glas 200 ml. Für 5 Gläser ",{"a":"1000"}," ml."],"r":["5*200"],"tipp":"Rechne 5 · 200 ml."},{"teile":["Für 1 Glas 150 ml. Für 30 Gläser ",{"a":"4500"}," ml."],"r":["30*150"],"tipp":"Rechne 30 · 150 ml."},{"teile":["Für 1 Glas 250 ml. Für 4 Gläser ",{"a":"1"}," l."],"r":["4*250/1000"],"tipp":"4 · 250 ml = 1.000 ml"}]}},"R":{"titel":"Rauminhalt berechnen","bausteine":[{"typ":"liste","zeilen":["Rauminhalt = Länge · Breite · Höhe","Beispiel: 4 cm lang, 3 cm breit, 2 cm hoch","4 · 3 · 2 = 24 Zentimeterwürfel"]}],"merk":"Rauminhalt = Länge · Breite · Höhe.","probe":{"typ":"fragen","liste":[{"teile":["5 cm lang, 2 cm breit, 3 cm hoch: ",{"a":"30"}," Zentimeterwürfel"],"r":["5*2*3"],"tipp":"Länge · Breite · Höhe"},{"teile":["4 cm lang, 4 cm breit, 4 cm hoch: ",{"a":"64"}," Zentimeterwürfel"],"r":["4*4*4"],"tipp":"Länge · Breite · Höhe"},{"teile":["6 cm lang, 3 cm breit, Rauminhalt 36 Würfel. Die Höhe ist ",{"a":"2"}," cm."],"r":["36/(6*3)"],"tipp":"6 · 3 = 18. 18 · ? = 36"}]}},"W":{"titel":"Gewichte wiederholen","bausteine":[{"typ":"frage","titel":"Ergänze zu 1 Kilogramm","text":["600 g + ______ g = 1 kg"],"hinweis":"1 kg = 1.000 g","loesung":"600 g + 400 g = 1.000 g = 1 kg"}],"merk":"1 kg = 1.000 g.   1 t = 1.000 kg.","probe":{"typ":"einheiten","gross":"kg","klein":"g","faktor":1000,"maxGross":5,"grossName":"Kilogramm","kleinName":"Gramm","arten":["bisGross","zuKlein","komma"]}}}};</script>
+<script src="../assets/hilfe.js?v=11"></script>
+</body>
+</html>

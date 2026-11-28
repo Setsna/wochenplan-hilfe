@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Überschlag, Nullen und Rest · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=11">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Überschlag, Nullen und Rest</h1>
+  <p id="kopfUnter">Mathe · Klasse 4 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Überschlag, Nullen und Rest","woche":2,"aufgaben":{"1":"U","2":"N","3":"R","4":"R","5":"P"},"themen":{"U":{"titel":"Erst Überschlag, dann rechnen","bausteine":[{"typ":"liste","zeilen":["Vor dem Rechnen mache ich einen Überschlag.","Ich runde so, dass ich leicht teilen kann: 350 : 7 = 50.","Dann rechne ich genau mit der Ampel.","Liegt mein Ergebnis nah am Überschlag? Dann kann es stimmen."]}],"merk":"Vor dem Rechnen mache ich einen Überschlag.","probe":{"typ":"div","rest":false,"text":"Rechne mit der Ampel. Mache vorher einen Überschlag: "}},"N":{"titel":"Nullen im Ergebnis","bausteine":[{"typ":"div","a":6150,"b":3,"ue":"6.000 : 3 = 2.000"}],"merk":"Geht die Zahl nicht, schreibe ich eine 0 ins Ergebnis.","probe":{"typ":"div","rest":false,"null":true,"von":1000,"bis":9999}},"R":{"titel":"Teilen mit Rest","bausteine":[{"typ":"div","a":325,"b":7,"ue":"350 : 7 = 50"}],"merk":"Was am Ende übrig bleibt, ist der Rest. Probe: mal, dann Rest dazu.","probe":{"typ":"div","rest":true}},"P":{"titel":"Teilen mit Rest und prüfen","bausteine":[{"typ":"liste","zeilen":["1.  Kind A teilt schriftlich mit der Ampel.","2.  Kind B macht die Probe: Ergebnis mal Teiler, dann den Rest dazu.","3.  Kommt die Zahl vom Anfang heraus? Dann stimmt es.","4.  Bei Nr. 2 tauscht ihr die Rollen.","5.  Kontrolliert am Lösungsblatt."]}],"merk":"Probe: Ergebnis mal Teiler, dann den Rest dazu.","probe":{"typ":"div","rest":true}}}};</script>
+<script src="../assets/hilfe.js?v=11"></script>
+</body>
+</html>

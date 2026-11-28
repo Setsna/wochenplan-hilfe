@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Große Zahlen in der Stellenwerttafel · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=11">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Große Zahlen in der Stellenwerttafel</h1>
+  <p id="kopfUnter">Mathe · Klasse 4 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Große Zahlen in der Stellenwerttafel","woche":1,"aufgaben":{"1":"M","2":"S","3":"F","4":"Z","5":"S","6":"M"},"themen":{"M":{"titel":"Der Millionenwürfel","bausteine":[{"typ":"frage","titel":"Der Millionenwürfel","text":["1 Million = 1.000.000","Wie viele Hunderttausenderplatten sind das?"],"hinweis":"1 M = 10 HT","loesung":"1.000.000 = 10 · 100.000. Es sind 10 Platten."}],"merk":"1 Million = 10 Hunderttausender.","probe":{"typ":"fragen","liste":[{"teile":["1 Million = ",{"a":"10"}," Hunderttausender"],"r":["1000000/100000"],"tipp":"1 M = 10 HT"},{"teile":["1 Hunderttausender = ",{"a":"10"}," Zehntausender"],"r":["100000/10000"],"tipp":"Jede Stelle ist 10-mal so viel wie die Stelle rechts daneben."},{"teile":["1 Million = ",{"a":"1000"}," Tausender"],"r":["1000000/1000"],"tipp":"Zähle die Nullen: 1.000.000 und 1.000."},{"teile":["5 Hunderttausender = ",{"a":"500000"}],"r":["5*100000"],"tipp":"1 HT = 100.000"}]}},"S":{"titel":"Zahlen in der Stellenwerttafel","bausteine":[{"typ":"liste","titel":"3 HT   5 ZT   1 T   2 H   3 Z   1 E","zeilen":["HT ZT T  |  H Z E   →   3 5 1  |  2 3 1","Nach den Tausendern kommt der Punkt.","Die Zahl heißt 351.231.","dreihunderteinundfünfzigtausendzweihunderteinunddreißig"]}],"merk":"Bei großen Zahlen steht nach je drei Stellen ein Punkt.","probe":{"typ":"fragen","liste":[{"teile":["4 HT 2 ZT 7 T 5 H 1 Z 3 E = ",{"a":"427513"}],"r":["4*100000+2*10000+7*1000+5*100+1*10+3"],"tipp":"Schreibe jede Ziffer an ihre Stelle. Setze nach den Tausendern einen Punkt."},{"teile":["1 HT 6 ZT 9 T 2 H 8 Z 4 E = ",{"a":"169284"}],"r":["100000+6*10000+9*1000+2*100+8*10+4"],"tipp":"Schreibe jede Ziffer an ihre Stelle."},{"teile":["7 ZT 3 T 4 H 6 Z 1 E = ",{"a":"73461"}],"r":["7*10000+3*1000+4*100+6*10+1"],"tipp":"Hier gibt es keine Hunderttausender."}]}},"F":{"titel":"Fehlt eine Stelle?","bausteine":[{"typ":"liste","titel":"4 HT   9 T","zeilen":["Keine ZT, keine H, keine Z, keine E.","Fehlt eine Stelle, schreibe ich eine 0.","HT ZT T  |  H Z E   →   4 0 9  |  0 0 0","Die Zahl heißt 409.000."]},{"typ":"liste","titel":"Schreibt und lest vor","zeilen":["1.  Jedes Kind schreibt die Zahlen in seine Stellenwerttafel.","2.  Kind A liest eine Zahl vor.","3.  Kind B hört zu und prüft.","4.  Dann wechselt ihr.","5.  Kontrolliert am Lösungsblatt."]}],"merk":"Fehlt eine Stelle, schreibe ich eine 0.","probe":{"typ":"fragen","liste":[{"teile":["6 HT 3 T = ",{"a":"603000"}],"r":["6*100000+3*1000"],"tipp":"Fehlt eine Stelle, schreibe eine 0."},{"teile":["2 ZT 5 H 4 E = ",{"a":"20504"}],"r":["2*10000+5*100+4"],"tipp":"Fehlt eine Stelle, schreibe eine 0."},{"teile":["9 HT 1 Z = ",{"a":"900010"}],"r":["9*100000+10"],"tipp":"Fehlt eine Stelle, schreibe eine 0."},{"teile":["5 HT 8 ZT 7 E = ",{"a":"580007"}],"r":["5*100000+8*10000+7"],"tipp":"Fehlt eine Stelle, schreibe eine 0."}]}},"Z":{"titel":"Zahlen aus Zahlenkarten","bausteine":[{"typ":"liste","titel":"Zahlenkarten","zeilen":["Die Karten 80.000, 5.000 und 300 liegen übereinander.","Ich schreibe jede Karte einzeln auf.","80.000 + 5.000 + 300","= 85.300"]}],"merk":"Ich schreibe jede Karte einzeln auf und addiere.","probe":{"typ":"fragen","liste":[{"teile":["70.000 + 4.000 + 600 = ",{"a":"74600"}],"r":["70000+4000+600"],"tipp":"Lege die Karten in Gedanken übereinander."},{"teile":["300.000 + 20.000 + 50 = ",{"a":"320050"}],"r":["300000+20000+50"],"tipp":"Fehlt eine Stelle, schreibe eine 0."},{"teile":["50.000 + 800 + 9 = ",{"a":"50809"}],"r":["50000+800+9"],"tipp":"Fehlt eine Stelle, schreibe eine 0."}]}}}};</script>
+<script src="../assets/hilfe.js?v=11"></script>
+</body>
+</html>

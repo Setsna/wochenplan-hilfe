@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Flächeninhalt und Umfang · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=11">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Flächeninhalt und Umfang</h1>
+  <p id="kopfUnter">Mathe · Klasse 4 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Flächeninhalt und Umfang","woche":1,"aufgaben":{"1":"F","2":"F","3":"G","4":"F","5":"R","6":"F","7":"V7"},"themen":{"F":{"titel":"Flächeninhalt und Umfang","bausteine":[{"typ":"frage","titel":"Der Käfer läuft herum","text":["Ein Rechteck ist 6 cm lang und 4 cm breit."],"hinweis":"Wie groß ist der Flächeninhalt? Wie weit läuft der Käfer rundherum?","loesung":"6 · 4 = 24 cm².  Umfang: 6 + 4 + 6 + 4 = 20 cm."},{"typ":"liste","titel":"Rechtecke berechnen","zeilen":["Ein Rechteck: 5 cm lang, 3 cm breit","Flächeninhalt = Länge · Breite","5 · 3 = 15 cm²","Umfang = alle Seiten addieren","5 + 3 + 5 + 3 = 16 cm"]},{"typ":"karten","titel":"Quadratzentimeter und Quadratmeter","karten":[["1 cm²",["Quadrat mit 1 cm Seitenlänge","für kleine Flächen: Heft, Buch"]],["1 m²",["Quadrat mit 1 m Seitenlänge","für große Flächen: Zimmer, Turnhalle"]]]}],"merk":"Rechteck: Flächeninhalt = Länge · Breite. Der Umfang ist die Summe aller Seitenlängen.","probe":{"typ":"fragen","liste":[{"teile":["Rechteck 7 cm lang, 3 cm breit. Flächeninhalt ",{"a":"21"}," cm², Umfang ",{"a":"20"}," cm"],"r":["7*3","7+3+7+3"],"tipp":"Flächeninhalt: Länge · Breite. Umfang: alle vier Seiten addieren."},{"teile":["Rechteck 8 cm lang, 5 cm breit. Flächeninhalt ",{"a":"40"}," cm², Umfang ",{"a":"26"}," cm"],"r":["8*5","8+5+8+5"],"tipp":"Flächeninhalt: Länge · Breite. Umfang: alle vier Seiten addieren."},{"teile":["Quadrat mit 6 cm Seitenlänge. Flächeninhalt ",{"a":"36"}," cm², Umfang ",{"a":"24"}," cm"],"r":["6*6","4*6"],"tipp":"Beim Quadrat sind alle Seiten gleich lang."},{"teile":["Zimmer 5 m lang, 4 m breit. Flächeninhalt ",{"a":"20"}," m², Umfang ",{"a":"18"}," m"],"r":["5*4","5+4+5+4"],"tipp":"Große Flächen misst du in m²."}]}},"G":{"titel":"Gleicher Flächeninhalt, anderer Umfang","bausteine":[{"typ":"liste","zeilen":["Gleicher Flächeninhalt heißt nicht gleicher Umfang.","Rechteck 6 cm · 2 cm: 12 cm², Umfang 16 cm","Rechteck 4 cm · 3 cm: 12 cm², Umfang 14 cm"]}],"merk":"Gleicher Flächeninhalt heißt nicht gleicher Umfang.","probe":{"typ":"fragen","liste":[{"teile":["Zwei Rechtecke mit 24 cm²: 8 cm · 3 cm hat den Umfang ",{"a":"22"}," cm, 6 cm · 4 cm hat den Umfang ",{"a":"20"}," cm."],"r":["2*(8+3)","2*(6+4)"],"tipp":"Addiere alle vier Seiten."},{"teile":["Zwei Rechtecke mit 18 cm²: 9 cm · 2 cm hat den Umfang ",{"a":"22"}," cm, 6 cm · 3 cm hat den Umfang ",{"a":"18"}," cm."],"r":["2*(9+2)","2*(6+3)"],"tipp":"Addiere alle vier Seiten."}]}},"R":{"titel":"Robins Zimmer","bausteine":[{"typ":"liste","zeilen":["1.  Robins Zimmer hat 16 m².","2.  Sucht Länge und Breite: Länge · Breite = 16.","3.  Zeichnet zu jeder Form eine Skizze.","4.  Welche Form ist ein gutes Zimmer?","5.  Kontrolliert euch gegenseitig und am Lösungsblatt."]}],"merk":"Länge · Breite = Flächeninhalt.","probe":{"typ":"fragen","liste":[{"teile":["16 m², Länge 8 m. Die Breite ist ",{"a":"2"}," m."],"r":["16/8"],"tipp":"8 · ? = 16"},{"teile":["16 m², Länge 4 m. Die Breite ist ",{"a":"4"}," m."],"r":["16/4"],"tipp":"4 · ? = 16"},{"teile":["24 m², Länge 6 m. Die Breite ist ",{"a":"4"}," m."],"r":["24/6"],"tipp":"6 · ? = 24"}]}},"V7":{"titel":"Welche Seite?","text":"Welche Aufgabe steht in deinem Plan?","verweis":[{"thema":"F","knopf":"S. 74 Nr. 3"},{"thema":"G","knopf":"S. 74 Nr. 5"}]}}};</script>
+<script src="../assets/hilfe.js?v=11"></script>
+</body>
+</html>

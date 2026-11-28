@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Grundriss und Maßstab · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=11">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Grundriss und Maßstab</h1>
+  <p id="kopfUnter">Mathe · Klasse 4 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Grundriss und Maßstab","woche":2,"aufgaben":{"1":"G","2":"M","3":"M","4":"S","5":"G"},"themen":{"G":{"titel":"Grundriss im Maßstab 1 : 200","bausteine":[{"typ":"liste","titel":"Der Grundriss im Maßstab 1 : 200","zeilen":["1 cm im Grundriss = 200 cm = 2 m in Wirklichkeit","Hausmeister: 3 cm lang","3 · 2 m = 6 m","1,5 cm breit","2 m + 1 m = 3 m"]},{"typ":"liste","titel":"Den Grundriss messen","zeilen":["1.  Legt die Tabelle im Rechenheft an.","2.  Messt jeden Raum innen: Länge und Breite.","3.  Rechnet um: 1 cm sind 2 m.","4.  Vergleicht eure Zahlen.","5.  Kontrolliert am Lösungsblatt."]}],"merk":"1 : 200 heißt: 1 cm in der Zeichnung sind 200 cm = 2 m in Wirklichkeit.","probe":{"typ":"fragen","liste":[{"teile":["Maßstab 1 : 200. 4 cm im Grundriss sind ",{"a":"8"}," m."],"r":["4*2"],"tipp":"1 cm sind 2 m."},{"teile":["Maßstab 1 : 200. 2,5 cm im Grundriss sind ",{"a":"5"}," m."],"r":["2.5*2"],"tipp":"1 cm sind 2 m. Ein halber cm ist 1 m."},{"teile":["Maßstab 1 : 200. In Wirklichkeit 10 m. Im Grundriss sind das ",{"a":"5"}," cm."],"r":["10/2"],"tipp":"Rückwärts: Wie oft passen 2 m in 10 m?"}]}},"M":{"titel":"Maßstab 1 : 100","bausteine":[{"typ":"frage","titel":"Maßstab 1 : 100","text":["In der Zeichnung: 20 cm","Wie lang ist das in Wirklichkeit?"],"hinweis":"1 : 100 heißt: 1 cm in der Zeichnung sind 100 cm in Wirklichkeit.","loesung":"20 cm · 100 = 2.000 cm = 20 m"}],"merk":"1 : 100 heißt: 1 cm in der Zeichnung sind 100 cm = 1 m in Wirklichkeit.","probe":{"typ":"fragen","liste":[{"teile":["Maßstab 1 : 100. 7 cm in der Zeichnung sind ",{"a":"7"}," m."],"r":["7*100/100"],"tipp":"1 cm sind 1 m."},{"teile":["Maßstab 1 : 100. 12 cm in der Zeichnung sind ",{"a":"1200"}," cm."],"r":["12*100"],"tipp":"Rechne mal 100."},{"teile":["Maßstab 1 : 100. In Wirklichkeit 5 m. In der Zeichnung sind das ",{"a":"5"}," cm."],"r":["500/100"],"tipp":"Rückwärts: 1 m wird 1 cm."}]}},"S":{"titel":"Strecken auf dem Stadtplan","bausteine":[{"typ":"tabelle","titel":"1 cm auf der Karte sind 200 m","kopf":["Karte","Wirklichkeit"],"fest":1,"zeilen":[["1 cm","200 m"],["2 cm","400 m"],["5 cm","1.000 m = 1 km"]]}],"merk":"Lege eine Tabelle an. Jeder Zentimeter sind 200 m.","probe":{"typ":"fragen","liste":[{"teile":["1 cm sind 200 m. 3 cm auf der Karte sind ",{"a":"600"}," m."],"r":["3*200"],"tipp":"Rechne 3 · 200 m."},{"teile":["1 cm sind 200 m. 8 cm auf der Karte sind ",{"a":"1600"}," m."],"r":["8*200"],"tipp":"Rechne 8 · 200 m."},{"teile":["1 cm sind 200 m. 1 km sind auf der Karte ",{"a":"5"}," cm."],"r":["1000/200"],"tipp":"Wie oft passen 200 m in 1.000 m?"}]}}}};</script>
+<script src="../assets/hilfe.js?v=11"></script>
+</body>
+</html>

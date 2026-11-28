@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Schriftlich rechnen und Zehnerzahlen · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=11">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Schriftlich rechnen und Zehnerzahlen</h1>
+  <p id="kopfUnter">Mathe · Klasse 4 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Schriftlich rechnen und Zehnerzahlen","woche":2,"aufgaben":{"1":"A","2":"S","3":"Z","4":"Z","5":"Z","6":"H","7":"D"},"themen":{"A":{"titel":"Schriftlich addieren","bausteine":[{"typ":"rechnung","z":[328,586],"schritte":["Einer, von unten nach oben: 6 + 8 = 14. Schreibe 4, übertrage 1.","Zehner: 1 + 8 + 2 = 11. Schreibe 1, übertrage 1.","Hunderter: 1 + 5 + 3 = 9."]}],"merk":"Ich rechne schriftlich von unten nach oben und denke an den Übertrag.","probe":{"typ":"plus","ue":[1,1]}},"S":{"titel":"Schriftlich subtrahieren","bausteine":[{"typ":"minus","a":980,"b":725,"schritte":["Einer, von unten nach oben: 5 plus wie viel ist 10? 5. Schreibe 5, übertrage 1.","Zehner: 1 + 2 = 3. 3 plus wie viel ist 8? 5.","Hunderter: 7 plus wie viel ist 9? 2."]}],"merk":"Ich rechne schriftlich von unten nach oben und denke an den Übertrag.","probe":{"typ":"minus","stellenB":3,"ue":[1,0],"nicht":[980,725]}},"Z":{"titel":"Mal und geteilt mit Zehnerzahlen","bausteine":[{"typ":"karten","titel":"Mal und geteilt mit Zehnerzahlen","karten":[["Mal",["6 · 8 = 48","60 · 8 = 480","6 · 80 = 480"]],["Geteilt",["56 : 8 = 7","560 : 80 = 7","560 : 8 = 70"]]]},{"typ":"liste","titel":"Partnerrechnen mit Zehnerzahlen","zeilen":["1.  Kind A rechnet die Malaufgabe.","2.  Kind B rechnet die Umkehraufgabe.","3.  Tragt beide Ergebnisse ein.","4.  Bei Nr. 2 tauscht ihr die Rollen.","5.  Kontrolliert am Lösungsblatt."]}],"merk":"Bei Zehnerzahlen decke ich die Nullen ab und hänge sie wieder an.","probe":{"typ":"rechnen","op":"·","a":[2,9],"b":[20,90,10],"text":"Mit Zehnerzahlen: ","tipp":"Decke die Null ab, rechne das Einmaleins, hänge die Null wieder an."}},"H":{"titel":"Halbschriftlich multiplizieren","bausteine":[{"typ":"liste","titel":"3 · 64","zeilen":["Zerlegen: 64 = 60 + 4","3 · 60 = 180","3 · 4 = 12","180 + 12 = 192"]}],"merk":"Halbschriftlich: Ich zerlege die große Zahl in Teile.","probe":{"typ":"rechnen","op":"·","a":[12,98],"b":[2,9],"text":"Rechne halbschriftlich: ","tipp":"Zerlege die große Zahl in Zehner und Einer.","weg":["Zerlege {a} in Zehner und Einer.","Multipliziere jeden Teil mit {b} und addiere.","{a} · {b} = {e}"]}},"D":{"titel":"Halbschriftlich dividieren","bausteine":[{"typ":"halb","titel":"192 : 3","a":192,"b":3,"teile":[180,12]}],"merk":"Halbschriftlich: Ich zerlege die große Zahl in Teile, die ich leicht teilen kann.","probe":{"typ":"halb"}}}};</script>
+<script src="../assets/hilfe.js?v=11"></script>
+</body>
+</html>

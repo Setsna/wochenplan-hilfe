@@ -67,7 +67,7 @@
       schritte.push({ i: i, text: NAMEN[i] + ': ' + vor + t, ziffer: ziffer, ueb: ueb });
     }
     var erg = Number(schritte.map(function (x) { return x.ziffer === '' ? 0 : x.ziffer; }).reverse().join(''));
-    if (ein || b > a || a > 9999 || erg !== a - b) throw new Error('minus geht nicht auf: ' + a + ' − ' + b);
+    if (ein || b > a || a > 9999999 || erg !== a - b) throw new Error('minus geht nicht auf: ' + a + ' − ' + b);
     return { schritte: schritte, erg: erg, stellen: n };
   }
 
@@ -109,12 +109,14 @@
       return { art: 'luecken', teile: [nb + ' ' + K + ' + ', { a: String(F - nb) }, ' ' + K + ' = 1 ' + G], tipp: regel + '. Erst bis zum nächsten Hunderter, dann weiter.',
         weg: [{ typ: 'liste', zeilen: [regel, nb + ' ' + K + ' + ' + (F - nb) + ' ' + K + ' = ' + F + ' ' + K + ' = 1 ' + G] }] }; }
     if (art === 'zuKlein') return { art: 'luecken', teile: [g + ' ' + G + ' ' + k + ' ' + K + ' = ', { a: String(n) }, ' ' + K], tipp: regel,
-      weg: [{ typ: 'liste', zeilen: [regel, g + ' ' + G + ' = ' + g * F + ' ' + K, g * F + ' ' + K + ' + ' + k + ' ' + K + ' = ' + n + ' ' + K] }] };
-    if (art === 'zuGemischt') return { art: 'luecken', teile: [n + ' ' + K + ' = ', { a: String(g) }, ' ' + G + ' ', { a: String(k) }, ' ' + K], tipp: regel,
-      weg: [{ typ: 'liste', zeilen: [regel, n + ' ' + K + ' = ' + g * F + ' ' + K + ' + ' + k + ' ' + K, n + ' ' + K + ' = ' + g + ' ' + G + ' ' + k + ' ' + K] }] };
-    if (F !== 100) throw new Error('Komma nur mit Faktor 100');
-    var komma = g + ',' + zwei(k), wegK = ['Vor dem Komma stehen die ' + p.grossName + '.', 'Nach dem Komma stehen immer zwei Stellen: die ' + p.kleinName + '.', g + ' ' + G + ' ' + k + ' ' + K + ' = ' + komma + ' ' + G + ' = ' + n + ' ' + K];
-    if (art === 'komma') return { art: 'luecken', teile: [g + ' ' + G + ' ' + k + ' ' + K + ' = ', { a: komma }, ' ' + G], tipp: 'Nach dem Komma stehen immer zwei Stellen.', weg: [{ typ: 'liste', zeilen: wegK }] };
+      weg: [{ typ: 'liste', zeilen: [regel, g + ' ' + G + ' = ' + pu(g * F) + ' ' + K, pu(g * F) + ' ' + K + ' + ' + k + ' ' + K + ' = ' + pu(n) + ' ' + K] }] };
+    if (art === 'zuGemischt') return { art: 'luecken', teile: [pu(n) + ' ' + K + ' = ', { a: String(g) }, ' ' + G + ' ', { a: String(k) }, ' ' + K], tipp: regel,
+      weg: [{ typ: 'liste', zeilen: [regel, pu(n) + ' ' + K + ' = ' + pu(g * F) + ' ' + K + ' + ' + k + ' ' + K, pu(n) + ' ' + K + ' = ' + g + ' ' + G + ' ' + k + ' ' + K] }] };
+    if (F !== 100 && F !== 1000) throw new Error('Komma nur mit Faktor 100 oder 1000');
+    var st3 = F === 1000 ? 3 : 2, ks = String(k); while (ks.length < st3) ks = '0' + ks;
+    var komma = g + ',' + ks, wort = st3 === 3 ? 'drei' : 'zwei';
+    var wegK = ['Vor dem Komma stehen die ' + p.grossName + '.', 'Nach dem Komma stehen immer ' + wort + ' Stellen: die ' + p.kleinName + '.', g + ' ' + G + ' ' + k + ' ' + K + ' = ' + komma + ' ' + G + ' = ' + pu(n) + ' ' + K];
+    if (art === 'komma') return { art: 'luecken', teile: [g + ' ' + G + ' ' + k + ' ' + K + ' = ', { a: komma }, ' ' + G], tipp: 'Nach dem Komma stehen immer ' + wort + ' Stellen.', weg: [{ typ: 'liste', zeilen: wegK }] };
     if (art === 'kommaZuKlein') return { art: 'luecken', teile: [komma + ' ' + G + ' = ', { a: String(n) }, ' ' + K], tipp: regel, weg: [{ typ: 'liste', zeilen: wegK }] };
     throw new Error('unbekannte Art: ' + art);
   }
@@ -135,10 +137,19 @@
       }
       throw new Error('keine Minusaufgabe gefunden');
     }
+    if (p.typ === 'div' && p.cent) {                                            // 9,36 € : 4
+      for (i = 0; i < 20000; i++) {
+        b = ri(rnd, 2, 9); q = ri(rnd, 21, 499); a = q * b; if (a > 9999 || q % 10 === 0) continue;
+        var ec = function (c) { var s = String(c); while (s.length < 3) s = '0' + s; return pu(Number(s.slice(0, -2))) + ',' + s.slice(-2); };
+        return { art: 'luecken', teile: ['Rechne: ' + ec(a) + ' € : ' + b + ' = ', { a: ec(q) }, ' €'], tipp: 'Rechne in Cent: ' + ec(a) + ' € = ' + a + ' ct.',
+          weg: [{ typ: 'liste', zeilen: ['In Cent umrechnen: ' + ec(a) + ' € = ' + a + ' ct', 'Mit der Ampel teilen: ' + a + ' ct : ' + b + ' = ' + q + ' ct', 'Zurück in Euro: ' + q + ' ct = ' + ec(q) + ' €'] }, { typ: 'div', a: a, b: b }] };
+      }
+    }
     if (p.typ === 'div') {
       for (i = 0; i < 20000; i++) {
-        b = ri(rnd, 2, 9); a = ri(rnd, 100, 999); q = Math.floor(a / b);
+        b = ri(rnd, 2, 9); a = ri(rnd, p.von || 100, p.bis || 999); q = Math.floor(a / b);
         if (!!(a % b) !== !!p.rest || q < 12) continue;
+        if (p.null && String(q).indexOf('0') < 0) continue;
         var t = [p.text || 'Rechne im Heft mit der Ampel: ', a + ' : ' + b + ' = ', { a: String(q) }];
         if (p.rest) t.push(' R ', { a: String(a % b) });
         return { art: 'luecken', teile: t, tipp: '1. Teilen · 2. Mal und minus · 3. Runterholen', weg: [{ typ: 'div', a: a, b: b }] };
@@ -159,6 +170,15 @@
         if (u[0] === p.ue[0] && u[1] === p.ue[1]) return { art: 'plus', z: [a, b] };
       }
       throw new Error('keine Plusaufgabe gefunden');
+    }
+    if (p.typ === 'mal' && p.zweistellig) {                                    // 176 · 23: zweistelliger Faktor
+      for (i = 0; i < 20000; i++) { a = ri(rnd, 112, 987); b = ri(rnd, 12, 98); if (b % 10 === 0 || a % 10 === 0) continue;
+        return { art: 'luecken', teile: ['Rechne schriftlich im Heft: ' + a + ' · ' + b + ' = ', { a: String(a * b) }], tipp: 'Für jede Stelle eine Zeile. Die Null bei den Zehnern nicht vergessen. Am Ende addieren.', weg: [{ typ: 'mal', a: a, b: b }] }; }
+    }
+    if (p.typ === 'mal' && p.cent) {                                            // 0,79 € · 4
+      for (i = 0; i < 20000; i++) { a = ri(rnd, 11, 499); b = ri(rnd, 2, 9); if (a % 10 === 0) continue;
+        var eu = function (c) { var s = String(c); while (s.length < 3) s = '0' + s; return pu(Number(s.slice(0, -2))) + ',' + s.slice(-2); };
+        return { art: 'luecken', teile: ['Rechne: ' + eu(a) + ' € · ' + b + ' = ', { a: eu(a * b) }, ' €'], tipp: 'Rechne erst ohne Komma. Das Komma steht vor den letzten zwei Ziffern.', weg: [{ typ: 'mal', a: a, b: b, cent: true }] }; }
     }
     if (p.typ === 'mal') {
       var kz = p.nullen || 0, z1;
@@ -226,6 +246,13 @@
           tipp: lop === '−' ? 'Die Plusaufgabe hilft dir: unten plus Ergebnis gleich oben.' : 'Rechne Spalte für Spalte von unten nach oben und achte auf den Übertrag.',
           weg: [lop === '−' ? { typ: 'minus', a: a, b: b } : { typ: 'rechnung', z: [a, b] }] };
       }
+    }
+    // Quersumme und Teilbarkeit durch 3 oder 9
+    if (p.typ === 'quersumme') {
+      a = ri(rnd, 102, 9999); var qs = String(a).split('').reduce(function (x, y) { return x + Number(y); }, 0), tz = p.durch || wahl(rnd, [3, 9]);
+      return { art: 'luecken', teile: ['Die Quersumme von ' + pu(a) + ' ist ', { a: String(qs) }, '. Ist ' + pu(a) + ' durch ' + tz + ' teilbar? Schreibe ja oder nein: ', { a: qs % tz ? 'nein' : 'ja' }],
+        tipp: 'Addiere alle Ziffern. Ist die Quersumme durch ' + tz + ' teilbar, ist es auch die Zahl.',
+        weg: [{ typ: 'liste', zeilen: [String(a).split('').join(' + ') + ' = ' + qs, qs % tz ? qs + ' ist nicht durch ' + tz + ' teilbar. Also ist ' + pu(a) + ' nicht durch ' + tz + ' teilbar.' : qs + ' ist durch ' + tz + ' teilbar. Also ist auch ' + pu(a) + ' durch ' + tz + ' teilbar.'] }] };
     }
     // Probe zur Minusaufgabe: Stimmt das Ergebnis?
     if (p.typ === 'minusprobe') {
@@ -371,7 +398,7 @@
   function minusRaster(a, b, eingabe) {
     var n = Math.max(3, String(a).length), g = h('div', { klasse: 'raster', style: 'grid-template-columns:44px repeat(' + n + ',64px)' });
     var z = function (x) { var t = x === '' ? '' : String(x); while (t.length < n) t = ' ' + t; return t.split('').map(function (c) { return c.trim(); }); };
-    var kopf = ['T', 'H', 'Z', 'E'].slice(4 - n);
+    var kopf = KURZ.slice(0, n).reverse();
     function zeile(kl, vorn, inhalt) {
       g.appendChild(h('div', { klasse: 'rand ' + kl, text: vorn }));
       inhalt.forEach(function (t, i) { var d = h('div', { klasse: kl, 'data-z': i }); if (typeof t === 'string') d.textContent = t; else d.appendChild(t); g.appendChild(d); });
@@ -397,13 +424,14 @@
       t.split('').forEach(function (c, i) { g.querySelector('.zb[data-z="' + i + '"]').textContent = c.trim(); });
       sag('Schreibe die Zahlen untereinander: Einer unter Einer, Zehner unter Zehner.');
     });
-    r.schritte.forEach(function (s) { schritte.push(function () {
+    r.schritte.forEach(function (s, nr) { schritte.push(function () {
       aus(); ['za', 'zb', 'zs'].forEach(function (k) { g.zelle(k, s.i).classList.add('aktiv'); });
       g.zelle('zs', s.i).textContent = s.ziffer;
       if (s.ueb) { g.zelle('z10', s.i).textContent = '10'; g.zelle('zue', s.i + 1).textContent = '1'; }
-      sag(s.text);
+      sag(bs.schritte && bs.schritte[nr] ? bs.schritte[nr] : s.text);   // eigene Sprechweise der Folie (z. B. Klasse 4)
     }); });
-    return { el: h('div', {}, h('p', { text: 'Wir rechnen ' + bs.a + ' − ' + bs.b + '.' }), box), schritte: schritte };
+    (bs.schritte_plus || []).forEach(function (t) { schritte.push(function () { aus(); sag(t); }); });
+    return { el: h('div', {}, h('p', { text: 'Wir rechnen ' + pu(bs.a) + ' − ' + pu(bs.b) + '.' }), box), schritte: schritte };
   };
   // Rechenraster Plus: Summanden, Übertragzeile, Ergebnis. eingabe = true: Ergebnisfelder zum Eintippen
   function plusRaster(z, eingabe) {
@@ -504,7 +532,8 @@
       row += 2;
     });
     var ampel = h('p', { klasse: 'ampel' }, h('span', { klasse: 'gruen', text: '1. Teilen' }), ' · ', h('span', { klasse: 'orange', text: '2. Mal und minus' }), ' · ', h('span', { klasse: 'rot', text: '3. Runterholen' }));
-    return { el: h('div', {}, h('p', { text: 'Wir rechnen ' + bs.a + ' : ' + bs.b + '.' }), ampel, h('div', { klasse: 'reihe' }, g, ol)), schritte: schritte };
+    var ue = bs.ue ? h('p', { klasse: 'merk', text: 'Erst der Überschlag: ' + bs.ue }) : null;
+    return { el: h('div', {}, h('p', { text: 'Wir rechnen ' + pu(bs.a) + ' : ' + bs.b + '.' }), ue, ampel, h('div', { klasse: 'reihe' }, g, ol)), schritte: schritte };
   };
 
   // ---------- Erklärung eines Themas: alle Bausteine, Schritt für Schritt ----------
@@ -568,6 +597,10 @@
   }
   function zeigWeg() {
     var bausteine = probe.art === 'minus' ? [{ typ: 'minus', a: probe.a, b: probe.b, schreiben: probe.schreiben }] : probe.art === 'plus' ? [{ typ: 'rechnung', z: probe.z }] : probe.weg;
+    if (!bausteine || !bausteine.length) {                                     // kein eigener Weg: Tipp und richtige Lösung zeigen
+      var loes = probe.teile.map(function (t) { return typeof t === 'string' ? t : t.a; }).join('');
+      bausteine = [{ typ: 'liste', zeilen: (probe.tipp ? ['Tipp: ' + probe.tipp] : []).concat(['So ist es richtig: ' + loes]) }];
+    }
     $('titel').textContent = 'So geht deine Aufgabe';
     erklaere(bausteine, ''); $('titel').scrollIntoView({ behavior: 'smooth' });
   }

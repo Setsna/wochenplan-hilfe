@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Zeitleisten und Sekunden · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=11">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Zeitleisten und Sekunden</h1>
+  <p id="kopfUnter">Mathe · Klasse 4 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Zeitleisten und Sekunden","woche":1,"aufgaben":{"1":"L","2":"S","3":"M","4":"U","5":"R","6":"V6"},"themen":{"L":{"titel":"Eine Zeitleiste lesen","bausteine":[{"typ":"liste","zeilen":["1.  Welcher Zeitraum? 0 bis 10 Jahre","2.  Wofür steht ein Strich? 1 Monat","3.  A: Furkan ist 1 Jahr 2 Monate alt.","4.  Geburt: Februar 2010","5.  A: Februar 2010 + 1 Jahr 2 Monate = April 2011"]}],"merk":"Bei einer Zeitleiste frage ich: Welcher Zeitraum? Wofür steht ein Strich?","probe":{"typ":"fragen","liste":[{"teile":["Geboren im März 2012. 2 Jahre 3 Monate später ist es ",{"a":"Juni 2014"}],"r":["'Juni 2014'"],"tipp":"Erst die Jahre dazu, dann die Monate.","weg":["März 2012 + 2 Jahre = März 2014","März 2014 + 3 Monate = Juni 2014"]},{"teile":["Geboren im Oktober 2015. 1 Jahr 4 Monate später ist es ",{"a":"Februar 2017"}],"r":["'Februar 2017'"],"tipp":"Nach Dezember beginnt ein neues Jahr.","weg":["Oktober 2015 + 1 Jahr = Oktober 2016","Oktober 2016 + 4 Monate = Februar 2017"]},{"teile":["Von 2009 bis 2021 sind es ",{"a":"12"}," Jahre."],"r":["2021-2009"],"tipp":"Rechne 2021 − 2009."}]}},"S":{"titel":"Sekunden, Minuten, Stunden","bausteine":[{"typ":"frage","titel":"Wie viele Sekunden hat eine Stunde?","text":["1 min = 60 s","1 h = 60 min"],"hinweis":"Wie viele Sekunden hat eine Stunde?","loesung":"1 h = 60 · 60 s = 3.600 s"}],"merk":"1 min = 60 s, 1 h = 3.600 s","probe":{"typ":"rechnen","op":"·","a":[2,9],"b":[3600,3600],"text":"Stunden mal 3.600 s: ","tipp":"1 h = 3.600 s","weg":["{a} h = {a} · 3.600 s = {e} s"]}},"M":{"titel":"Erst schätzen, dann messen","bausteine":[{"typ":"liste","zeilen":["1.  Holt ein iPad mit Stoppuhr.","2.  Beide schätzen zuerst: Wie lange dauert es?","3.  Ein Kind macht es, das andere misst.","4.  Schreibt beide Zeiten in Sekunden auf.","5.  Kontrolliert euch gegenseitig."]}],"ohneProbe":"Das macht ihr zu zweit mit der Stoppuhr."},"U":{"titel":"Uhren mit Sekunden ablesen","bausteine":[{"typ":"frage","titel":"Wie viele Sekunden sind vergangen?","text":["vorher: 10:15 Uhr 0 s","nachher: 10:15 Uhr 20 s"],"hinweis":"Schau auf den roten Sekundenzeiger.","loesung":"20 s sind vergangen."}],"merk":"Zeitspannen rechne ich in Schritten.","probe":{"typ":"fragen","liste":[{"teile":["vorher 9:30 Uhr 15 s, nachher 9:30 Uhr 50 s. Vergangen sind ",{"a":"35"}," s."],"r":["50-15"],"tipp":"Rechne 50 s − 15 s."},{"teile":["vorher 8:12 Uhr 40 s, nachher 8:13 Uhr 10 s. Vergangen sind ",{"a":"30"}," s."],"r":["60-40+10"],"tipp":"Erst bis zur vollen Minute: 20 s. Dann noch 10 s.","weg":["8:12 Uhr 40 s → 8:13 Uhr: 20 s","8:13 Uhr → 8:13 Uhr 10 s: 10 s","20 s + 10 s = 30 s"]},{"teile":["vorher 11:05 Uhr 25 s, nachher 11:06 Uhr 25 s. Vergangen sind ",{"a":"60"}," s."],"r":["60"],"tipp":"Genau eine Minute später."}]}},"R":{"titel":"Der 400-m-Lauf","bausteine":[{"typ":"liste","zeilen":["Mirko: 2 min 7 s","langsamer heißt: mehr Sekunden (+)","schneller heißt: weniger Sekunden (−)","eine halbe Minute = 30 s","Jannik: 2 min 7 s + 12 s = 2 min 19 s"]}],"merk":"Langsamer: plus. Schneller: minus.","probe":{"typ":"fragen","liste":[{"teile":["Mirko läuft 2 min 7 s. Lea ist 15 s schneller: ",{"a":"1"}," min ",{"a":"52"}," s"],"r":["Math.floor((127-15)/60)","(127-15)%60"],"tipp":"Schneller heißt minus. 2 min 7 s = 127 s.","weg":["2 min 7 s = 127 s","127 s − 15 s = 112 s","112 s = 1 min 52 s"]},{"teile":["Mirko läuft 2 min 7 s. Tom ist 30 s langsamer: ",{"a":"2"}," min ",{"a":"37"}," s"],"r":["Math.floor((127+30)/60)","(127+30)%60"],"tipp":"Langsamer heißt plus.","weg":["2 min 7 s + 30 s = 2 min 37 s"]},{"teile":["Mirko läuft 2 min 7 s. Ali ist eine halbe Minute schneller: ",{"a":"1"}," min ",{"a":"37"}," s"],"r":["Math.floor((127-30)/60)","(127-30)%60"],"tipp":"Eine halbe Minute = 30 s. Schneller heißt minus.","weg":["2 min 7 s = 127 s","127 s − 30 s = 97 s","97 s = 1 min 37 s"]}]}},"V6":{"titel":"Welche Aufgabe?","text":"Auf dem Arbeitsblatt gibt es Zeitleisten und Sekunden. Was möchtest du noch einmal sehen?","verweis":[{"thema":"L","knopf":"Zeitleiste"},{"thema":"S","knopf":"Sekunden umrechnen"},{"thema":"R","knopf":"Schneller und langsamer"}]}}};</script>
+<script src="../assets/hilfe.js?v=11"></script>
+</body>
+</html>

@@ -32,6 +32,8 @@ p { margin:6px 0; }
 .raster .ein { background:#FFF7E0; }
 .raster.div div { height:48px; font-size:28px; font-weight:bold; color:var(--dunkel); }
 .raster.div .neu { background:var(--feld); }
+.raster.div .klein { height:28px; font-size:18px; }
+.raster.div .strich { border-bottom:4px solid var(--text); }
 .gruen { color:var(--gruen) !important; } .orange { color:var(--orange) !important; } .rot { color:var(--rot) !important; }
 .ampel { font-weight:bold; }
 

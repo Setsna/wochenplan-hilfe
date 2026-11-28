@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Schriftlich multiplizieren · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=4">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Schriftlich multiplizieren</h1>
+  <p id="kopfUnter">Mathe · Klasse 4 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Schriftlich multiplizieren","woche":1,"aufgaben":{"1":"A","2":"A","3":"D","4":"B","5":"C","6":"A"},"themen":{"A":{"titel":"Schriftlich multiplizieren","bausteine":[{"typ":"mal","a":234,"b":3}],"merk":"Die große Zahl steht zuerst. Ich fange rechts bei den Einern an. Den Übertrag merke ich mir und rechne ihn dazu.","probe":{"typ":"mal"}},"B":{"titel":"Mal Zehner","bausteine":[{"typ":"mal","a":867,"b":30}],"merk":"Mal Zehner: eine Null.","probe":{"typ":"mal","nullen":1}},"C":{"titel":"Mal Hunderter","bausteine":[{"typ":"liste","titel":"Mal Hunderter: 243 · 600","zeilen":["Erst mal 6:  243 · 6 = 1.458","Dann mal 100:  zwei Nullen anhängen","243 · 600 = 145.800"]}],"merk":"Mal Hunderter: zwei Nullen.","probe":{"typ":"mal","nullen":2}},"D":{"titel":"Fehler finden","bausteine":[{"typ":"liste","titel":"Partnerstation","zeilen":["1.  Prüft jede Rechnung zu zweit.","2.  Einmaleinsfehler, Übertrag vergessen oder Null vergessen?","3.  Kreuzt an. Eine Rechnung ist richtig!","4.  Rechnet richtig im leeren Raster.","5.  Kontrolliert am Lösungsblatt."]}],"ohneProbe":"Das macht ihr zu zweit auf dem Arbeitsblatt."}}};</script>
+<script src="../assets/hilfe.js?v=4"></script>
+</body>
+</html>

@@ -5,7 +5,50 @@
   'use strict';
 
   // ================= Teil 1: Rechnen =================
-  var NAMEN = ['Einer', 'Zehner', 'Hunderter', 'Tausender'];
+  var NAMEN = ['Einer', 'Zehner', 'Hunderter', 'Tausender', 'Zehntausender', 'Hunderttausender', 'Millionen'];
+  var KURZ = ['E', 'Z', 'H', 'T', 'ZT', 'HT', 'M'];
+  function pu(v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }   // 4048 → 4.048
+  function stelle(zahl, i) { return Math.floor(zahl / Math.pow(10, i)) % 10; }
+
+  // Schriftlich addieren: von unten nach oben, erst der Übertrag, dann die Ziffern von unten
+  function plus(z) {
+    var summe = z.reduce(function (x, y) { return x + y; }, 0), m = Math.max.apply(null, z.map(function (x) { return String(x).length; })), schritte = [], ein = 0, i, k;
+    for (i = 0; i < m; i++) {
+      var terme = ein ? [ein] : [];
+      for (k = z.length - 1; k >= 0; k--) if (i < String(z[k]).length) terme.push(stelle(z[k], i));
+      var s = terme.reduce(function (x, y) { return x + y; }, 0), letzte = i === m - 1, schreibe = letzte ? s : s % 10, ueb = letzte ? 0 : Math.floor(s / 10);
+      var t = NAMEN[i] + (i === 0 ? ', von unten nach oben' : '') + ': ' + (terme.length > 1 ? terme.join(' + ') + ' = ' + s + '.' : 'Hier steht nur die ' + s + '.');
+      if (ueb) t += ' Schreibe ' + schreibe + ', übertrage ' + ueb + '.'; else if (terme.length < 2 || (letzte && s >= 10)) t += ' Schreibe ' + s + '.';
+      schritte.push({ i: i, text: t, schreibe: String(schreibe), ueb: ueb }); ein = ueb;
+    }
+    var erg = Number(schritte.map(function (x) { return x.schreibe; }).reverse().join(''));
+    if (erg !== summe) throw new Error('plus geht nicht auf: ' + z.join(' + '));
+    return { schritte: schritte, erg: erg, stellen: String(erg).length };
+  }
+
+  // Schriftlich multiplizieren mit einer Ziffer f, Stelle für Stelle von rechts. stil 'k3': „schreibe 2, merke 1“ (Ingos Tafelbild Klasse 3)
+  function malEin(a, f, stil) {
+    var n = String(a).length, schritte = [], ue = 0, erg = '', i;
+    for (i = 0; i < n; i++) {
+      var zi = stelle(a, i), prod = f * zi, su = prod + ue, letzte = i === n - 1, schreibe = letzte ? su : su % 10, merke = letzte ? 0 : Math.floor(su / 10);
+      var t = f + ' · ' + zi + ' ' + KURZ[i] + ' = ' + prod + ' ' + KURZ[i];
+      if (ue) t += ', ' + prod + ' ' + KURZ[i] + ' + ' + ue + ' ' + KURZ[i] + ' = ' + su + ' ' + KURZ[i];
+      if (stil === 'k3') t += '. Schreibe ' + schreibe + (merke ? ', merke ' + merke : '') + '.';
+      else t += merke ? '. Ich schreibe ' + schreibe + ' und merke mir ' + (merke === 1 ? 'einen' : merke) + ' ' + NAMEN[i + 1] + '.' : '. Ich schreibe ' + schreibe + '.';
+      schritte.push({ i: i, text: t, schreibe: String(schreibe), merke: merke }); erg = schreibe + erg; ue = merke;
+    }
+    if (Number(erg) !== a * f) throw new Error('mal geht nicht auf: ' + a + ' · ' + f);
+    return { schritte: schritte, erg: a * f };
+  }
+  // Zerlegt den zweiten Faktor: 23 → [{z:2,k:1,wert:a·20},{z:3,k:0,wert:a·3}], dazu die Überträge beim Zusammenrechnen
+  function mal(a, b) {
+    var s = String(b), teile = [], i;
+    for (i = 0; i < s.length; i++) if (s[i] !== '0') teile.push({ z: Number(s[i]), k: s.length - 1 - i, wert: a * Number(s[i]) * Math.pow(10, s.length - 1 - i) });
+    var erg = a * b, ue = 0, uebertraege = [];
+    if (teile.reduce(function (x, t) { return x + t.wert; }, 0) !== erg) throw new Error('mal geht nicht auf: ' + a + ' · ' + b);
+    for (i = 0; i < String(erg).length; i++) { var su = teile.reduce(function (x, t) { return x + stelle(t.wert, i); }, 0) + ue; ue = Math.floor(su / 10); uebertraege.push(ue); }
+    return { teile: teile, erg: erg, uebertraege: uebertraege };
+  }
 
   // Schriftlich subtrahieren: Ergänzen von unten nach oben, Sprechweise wie auf den Folien
   function minus(a, b) {
@@ -101,7 +144,38 @@
         return { art: 'luecken', teile: ['Teile halbschriftlich: ', a + ' : ' + b + ' = ', { a: String(q) }], tipp: 'Zerlege in eine leichte Aufgabe und den Rest.', weg: [{ typ: 'halb', a: a, b: b }] };
       }
     }
+    if (p.typ === 'plus') {
+      for (i = 0; i < 20000; i++) {
+        a = ri(rnd, 100, 899); b = ri(rnd, 100, 899);
+        if (a + b > 999) continue;
+        u = plus([a, b]).schritte.map(function (x) { return x.ueb; });
+        if (u[0] === p.ue[0] && u[1] === p.ue[1]) return { art: 'plus', z: [a, b] };
+      }
+      throw new Error('keine Plusaufgabe gefunden');
+    }
     if (p.typ === 'mal') {
+      var kz = p.nullen || 0, z1;
+      for (i = 0; i < 20000; i++) {
+        a = ri(rnd, 112, 987); z1 = ri(rnd, 2, 9);
+        if (a % 10 === 0) continue;
+        var merken = malEin(a, z1).schritte.filter(function (x) { return x.merke; }).length;
+        if (p.merken !== undefined && merken !== p.merken) continue;
+        b = z1 * Math.pow(10, kz);
+        return { art: 'luecken', teile: ['Rechne schriftlich im Heft: ', a + ' · ' + b + ' = ', { a: String(a * b) }],
+          tipp: kz ? 'Rechne erst ohne die Null' + (kz > 1 ? 'en' : '') + '. Hänge dann ' + (kz > 1 ? 'zwei Nullen' : 'die Null') + ' an.' : 'Fange rechts bei den Einern an.', weg: [{ typ: 'mal', a: a, b: b, stil: p.stil }] };
+      }
+      throw new Error('keine Malaufgabe gefunden');
+    }
+    if (p.typ === 'ueberschlag') {
+      for (i = 0; i < 20000; i++) {
+        a = ri(rnd, 112, 489); b = ri(rnd, 112, 489);
+        if (a % 10 === 5 || b % 10 === 5 || a % 10 === 0 || b % 10 === 0) continue;
+        var ra = Math.round(a / 10) * 10, rb = Math.round(b / 10) * 10;
+        return { art: 'luecken', teile: ['Überschlag, runde auf Zehner: ', a + ' + ' + b + ' ≈ ', { a: String(ra) }, ' + ', { a: String(rb) }, ' = ', { a: String(ra + rb) }], tipp: 'Runde jede Zahl auf Zehner.',
+          weg: [{ typ: 'liste', zeilen: [a + ' ≈ ' + ra, b + ' ≈ ' + rb, 'Ü: ' + ra + ' + ' + rb + ' = ' + (ra + rb)] }] };
+      }
+    }
+    if (p.typ === 'malprobe') {
       b = ri(rnd, 2, 9); q = ri(rnd, 102, Math.floor(999 / b)); a = q * b;
       return { art: 'luecken', teile: ['Stimmt ' + a + ' : ' + b + ' = ' + q + '? Prüfe mit der Malaufgabe: ', q + ' · ' + b + ' = ', { a: String(a) }], tipp: 'Rechne Ergebnis mal ' + b + '.',
         weg: [{ typ: 'liste', zeilen: [q + ' · ' + b + ' = ' + a, 'Das ist die Zahl vom Anfang. Also stimmt ' + a + ' : ' + b + ' = ' + q + '.'] }] };
@@ -112,7 +186,24 @@
   }
 
   // ---------- Prüfen ----------
-  function norm(s) { s = String(s == null ? '' : s).trim().replace(/\./g, ',').replace(/\s+/g, '').toLowerCase(); return /^\d+$/.test(s) ? String(Number(s)) : s; }
+  function norm(s) {
+    s = String(s == null ? '' : s).trim().replace(/\s+/g, '').toLowerCase();
+    if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');                // 26.010 → 26010 (Tausenderpunkt)
+    s = s.replace(/\./g, ',');
+    return /^\d+$/.test(s) ? String(Number(s)) : s;
+  }
+  // s = Ergebnisziffern von links, so breit wie das Ergebnis
+  function pruefePlus(z, s) {
+    var r = plus(z), n = r.stellen, soll = String(r.erg).split(''), st, i;
+    for (st = 0; st < n; st++) {
+      i = n - 1 - st;
+      if ((s[i] || '') !== soll[i]) {
+        var sch = r.schritte[Math.min(st, r.schritte.length - 1)], vorher = st > 0 && r.schritte[st - 1] && r.schritte[st - 1].ueb;
+        return { ok: false, falsch: ['s' + i], text: 'Schau dir die ' + NAMEN[st] + ' noch einmal an.' + (sch.ueb && st < r.schritte.length ? ' Tipp: Schreibe den Übertrag auf.' : vorher ? ' Tipp: Denk an die kleine 1.' : '') };
+      }
+    }
+    return { ok: true, falsch: [], text: 'Richtig! Jetzt schaffst du die Aufgabe in deinem Plan.' };
+  }
   function pruefeLuecken(aufgabe, eingaben) {
     var soll = aufgabe.teile.filter(function (t) { return typeof t === 'object'; }), falsch = [];
     soll.forEach(function (t, i) { if (norm(eingaben[i]) !== norm(t.a)) falsch.push(i); });
@@ -137,7 +228,7 @@
     return { ok: true, falsch: [], text: 'Richtig! Jetzt schaffst du die Aufgabe in deinem Plan.' };
   }
 
-  var API = { NAMEN: NAMEN, minus: minus, div: div, halb: halb, zufall: zufall, norm: norm, pruefeLuecken: pruefeLuecken, pruefeMinus: pruefeMinus };
+  var API = { NAMEN: NAMEN, KURZ: KURZ, pu: pu, minus: minus, plus: plus, malEin: malEin, mal: mal, div: div, halb: halb, zufall: zufall, norm: norm, pruefeLuecken: pruefeLuecken, pruefeMinus: pruefeMinus, pruefePlus: pruefePlus };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.HILFE = API;
   if (typeof document === 'undefined' || !root.WOCHE) return;
@@ -205,7 +296,7 @@
     zeile('kopf', '', kopf); zeile('klein z10', '', z(''));
     zeile('za', '', z(a));
     zeile('zb' + (eingabe && eingabe.b ? ' ein' : ''), '–', eingabe && eingabe.b ? idx.map(function (i) { return feld('b', i); }) : z(b));
-    zeile('klein zu strich', '', z(''));
+    zeile('klein zue strich', '', z(''));
     zeile('zs' + (eingabe ? ' ein' : ''), '', eingabe ? idx.map(function (i) { return feld('s', i); }) : z(''));
     g.zelle = function (kl, vonRechts) { return g.querySelector('.' + kl + '[data-z="' + (n - 1 - vonRechts) + '"]'); };
     g.stellen = n;
@@ -224,10 +315,79 @@
     r.schritte.forEach(function (s) { schritte.push(function () {
       aus(); ['za', 'zb', 'zs'].forEach(function (k) { g.zelle(k, s.i).classList.add('aktiv'); });
       g.zelle('zs', s.i).textContent = s.ziffer;
-      if (s.ueb) { g.zelle('z10', s.i).textContent = '10'; g.zelle('zu', s.i + 1).textContent = '1'; }
+      if (s.ueb) { g.zelle('z10', s.i).textContent = '10'; g.zelle('zue', s.i + 1).textContent = '1'; }
       sag(s.text);
     }); });
     return { el: h('div', {}, h('p', { text: 'Wir rechnen ' + bs.a + ' − ' + bs.b + '.' }), box), schritte: schritte };
+  };
+  // Rechenraster Plus: Summanden, Übertragzeile, Ergebnis. eingabe = true: Ergebnisfelder zum Eintippen
+  function plusRaster(z, eingabe) {
+    var r = plus(z), n = Math.max(3, r.stellen), g = h('div', { klasse: 'raster', style: 'grid-template-columns:44px repeat(' + n + ',64px)' });
+    var zf = function (x) { var t = x === '' ? '' : String(x); while (t.length < n) t = ' ' + t; return t.split('').map(function (c) { return c.trim(); }); };
+    function zeile(kl, vorn, inhalt) {
+      g.appendChild(h('div', { klasse: 'rand ' + kl, text: vorn }));
+      inhalt.forEach(function (t, i) { var d = h('div', { klasse: kl, 'data-z': i }); if (typeof t === 'string') d.textContent = t; else d.appendChild(t); g.appendChild(d); });
+    }
+    zeile('kopf', '', KURZ.slice(0, n).reverse());
+    z.forEach(function (x, i) { zeile('za', i === z.length - 1 ? '+' : '', zf(x)); });
+    zeile('klein zue strich', '', zf(''));
+    zeile('zs' + (eingabe ? ' ein' : ''), '', eingabe ? zf('').map(function (_, i) { return i < n - r.stellen ? '' : h('input', { inputmode: 'numeric', maxlength: 1, autocomplete: 'off', 'aria-label': 'Ergebnis, ' + NAMEN[n - 1 - i], 'data-f': 's' + (i - (n - r.stellen)) }); }) : zf(''));
+    g.zelle = function (kl, vonRechts) { return g.querySelector('.' + kl + '[data-z="' + (n - 1 - vonRechts) + '"]'); };
+    g.spalte = function (vonRechts) { return g.querySelectorAll('.za[data-z="' + (n - 1 - vonRechts) + '"], .zs[data-z="' + (n - 1 - vonRechts) + '"]'); };
+    g.stellen = r.stellen;
+    return g;
+  }
+  BAU.rechnung = function (bs) {
+    var r = plus(bs.z), g = plusRaster(bs.z, false), ol = h('ol', { klasse: 'sprich' }), schritte = [];
+    function sag(t) { ol.querySelectorAll('.neu').forEach(function (e) { e.classList.remove('neu'); }); ol.appendChild(h('li', { klasse: 'neu', text: t })); }
+    function aus() { g.querySelectorAll('.aktiv').forEach(function (e) { e.classList.remove('aktiv'); }); }
+    r.schritte.forEach(function (s, nr) { schritte.push(function () {
+      aus(); g.spalte(s.i).forEach(function (e) { e.classList.add('aktiv'); });
+      s.schreibe.split('').reverse().forEach(function (c, j) { g.zelle('zs', s.i + j).textContent = c; });
+      if (s.ueb) g.zelle('zue', s.i + 1).textContent = String(s.ueb);
+      sag(bs.schritte && bs.schritte[nr] ? bs.schritte[nr] : s.text);
+    }); });
+    (bs.schritte || []).slice(r.schritte.length).concat(bs.schritte_plus || []).forEach(function (t) { schritte.push(function () { aus(); sag(t); }); });
+    return { el: h('div', {}, h('p', { text: 'Wir rechnen ' + bs.z.join(' + ') + '.' }), h('div', { klasse: 'reihe' }, g, ol)), schritte: schritte };
+  };
+  BAU.mal = function (bs) {
+    var a = bs.a, b = bs.b || bs.f, m = mal(a, b), erg = m.erg;
+    if (bs.cent) {
+      var eur = function (c) { var s = String(c); while (s.length < 3) s = '0' + s; return pu(Number(s.slice(0, -2))) + ',' + s.slice(-2) + ' €'; };
+      return BAU.liste({ zeilen: ['Ich rechne zuerst ohne Komma: ' + pu(a) + ' · ' + b + ' = ' + pu(erg) + '.', 'Das Komma steht vor den letzten zwei Ziffern.', 'Ich schreibe das € dazu: ' + eur(a) + ' · ' + b + ' = ' + eur(erg) + '.'] });
+    }
+    var top = (String(a) + '·' + String(b)).split(''), einzeln = m.teile.length === 1, n = Math.max(top.length, String(erg).length);
+    var reihen = ['top'].concat(einzeln ? [] : m.teile.map(function (_, i) { return 't' + i; }), ['merk', 'erg']);
+    var g = h('div', { klasse: 'raster div', style: 'grid-template-columns:repeat(' + n + ',48px)' }), zellen = {};
+    reihen.forEach(function (rk, ri2) { for (var c = 0; c < n; c++) {
+      var d = h('div', { klasse: rk === 'merk' ? 'klein' : '' }); zellen[rk + '/' + c] = d; g.appendChild(d);
+      if (rk === 'top' || (!einzeln && ri2 === reihen.length - 3)) d.classList.add('strich');
+    } });
+    function setz(rk, vonRechts, t, farbe) { var d = zellen[rk + '/' + (n - 1 - vonRechts)]; d.textContent = t; d.classList.add(farbe, 'neu'); }
+    top.forEach(function (c, i) { zellen['top/' + (n - top.length + i)].textContent = c; });
+    var ol = h('ol', { klasse: 'sprich' }), schritte = [];
+    function sag(t) { g.querySelectorAll('.neu').forEach(function (e) { e.classList.remove('neu'); }); ol.querySelectorAll('.neu').forEach(function (e) { e.classList.remove('neu'); }); ol.appendChild(h('li', { klasse: 'neu', text: t })); }
+    if (einzeln) {
+      var z1 = m.teile[0].z, kz = m.teile[0].k, r = malEin(a, z1, bs.stil);
+      r.schritte.forEach(function (s, nr) { schritte.push(function () {
+        sag((kz && nr === 0 ? 'Erst mal ' + z1 + ': ' : '') + s.text);
+        s.schreibe.split('').reverse().forEach(function (c, j) { setz('erg', s.i + kz + j, c, 'gruen'); });
+        if (s.merke) setz('merk', s.i + kz + 1, String(s.merke), 'rot');
+      }); });
+      if (kz) schritte.push(function () { sag('Dann mal ' + pu(Math.pow(10, kz)) + ': Ich hänge ' + (kz === 1 ? 'die Null' : 'zwei Nullen') + ' an.'); for (var j = 0; j < kz; j++) setz('erg', j, '0', 'gruen'); });
+    } else {
+      m.teile.forEach(function (t, i) { schritte.push(function () {
+        sag(pu(a) + ' · ' + pu(t.z * Math.pow(10, t.k)) + ' = ' + pu(t.wert));
+        String(t.wert).split('').reverse().forEach(function (c, j) { setz('t' + i, j, c, 'gruen'); });
+      }); });
+      schritte.push(function () {
+        sag('Zusammen: ' + pu(erg));
+        String(erg).split('').reverse().forEach(function (c, j) { setz('erg', j, c, 'gruen'); });
+        m.uebertraege.forEach(function (u, i) { if (u && i + 1 < n) setz('merk', i + 1, String(u), 'rot'); });
+      });
+    }
+    (bs.schritte_plus || []).forEach(function (t) { schritte.push(function () { sag(t); }); });
+    return { el: h('div', {}, h('p', { text: 'Wir rechnen ' + pu(a) + ' · ' + pu(b) + '.' }), h('div', { klasse: 'reihe' }, g, ol)), schritte: schritte };
   };
   BAU.div = function (bs) {
     var r = div(bs.a, bs.b), kopf = bs.a + ':' + bs.b + '=', qx = kopf.length, zeilen = 2 * r.runden.length + 1;
@@ -290,6 +450,9 @@
     if (probe.art === 'minus') {
       ziel.appendChild(h('p', { text: 'Rechne: ' + probe.a + ' − ' + probe.b + (probe.schreiben ? '. Schreibe die zweite Zahl selbst darunter.' : '') }));
       probeFeld = minusRaster(probe.a, probe.b, { b: probe.schreiben }); ziel.appendChild(probeFeld);
+    } else if (probe.art === 'plus') {
+      ziel.appendChild(h('p', { text: 'Rechne: ' + probe.z.join(' + ') }));
+      probeFeld = plusRaster(probe.z, true); ziel.appendChild(probeFeld);
     } else {
       var p = h('p', { klasse: 'luecken' }), nr = 0;
       probe.teile.forEach(function (t) {
@@ -306,6 +469,10 @@
       lies = function (k) { var l = []; for (var i = 0; i < probeFeld.stellen; i++) { var f = probeFeld.querySelector('[data-f="' + k + i + '"]'); l.push(f ? f.value.trim() : ''); } return l; };
       e = pruefeMinus(probe.a, probe.b, probe.schreiben, { b: probe.schreiben ? lies('b') : null, s: lies('s') });
       e.falsch.forEach(function (id) { probeFeld.querySelector('[data-f="' + id + '"]').parentElement.classList.add('falsch'); });
+    } else if (probe.art === 'plus') {
+      var sp = []; for (var i2 = 0; i2 < probeFeld.stellen; i2++) sp.push(probeFeld.querySelector('[data-f="s' + i2 + '"]').value.trim());
+      e = pruefePlus(probe.z, sp);
+      e.falsch.forEach(function (id) { probeFeld.querySelector('[data-f="' + id + '"]').parentElement.classList.add('falsch'); });
     } else {
       var felder = [].slice.call(probeFeld.querySelectorAll('input'));
       e = pruefeLuecken(probe, felder.map(function (f) { return f.value; }));
@@ -315,7 +482,7 @@
     if (!e.ok && ++versuche >= 2) $('weg').hidden = false;
   }
   function zeigWeg() {
-    var bausteine = probe.art === 'minus' ? [{ typ: 'minus', a: probe.a, b: probe.b, schreiben: probe.schreiben }] : probe.weg;
+    var bausteine = probe.art === 'minus' ? [{ typ: 'minus', a: probe.a, b: probe.b, schreiben: probe.schreiben }] : probe.art === 'plus' ? [{ typ: 'rechnung', z: probe.z }] : probe.weg;
     $('titel').textContent = 'So geht deine Aufgabe';
     erklaere(bausteine, ''); $('titel').scrollIntoView({ behavior: 'smooth' });
   }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Schriftlich addieren · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=4">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Schriftlich addieren</h1>
+  <p id="kopfUnter">Mathe · Klasse 3 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":3,"lb":"Schriftlich addieren","woche":1,"aufgaben":{"1":"A","2":"B","3":"B","4":"C","5":"D","6":"B","7":"X"},"themen":{"A":{"titel":"Schriftlich addieren ohne Übertrag","bausteine":[{"typ":"rechnung","z":[136,242],"schritte":["Einer, von unten nach oben: 2 + 6 = 8.","Zehner: 4 + 3 = 7.","Hunderter: 2 + 1 = 3.","Kein Übertrag: Jede Spalte bleibt unter 10."]}],"merk":"Ich beginne bei den Einern und rechne von unten nach oben.","probe":{"typ":"plus","ue":[0,0]}},"B":{"titel":"Schriftlich addieren mit Übertrag","bausteine":[{"typ":"rechnung","z":[136,247],"schritte":["Einer, von unten nach oben: 7 + 6 = 13. Schreibe 3, übertrage 1.","Zehner, von unten nach oben: 1 + 4 + 3 = 8.","Hunderter: 2 + 1 = 3.","13 Einer sind 1 Zehner und 3 Einer."]}],"merk":"Ist eine Spalte 10 oder mehr, schreibe ich einen Übertrag.","probe":{"typ":"plus","ue":[1,0]}},"C":{"titel":"Mit dem Überschlag prüfen","bausteine":[{"typ":"frage","titel":"Kann das stimmen?","text":["Lukas rechnet: 458 + 366 = 724","Kann das stimmen?"],"hinweis":"Überschlag: Runde auf Zehner.","loesung":"Ü: 460 + 370 = 830. 724 kann nicht stimmen."},{"typ":"rechnung","titel":"Probe: die Tauschaufgabe","z":[366,458],"schritte":["Einer, von unten nach oben: 8 + 6 = 14. Schreibe 4, übertrage 1.","Zehner, von unten nach oben: 1 + 5 + 6 = 12. Schreibe 2, übertrage 1.","Hunderter, von unten nach oben: 1 + 4 + 3 = 8.","Richtig ist 824. Lukas hat einen Übertrag vergessen."]}],"merk":"Mit dem Überschlag prüfe ich: Kann das Ergebnis stimmen?","probe":{"typ":"ueberschlag"}},"D":{"titel":"Fehler finden","bausteine":[{"typ":"karten","titel":"Diese Fehler passieren oft","karten":[["A",["Einer stehen nicht unter Einern."]],["B",["Übertrag vergessen."]],["C",["Ein Übertrag zu viel."]],["D",["Ziffern falsch addiert."]]]},{"typ":"frage","titel":"Welcher Fehler ist das?","text":["Ein Kind rechnet: 254 + 173 = 327","Welcher Fehler ist das?"],"hinweis":"Überschlag: 250 + 170 = 420","loesung":"Fehler B: Übertrag vergessen. Richtig ist 427."}],"ohneProbe":"Suche jetzt die Fehler im Buch. Rechne jede Aufgabe selbst nach."},"X":{"titel":"Arbeitsblatt","text":"Auf dem Arbeitsblatt addierst du schriftlich. Was möchtest du noch einmal sehen?","verweis":[{"thema":"A","knopf":"Ohne Übertrag"},{"thema":"B","knopf":"Mit Übertrag"}]}}};</script>
+<script src="../assets/hilfe.js?v=4"></script>
+</body>
+</html>

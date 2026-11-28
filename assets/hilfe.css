@@ -1,0 +1,75 @@
+/* Wochenplan-Hilfe: gemeinsames Aussehen. Farben und Schrift wie auf den Wochenplänen und Arbeitsblättern. */
+:root { --dunkel:#0B4F6C; --tuerkis:#1B8FA6; --hell:#E4F4F8; --text:#1F2D3A; --akzent:#E0A93B; --feld:#FFDD80; --rot:#C0392B; --gruen:#1E7E4A; --orange:#B85C00; --gitter:#9DBFCB; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial, Helvetica, sans-serif; font-size:20px; line-height:1.4; color:var(--text); background:var(--hell); }
+header { background:var(--dunkel); color:#fff; padding:18px 20px; }
+header h1 { margin:0; font-size:30px; }
+header p { margin:4px 0 0; font-size:18px; }
+main { max-width:860px; margin:0 auto; padding:16px; }
+h2 { color:var(--dunkel); font-size:26px; margin:18px 0 4px; }
+h3 { color:var(--dunkel); font-size:22px; margin:0 0 10px; }
+h4 { color:var(--dunkel); font-size:20px; margin:0 0 8px; }
+p { margin:6px 0; }
+.frage { font-weight:bold; color:var(--dunkel); margin:6px 0 10px; }
+#nummern { display:flex; flex-wrap:wrap; gap:10px; }
+#nummern button { width:72px; height:72px; border-radius:14px; border:3px solid var(--tuerkis); background:#fff; color:var(--dunkel); font-size:30px; font-weight:bold; }
+#nummern button[aria-pressed="true"] { background:var(--tuerkis); color:#fff; }
+.karte { background:#fff; border-radius:16px; padding:18px; margin:14px 0; box-shadow:0 1px 4px rgba(11,79,108,.18); }
+.baustein { margin-bottom:18px; }
+.zu { display:none !important; }
+.reihe { display:flex; flex-wrap:wrap; gap:22px; align-items:flex-start; }
+
+/* Rechenraster */
+.raster { display:grid; }
+.raster div { height:64px; display:flex; align-items:center; justify-content:center; font-size:36px; border:1px solid var(--gitter); margin:-1px 0 0 -1px; background:#fff; }
+.raster .kopf { height:36px; font-size:18px; font-weight:bold; color:var(--dunkel); }
+.raster .klein { height:32px; font-size:20px; font-weight:bold; color:var(--rot); }
+.raster .strich { border-bottom:4px solid var(--text); }
+.raster .rand { border-color:transparent; background:transparent; font-weight:bold; }
+.raster .aktiv { background:var(--feld); }
+.raster .falsch { background:#F8D0CB; }
+.raster input { width:100%; height:100%; border:0; background:transparent; text-align:center; font:inherit; color:var(--dunkel); padding:0; }
+.raster .ein { background:#FFF7E0; }
+.raster.div div { height:48px; font-size:28px; font-weight:bold; color:var(--dunkel); }
+.raster.div .neu { background:var(--feld); }
+.gruen { color:var(--gruen) !important; } .orange { color:var(--orange) !important; } .rot { color:var(--rot) !important; }
+.ampel { font-weight:bold; }
+
+/* Sprechtexte neben dem Raster */
+ol.sprich { margin:0; padding:0; list-style:none; flex:1 1 300px; }
+ol.sprich li { padding:8px 12px; border-radius:10px; margin-bottom:8px; background:var(--hell); }
+ol.sprich li.neu { background:var(--feld); }
+ol.sprich li.probe { background:#DCEBFA; font-weight:bold; color:var(--dunkel); }
+
+/* Liste, Karten, Tabelle, Frage */
+ul.b-liste { margin:0; padding:0; list-style:none; }
+ul.b-liste li { padding:10px 14px; border-radius:10px; margin-bottom:8px; background:var(--hell); font-size:22px; }
+.b-karten { display:flex; flex-wrap:wrap; gap:12px; }
+.b-karten .k { flex:1 1 220px; background:var(--hell); border-radius:12px; padding:12px 14px; font-size:22px; }
+.b-karten .kopf { font-weight:bold; color:#fff; background:var(--tuerkis); border-radius:8px; padding:4px 10px; display:inline-block; margin-top:0; }
+.b-tabelle { overflow-x:auto; }
+.b-tabelle table { border-collapse:collapse; font-size:22px; }
+.b-tabelle th { background:var(--dunkel); color:#fff; padding:8px 14px; text-align:left; }
+.b-tabelle td { border:1px solid var(--gitter); padding:8px 14px; }
+.b-frage { background:var(--hell); border-radius:12px; padding:12px 14px; }
+.b-frage .gross { font-size:24px; font-weight:bold; color:var(--dunkel); }
+.b-frage .hinweis { font-style:normal; }
+.b-frage .loesung { background:#DFF2E6; border-radius:8px; padding:8px 12px; font-weight:bold; color:var(--gruen); }
+.neu { background-color:var(--feld) !important; }
+.b-tabelle tr.neu td { background:var(--feld); }
+
+/* Knöpfe, Merkkasten, Probeaufgabe */
+.knoepfe { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+button.haupt, button.zweit { min-height:56px; padding:0 26px; font-size:22px; font-weight:bold; border-radius:14px; font-family:inherit; }
+button.haupt { background:var(--tuerkis); color:#fff; border:0; }
+button.zweit { background:#fff; color:var(--dunkel); border:3px solid var(--tuerkis); }
+button:disabled { opacity:.4; }
+.merk { border:2px solid var(--akzent); background:#FFF7E0; padding:10px 14px; border-radius:8px; margin-top:14px; }
+.luecken { font-size:26px; line-height:2.2; }
+.luecken input { font:inherit; height:56px; text-align:center; border:3px solid var(--tuerkis); border-radius:10px; color:var(--dunkel); background:#FFF7E0; margin:0 4px; }
+.luecken input.falsch { border-color:var(--rot); background:#F8D0CB; }
+#meldung { min-height:30px; margin-top:12px; font-weight:bold; }
+#meldung.gut { color:var(--gruen); }
+#meldung.nein { color:var(--rot); }
+footer { max-width:860px; margin:0 auto; padding:0 16px 30px; color:var(--dunkel); }
+[hidden] { display:none !important; }

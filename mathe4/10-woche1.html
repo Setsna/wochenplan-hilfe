@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Diagramme und Dividieren · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=2">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Diagramme und Dividieren</h1>
+  <p id="kopfUnter">Mathe · Klasse 4 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Diagramme und Dividieren","woche":1,"aufgaben":{"1":"A","2":"B","3":"B","4":"C","5":"C","6":"C","7":"D"},"themen":{"A":{"titel":"Zeiten aus dem Diagramm zusammenrechnen","bausteine":[{"typ":"liste","zeilen":["Lies zuerst: Was bedeutet ein Kästchen?","Lies für jeden Tag die Zeit ab.","Rechne alle Zeiten zusammen.","Wandle um: 60 min = 1 h."]},{"typ":"frage","titel":"Beispiel: Woyteks Hausaufgaben","text":["Mo 60 min · Di 45 min · Mi 85 min","Do 65 min · Fr 20 min"],"hinweis":"Wie viel Zeit braucht Woytek in der Woche?","loesung":"60 + 45 + 85 + 65 + 20 = 275 min = 4 h 35 min"}],"merk":"Ich lese zuerst: Was bedeutet ein Kästchen?","probe":{"typ":"einheiten","gross":"h","klein":"min","faktor":60,"maxGross":5,"arten":["zuGemischt"]}},"B":{"titel":"Halbschriftlich dividieren","bausteine":[{"typ":"halb","titel":"Halbschriftlich: 282 : 3","a":282,"b":3,"teile":[270,12]}],"merk":"Zerlege in eine leichte Aufgabe und den Rest. Andere Wege sind auch richtig, wenn das Ergebnis stimmt.","probe":{"typ":"halb"}},"C":{"titel":"Schriftlich dividieren mit der Ampel","bausteine":[{"typ":"liste","titel":"Das Ampelsystem","zeilen":["1. Teilen: Wie oft passt die 4 in die 5?","2. Mal und minus: Denn 1 mal 4 ist gleich 4. Subtrahiere!","3. Runterholen: Ich hole die 5 runter.","Dann wieder bei 1."]},{"typ":"div","titel":"Schriftlich: 556 : 4","a":556,"b":4}],"merk":"1. Teilen · 2. Mal und minus · 3. Runterholen, dann wieder bei 1.","probe":{"typ":"div","rest":false}},"D":{"titel":"Teilen und prüfen","bausteine":[{"typ":"liste","titel":"Partnerstation","zeilen":["1.  Kind A teilt schriftlich mit der Ampel.","2.  Kind B prüft mit der Malaufgabe.","3.  Kommt die Zahl vom Anfang heraus? Dann stimmt es.","4.  Bei Nr. 2 tauscht ihr die Rollen.","5.  Kontrolliert am Lösungsblatt."]},{"typ":"liste","titel":"Beispiel","zeilen":["846 : 3 = 282","Probe: 282 · 3 = 846"]}],"merk":"Mit der Malaufgabe prüfe ich mein Ergebnis.","probe":{"typ":"mal"}}}};</script>
+<script src="../assets/hilfe.js?v=2"></script>
+</body>
+</html>

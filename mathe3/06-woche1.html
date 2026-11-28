@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Schriftlich subtrahieren · Woche 1</title>
+<style>
+  :root { --dunkel:#0B4F6C; --tuerkis:#1B8FA6; --hell:#E4F4F8; --text:#1F2D3A; --akzent:#E0A93B; --feld:#FFDD80; --rot:#C0392B; --gruen:#1E7E4A; --gitter:#9DBFCB; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial, Helvetica, sans-serif; font-size:20px; line-height:1.4; color:var(--text); background:var(--hell); }
+  header { background:var(--dunkel); color:#fff; padding:18px 20px; }
+  header h1 { margin:0; font-size:30px; }
+  header p { margin:4px 0 0; font-size:18px; }
+  main { max-width:860px; margin:0 auto; padding:16px; }
+  h2 { color:var(--dunkel); font-size:26px; margin:18px 0 4px; }
+  h3 { color:var(--dunkel); font-size:22px; margin:0 0 10px; }
+  .frage { font-weight:bold; color:var(--dunkel); margin:6px 0 10px; }
+  #nummern { display:flex; flex-wrap:wrap; gap:10px; }
+  #nummern button { width:72px; height:72px; border-radius:14px; border:3px solid var(--tuerkis); background:#fff; color:var(--dunkel); font-size:30px; font-weight:bold; }
+  #nummern button[aria-pressed="true"] { background:var(--tuerkis); color:#fff; }
+  .karte { background:#fff; border-radius:16px; padding:18px; margin:14px 0; box-shadow:0 1px 4px rgba(11,79,108,.18); }
+  .reihe { display:flex; flex-wrap:wrap; gap:22px; align-items:flex-start; }
+  .raster { display:grid; grid-template-columns:44px repeat(3, 64px); }
+  .raster div { height:64px; display:flex; align-items:center; justify-content:center; font-size:36px; border:1px solid var(--gitter); margin:-1px 0 0 -1px; background:#fff; }
+  .raster .kopf { height:36px; font-size:18px; font-weight:bold; color:var(--dunkel); }
+  .raster .klein { height:32px; font-size:20px; font-weight:bold; color:var(--rot); }
+  .raster .strich { border-bottom:4px solid var(--text); }
+  .raster .rand { border-color:transparent; background:transparent; font-weight:bold; }
+  .raster .aktiv { background:var(--feld); }
+  .raster .falsch { background:#F8D0CB; }
+  .raster input { width:100%; height:100%; border:0; background:transparent; text-align:center; font:inherit; color:var(--dunkel); padding:0; }
+  .raster .ein { background:#FFF7E0; }
+  ol#schritte { margin:0; padding:0; list-style:none; flex:1 1 300px; }
+  ol#schritte li { padding:8px 12px; border-radius:10px; margin-bottom:8px; background:var(--hell); }
+  ol#schritte li.neu { background:var(--feld); }
+  .knoepfe { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  button.haupt, button.zweit { min-height:56px; padding:0 26px; font-size:22px; font-weight:bold; border-radius:14px; }
+  button.haupt { background:var(--tuerkis); color:#fff; border:0; }
+  button.zweit { background:#fff; color:var(--dunkel); border:3px solid var(--tuerkis); }
+  button:disabled { opacity:.4; }
+  .merk { border:2px solid var(--akzent); background:#FFF7E0; padding:10px 14px; border-radius:8px; margin-top:14px; }
+  #meldung { min-height:30px; margin-top:12px; font-weight:bold; }
+  #meldung.gut { color:var(--gruen); }
+  #meldung.nein { color:var(--rot); }
+  footer { max-width:860px; margin:0 auto; padding:0 16px 30px; color:var(--dunkel); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hilfe: Schriftlich subtrahieren</h1>
+  <p>Mathe · Klasse 3 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="blatt" class="karte" hidden>
+    <h2 style="margin-top:0">Aufgabe 7: Arbeitsblatt</h2>
+    <p>Auf dem Arbeitsblatt rechnest du mit Übertrag. Was möchtest du noch einmal sehen?</p>
+    <div class="knoepfe">
+      <button class="haupt" data-thema="C">Ein Übertrag</button>
+      <button class="haupt" data-thema="E">Zwei Überträge</button>
+    </div>
+    <p class="merk">Du hast die Minus-Knobelei? Die Plusaufgabe hilft dir: unten plus Ergebnis gleich oben.</p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <p id="beispielText"></p>
+      <div class="reihe">
+        <div id="raster" class="raster" aria-hidden="true"></div>
+        <ol id="schritte" aria-live="polite"></ol>
+      </div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <p id="probeText"></p>
+      <div id="probeRaster" class="raster"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+
+<script>
+// ---------- Inhalte der Woche (einzige Stelle, die sich je Woche ändert) ----------
+const THEMEN = {
+  A: { titel: 'Ergänzen ohne Übertrag', beispiel: [856, 324], schreiben: false, stellenB: 3, ue: [0, 0],
+       merk: 'Rechne immer von unten nach oben. Beginne bei den Einern.' },
+  B: { titel: 'Zahlen untereinander schreiben', beispiel: [587, 43], schreiben: true, stellenB: 2, ue: [0, 0],
+       merk: 'Einer unter Einer, Zehner unter Zehner, Hunderter unter Hunderter.' },
+  C: { titel: 'Mit Übertrag rechnen', beispiel: [241, 128], schreiben: false, stellenB: 3, ue: [1, 0],
+       merk: 'Geht es nicht? Oben 10 dazu, unten 1 mehr.' },
+  D: { titel: 'Übertrag bei den Hundertern', beispiel: [729, 71], schreiben: true, stellenB: 2, ue: [0, 1],
+       merk: 'Die kleine 1 steht eine Stelle weiter links.' },
+  E: { titel: 'Zweimal Übertrag', beispiel: [952, 68], schreiben: true, stellenB: 2, ue: [1, 1],
+       merk: 'Zwei Überträge: zwei kleine Einsen!' }
+};
+// Nummer im Wochenplan → Thema (gilt für Delfin, Seepferdchen und Seestern)
+const AUFGABEN = { 1: 'A', 2: 'B', 3: 'C', 4: 'D', 5: 'D', 6: 'E', 7: 'BLATT' };
+
+// ---------- Rechnen: Ergänzen von unten nach oben, Sprechweise wie auf den Folien ----------
+const NAMEN = ['Einer', 'Zehner', 'Hunderter'];
+function rechne(a, b) {
+  const A = [0, 1, 2].map(i => Math.floor(a / 10 ** i) % 10), S = [0, 1, 2].map(i => Math.floor(b / 10 ** i) % 10);
+  const n = String(a).length, lb = String(b).length, schritte = [];
+  let ein = 0;
+  for (let i = 0; i < n; i++) {
+    const o = A[i], hat = i < lb, unten = S[i] + ein;
+    let vor = '', t, ziffer, ueb = 0;
+    if (ein && hat) vor = `${S[i]} + 1 = ${unten}. `; else if (ein) vor = 'Unten steht nur der Übertrag 1. ';
+    if (!hat && !ein) { t = `Unten steht nichts. Schreibe ${o}.`; ziffer = o; }
+    else if (o >= unten) {
+      const d = o - unten;
+      if (i === n - 1 && d === 0) { t = `${unten} plus 0 gleich ${o}. Fertig!`; ziffer = ''; }
+      else { t = `${unten} plus ${d} gleich ${o}. Schreibe ${d}.`; ziffer = d; }
+    } else { const d = o + 10 - unten; t = `${unten} plus ${d} gleich ${o + 10}. Schreibe ${d}, übertrage 1.`; ziffer = d; ueb = 1; }
+    ein = ueb;
+    schritte.push({ i, text: `${NAMEN[i]}: ${vor}${t}`, ziffer, ueb });
+  }
+  const erg = Number(schritte.map(s => s.ziffer === '' ? 0 : s.ziffer).reverse().join(''));
+  if (ein || b > a || a > 999 || erg !== a - b) throw new Error(`Rechnung geht nicht auf: ${a} − ${b}`);
+  return { schritte, erg };
+}
+// Zufallsaufgabe mit denselben Überträgen wie das Thema, Ergebnis dreistellig
+function zufall(thema, rnd = Math.random) {
+  for (let k = 0; k < 20000; k++) {
+    const a = 100 + Math.floor(rnd() * 900);
+    const b = thema.stellenB === 2 ? 10 + Math.floor(rnd() * 90) : 100 + Math.floor(rnd() * 900);
+    if (a - b < 100) continue;
+    const u = rechne(a, b).schritte.map(s => s.ueb);
+    if (u[0] === thema.ue[0] && u[1] === thema.ue[1] && !u[2] && !(a === thema.beispiel[0] && b === thema.beispiel[1])) return [a, b];
+  }
+  throw new Error('keine Aufgabe gefunden');
+}
+// Antwort prüfen: ein = {b:[H,Z,E] oder null, s:[H,Z,E]} als Texte. Rückgabe {ok, text, falsch:[Feld-IDs]}
+function pruefe(a, b, thema, ein) {
+  const zf = (z, n) => String(z).padStart(3, ' ').split('').map(c => c.trim());
+  if (thema.schreiben) {
+    const soll = zf(b), falsch = [0, 1, 2].filter(i => (ein.b[i] || '') !== soll[i]).map(i => 'b' + i);
+    if (falsch.length) return { ok: false, falsch, text: `Schreibe zuerst ${b} unter ${a}. Einer unter Einer, Zehner unter Zehner!` };
+  }
+  const soll = zf(a - b), r = rechne(a, b);
+  for (let st = 0; st < 3; st++) {                    // st: 0 = Einer … wie beim Rechnen von rechts
+    const i = 2 - st;
+    if ((ein.s[i] || '') !== soll[i]) {
+      const s = r.schritte[st], vorher = st > 0 && r.schritte[st - 1].ueb;
+      const tipp = s.ueb ? ' Tipp: Oben 10 dazu, unten 1 mehr.' : vorher ? ' Tipp: Denk an die kleine 1.' : '';
+      return { ok: false, falsch: ['s' + i], text: `Schau dir die ${NAMEN[st]} noch einmal an.${tipp}` };
+    }
+  }
+  return { ok: true, falsch: [], text: 'Richtig! Jetzt schaffst du die Aufgabe in deinem Plan.' };
+}
+
+// ---------- Seite ----------
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  let thema, erkl, schritt, probe, versuche;
+
+  // Raster: Zeilen kleine 10 | a | b | Übertrag | Ergebnis; Spalten Zeichen, H, Z, E
+  function raster(ziel, a, b, eingabe) {
+    const z = n => n === '' ? ['', '', ''] : String(n).padStart(3, ' ').split('').map(c => c.trim());
+    const zeile = (kl, vorn, inhalt) => `<div class="rand ${kl}">${vorn}</div>` + inhalt.map((t, i) => `<div class="${kl}" data-z="${i}">${t}</div>`).join('');
+    const feld = id => `<input inputmode="numeric" maxlength="1" autocomplete="off" aria-label="${id[0] === 'b' ? 'untere Zahl' : 'Ergebnis'}, ${NAMEN[2 - id[1]]}" data-f="${id}">`;
+    ziel.innerHTML =
+      zeile('kopf', '', ['H', 'Z', 'E']) +
+      zeile('klein z10', '', ['', '', '']) +
+      zeile('za', '', z(a)) +
+      zeile('zb' + (eingabe && eingabe.b ? ' ein' : ''), '–', eingabe && eingabe.b ? [0, 1, 2].map(i => feld('b' + i)) : z(b)) +
+      zeile('klein zu strich', '', ['', '', '']) +
+      zeile('zs' + (eingabe ? ' ein' : ''), '', eingabe ? [0, 1, 2].map(i => feld('s' + i)) : ['', '', '']);
+  }
+  const zelle = (ziel, kl, spalteVonRechts) => ziel.querySelector(`.${kl}[data-z="${2 - spalteVonRechts}"]`);
+
+  function erklaere(a, b) {
+    erkl = { a, b, r: rechne(a, b), start: thema.schreiben ? 1 : 0 };
+    schritt = 0;
+    $('beispielText').textContent = `Wir rechnen ${a} − ${b}.`;
+    raster($('raster'), a, thema.schreiben ? '' : b);
+    $('schritte').innerHTML = '';
+    $('merk').hidden = true;
+    $('weiter').disabled = false;
+  }
+  function weiter() {
+    const R = $('raster'), liste = $('schritte');
+    liste.querySelectorAll('.neu').forEach(e => e.classList.remove('neu'));
+    R.querySelectorAll('.aktiv').forEach(e => e.classList.remove('aktiv'));
+    let text;
+    if (erkl.start && schritt === 0) {
+      String(erkl.b).padStart(3, ' ').split('').forEach((c, i) => { R.querySelector(`.zb[data-z="${i}"]`).textContent = c.trim(); });
+      text = 'Schreibe die Zahlen untereinander: Einer unter Einer, Zehner unter Zehner.';
+    } else {
+      const s = erkl.r.schritte[schritt - erkl.start];
+      ['za', 'zb', 'zs'].forEach(k => zelle(R, k, s.i).classList.add('aktiv'));
+      zelle(R, 'zs', s.i).textContent = s.ziffer;
+      if (s.ueb) { zelle(R, 'z10', s.i).textContent = '10'; zelle(R, 'zu', s.i + 1).textContent = '1'; }
+      text = s.text;
+    }
+    liste.insertAdjacentHTML('beforeend', `<li class="neu">${text}</li>`);
+    schritt++;
+    if (schritt >= erkl.r.schritte.length + erkl.start) {
+      $('weiter').disabled = true;
+      $('merk').textContent = `Merke: ${thema.merk} Das Ergebnis ist ${erkl.r.erg}.`;
+      $('merk').hidden = false;
+    }
+  }
+  function neueProbe() {
+    probe = zufall(thema); versuche = 0;
+    $('probeText').textContent = `Rechne: ${probe[0]} − ${probe[1]}` + (thema.schreiben ? '. Schreibe die zweite Zahl selbst darunter.' : '');
+    raster($('probeRaster'), probe[0], probe[1], { b: thema.schreiben });
+    $('meldung').textContent = ''; $('meldung').className = ''; $('weg').hidden = true;
+  }
+  function pruefen() {
+    const P = $('probeRaster'), lies = k => [0, 1, 2].map(i => { const f = P.querySelector(`[data-f="${k}${i}"]`); return f ? f.value.trim() : ''; });
+    const e = pruefe(probe[0], probe[1], thema, { b: thema.schreiben ? lies('b') : null, s: lies('s') });
+    P.querySelectorAll('.falsch').forEach(x => x.classList.remove('falsch'));
+    e.falsch.forEach(id => P.querySelector(`[data-f="${id}"]`).parentElement.classList.add('falsch'));
+    $('meldung').textContent = e.text; $('meldung').className = e.ok ? 'gut' : 'nein';
+    if (!e.ok && ++versuche >= 2) $('weg').hidden = false;
+  }
+  function zeige(key) {
+    document.querySelectorAll('#nummern button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $('blatt').hidden = key !== 'BLATT'; $('thema').hidden = key === 'BLATT';
+    if (key === 'BLATT') return;
+    thema = THEMEN[key];
+    erklaere(...thema.beispiel); neueProbe();
+  }
+  Object.keys(AUFGABEN).forEach(nr => {
+    const b = document.createElement('button');
+    b.textContent = nr; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Aufgabe ' + nr);
+    b.onclick = () => { zeige(AUFGABEN[nr]); b.setAttribute('aria-pressed', 'true');
+      if (AUFGABEN[nr] !== 'BLATT') $('titel').textContent = `Aufgabe ${nr}: ${thema.titel}`;
+      (AUFGABEN[nr] === 'BLATT' ? $('blatt') : $('thema')).scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    $('nummern').appendChild(b);
+  });
+  document.querySelectorAll('#blatt [data-thema]').forEach(b => b.onclick = () => {
+    zeige(b.dataset.thema); $('blatt').hidden = false; $('titel').textContent = thema.titel; $('thema').scrollIntoView({ behavior: 'smooth' }); });
+  $('weiter').onclick = weiter;
+  $('vonvorn').onclick = () => erklaere(erkl.a, erkl.b);
+  $('pruefen').onclick = pruefen;
+  $('neu').onclick = neueProbe;
+  $('weg').onclick = () => { erklaere(probe[0], probe[1]); $('titel').scrollIntoView({ behavior: 'smooth' }); };
+}
+if (typeof module !== 'undefined') module.exports = { THEMEN, AUFGABEN, rechne, zufall, pruefe };
+</script>
+</body>
+</html>

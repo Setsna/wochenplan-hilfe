@@ -105,6 +105,9 @@
     var G = p.gross, K = p.klein, F = p.faktor, art = wahl(rnd, p.arten), g = ri(rnd, 1, p.maxGross || 9);
     var k = rnd() < 0.35 && F >= 100 ? ri(rnd, 1, 9) : ri(rnd, 1, F - 1), n = g * F + k;
     var regel = '1 ' + G + ' = ' + F + ' ' + K;
+    if (art === 'bisGross') { var sw = p.schritt || 50, nb = ri(rnd, 1, F / sw - 1) * sw;
+      return { art: 'luecken', teile: [nb + ' ' + K + ' + ', { a: String(F - nb) }, ' ' + K + ' = 1 ' + G], tipp: regel + '. Erst bis zum nächsten Hunderter, dann weiter.',
+        weg: [{ typ: 'liste', zeilen: [regel, nb + ' ' + K + ' + ' + (F - nb) + ' ' + K + ' = ' + F + ' ' + K + ' = 1 ' + G] }] }; }
     if (art === 'zuKlein') return { art: 'luecken', teile: [g + ' ' + G + ' ' + k + ' ' + K + ' = ', { a: String(n) }, ' ' + K], tipp: regel,
       weg: [{ typ: 'liste', zeilen: [regel, g + ' ' + G + ' = ' + g * F + ' ' + K, g * F + ' ' + K + ' + ' + k + ' ' + K + ' = ' + n + ' ' + K] }] };
     if (art === 'zuGemischt') return { art: 'luecken', teile: [n + ' ' + K + ' = ', { a: String(g) }, ' ' + G + ' ', { a: String(k) }, ' ' + K], tipp: regel,
@@ -119,11 +122,15 @@
   function zufall(p, rnd) {
     rnd = rnd || Math.random;
     var a, b, q, i, u;
+    if (p.typ === 'minus' && p.tausend) {                                       // 1000 − b, dreimal Übertrag
+      for (i = 0; i < 20000; i++) { b = ri(rnd, 112, 899); if (b % 10 && !(p.nicht && b === p.nicht[1])) return { art: 'minus', a: 1000, b: b, schreiben: !!p.schreiben }; }
+    }
     if (p.typ === 'minus') {
       for (i = 0; i < 20000; i++) {
         a = ri(rnd, 100, 999); b = p.stellenB === 2 ? ri(rnd, 10, 99) : ri(rnd, 100, 999);
         if (a - b < 100) continue;
         u = minus(a, b).schritte.map(function (x) { return x.ueb; });
+        if (p.nullOben && Math.floor(a / 10) % 10 !== 0) continue;
         if (u[0] === p.ue[0] && u[1] === p.ue[1] && !u[2] && !(p.nicht && a === p.nicht[0] && b === p.nicht[1])) return { art: 'minus', a: a, b: b, schreiben: !!p.schreiben };
       }
       throw new Error('keine Minusaufgabe gefunden');
@@ -160,6 +167,7 @@
         if (a % 10 === 0) continue;
         var merken = malEin(a, z1).schritte.filter(function (x) { return x.merke; }).length;
         if (p.merken !== undefined && merken !== p.merken) continue;
+        if (p.max && a * z1 > p.max) continue;
         b = z1 * Math.pow(10, kz);
         return { art: 'luecken', teile: ['Rechne schriftlich im Heft: ', a + ' · ' + b + ' = ', { a: String(a * b) }],
           tipp: kz ? 'Rechne erst ohne die Null' + (kz > 1 ? 'en' : '') + '. Hänge dann ' + (kz > 1 ? 'zwei Nullen' : 'die Null') + ' an.' : 'Fange rechts bei den Einern an.', weg: [{ typ: 'mal', a: a, b: b, stil: p.stil }] };
@@ -167,13 +175,86 @@
       throw new Error('keine Malaufgabe gefunden');
     }
     if (p.typ === 'ueberschlag') {
+      var auf = p.auf || 10, o = p.op || '+', wort = auf === 100 ? 'Hunderter' : 'Zehner';
       for (i = 0; i < 20000; i++) {
-        a = ri(rnd, 112, 489); b = ri(rnd, 112, 489);
-        if (a % 10 === 5 || b % 10 === 5 || a % 10 === 0 || b % 10 === 0) continue;
-        var ra = Math.round(a / 10) * 10, rb = Math.round(b / 10) * 10;
-        return { art: 'luecken', teile: ['Überschlag, runde auf Zehner: ', a + ' + ' + b + ' ≈ ', { a: String(ra) }, ' + ', { a: String(rb) }, ' = ', { a: String(ra + rb) }], tipp: 'Runde jede Zahl auf Zehner.',
-          weg: [{ typ: 'liste', zeilen: [a + ' ≈ ' + ra, b + ' ≈ ' + rb, 'Ü: ' + ra + ' + ' + rb + ' = ' + (ra + rb)] }] };
+        a = ri(rnd, 112, o === '+' ? 489 : 989); b = ri(rnd, 112, o === '+' ? 489 : 989);
+        if (o !== '+' && a - b < 150) continue;
+        var ha = Math.floor(a / (auf / 10)) % 10, hb = Math.floor(b / (auf / 10)) % 10;
+        if (ha === 5 || hb === 5 || a % auf === 0 || b % auf === 0) continue;
+        var ra = Math.round(a / auf) * auf, rb = Math.round(b / auf) * auf, re = o === '+' ? ra + rb : ra - rb;
+        if (re <= 0) continue;
+        return { art: 'luecken', teile: ['Überschlag, runde auf ' + wort + ': ', a + ' ' + o + ' ' + b + ' ≈ ', { a: String(ra) }, ' ' + o + ' ', { a: String(rb) }, ' = ', { a: String(re) }], tipp: 'Runde jede Zahl auf ' + wort + '.',
+          weg: [{ typ: 'liste', zeilen: [a + ' ≈ ' + ra, b + ' ≈ ' + rb, 'Ü: ' + ra + ' ' + o + ' ' + rb + ' = ' + re] }] };
       }
+    }
+    // Kopfrechnen und einfache Rechnungen. a, b, q: [von, bis, Schritt]. op: + − · :   weg: Zeilen mit {a} {b} {e} {r}
+    if (p.typ === 'rechnen') {
+      var op = p.op || '+', zz = function (r) { var st = r[2] || 1; return ri(rnd, Math.ceil(r[0] / st), Math.floor(r[1] / st)) * st; }, erg, rest;
+      for (i = 0; i < 20000; i++) {
+        rest = 0;
+        if (op === ':') { b = zz(p.b); erg = zz(p.q || [2, 10]); rest = p.rest ? ri(rnd, 1, b - 1) : 0; a = erg * b + rest; }
+        else { a = zz(p.a); b = zz(p.b); erg = op === '+' ? a + b : op === '−' ? a - b : a * b; }
+        if (erg < (p.min === undefined ? 0 : p.min) || (p.max !== undefined && erg > p.max) || a === b) continue;
+        var tl = [(p.text || '') + pu(a) + ' ' + op + ' ' + pu(b) + ' = ', { a: String(erg) }];
+        if (p.rest) tl.push(' R ', { a: String(rest) });
+        var fuell = function (s) { return s.replace(/\{a\}/g, pu(a)).replace(/\{b\}/g, pu(b)).replace(/\{e\}/g, pu(erg)).replace(/\{r\}/g, rest); };
+        return { art: 'luecken', teile: tl, tipp: p.tipp || '', weg: p.weg ? [{ typ: 'liste', zeilen: p.weg.map(fuell) }] : [] };
+      }
+      throw new Error('keine Rechenaufgabe gefunden');
+    }
+    // Halbschriftlich schrittweise: erst die Zehner, dann die Einer
+    if (p.typ === 'schrittweise') {
+      var so = p.op || '+';
+      for (i = 0; i < 20000; i++) {
+        a = ri(rnd, 120, 899); b = ri(rnd, 12, 98);
+        if (b % 10 === 0) continue;
+        var bz = b - b % 10, be = b % 10, zw = so === '+' ? a + bz : a - bz, e3 = so === '+' ? zw + be : zw - be;
+        if (e3 < 100 || e3 > 999) continue;
+        return { art: 'luecken', teile: ['Rechne schrittweise im Heft: ' + a + ' ' + so + ' ' + b + ' = ', { a: String(e3) }], tipp: 'Erst die Zehner, dann die Einer.',
+          weg: [{ typ: 'liste', zeilen: ['Erst die Zehner: ' + a + ' ' + so + ' ' + bz + ' = ' + zw, 'Dann die Einer: ' + zw + ' ' + so + ' ' + be + ' = ' + e3, 'Ergebnis: ' + a + ' ' + so + ' ' + b + ' = ' + e3] }] };
+      }
+    }
+    // Fehlende Ziffer in der ersten Zahl (schriftlich plus oder minus)
+    if (p.typ === 'luecke') {
+      var lop = p.op || '+';
+      for (i = 0; i < 20000; i++) {
+        a = ri(rnd, 100, 999); b = ri(rnd, 100, 999);
+        var le = lop === '−' ? a - b : a + b;
+        if (le < 100 || le > 999) continue;
+        var lst = ri(rnd, 0, 2), las = String(a).split(''); las[2 - lst] = '□';
+        return { art: 'luecken', teile: ['Welche Ziffer fehlt? ' + las.join('') + ' ' + lop + ' ' + b + ' = ' + le + '. Die Ziffer heißt ', { a: String(stelle(a, lst)) }],
+          tipp: lop === '−' ? 'Die Plusaufgabe hilft dir: unten plus Ergebnis gleich oben.' : 'Rechne Spalte für Spalte von unten nach oben und achte auf den Übertrag.',
+          weg: [lop === '−' ? { typ: 'minus', a: a, b: b } : { typ: 'rechnung', z: [a, b] }] };
+      }
+    }
+    // Probe zur Minusaufgabe: Stimmt das Ergebnis?
+    if (p.typ === 'minusprobe') {
+      for (i = 0; i < 20000; i++) {
+        a = ri(rnd, 300, 999); b = ri(rnd, 112, a - 100);
+        var c = a - b; if (rnd() < 0.5) c += wahl(rnd, [10, -10, 100, -100]);
+        if (c < 10 || c > 999) continue;
+        var ok2 = b + c === a;
+        return { art: 'luecken', teile: ['Stimmt ' + a + ' − ' + b + ' = ' + c + '? Rechne die Probe: ' + b + ' + ' + c + ' = ', { a: String(b + c) }, '. Stimmt die Aufgabe? Schreibe ja oder nein: ', { a: ok2 ? 'ja' : 'nein' }],
+          tipp: 'Probe: unten plus Ergebnis gleich oben.',
+          weg: [{ typ: 'liste', zeilen: [b + ' + ' + c + ' = ' + (b + c), ok2 ? 'Das ist die obere Zahl. Die Aufgabe stimmt.' : 'Das ist nicht ' + a + '. Die Aufgabe ist falsch. Richtig ist ' + a + ' − ' + b + ' = ' + (a - b) + '.'] }] };
+      }
+    }
+    // Zeitspanne zwischen zwei Uhrzeiten (über die volle Stunde springen)
+    if (p.typ === 'zeitspanne') {
+      var s0 = ri(rnd, 7, 16) * 60 + ri(rnd, 1, 11) * 5, d = ri(rnd, 13, 34) * 5, e0 = s0 + d, voll = Math.ceil(s0 / 60) * 60;
+      var uz = function (m) { return Math.floor(m / 60) + ':' + zwei(m % 60); }, hz = Math.floor((e0 - voll) / 60), rz = e0 - voll - hz * 60;
+      var zl = ['Bis zur vollen Stunde: ' + uz(s0) + ' Uhr → ' + uz(voll) + ' Uhr = ' + (voll - s0) + ' min'];
+      if (hz) zl.push('Dann: ' + uz(voll) + ' Uhr → ' + uz(voll + hz * 60) + ' Uhr = ' + hz + ' h');
+      if (rz) zl.push('Dann: ' + uz(voll + hz * 60) + ' Uhr → ' + uz(e0) + ' Uhr = ' + rz + ' min');
+      zl.push('Zusammen: ' + Math.floor(d / 60) + ' h ' + (d % 60) + ' min');
+      return { art: 'luecken', teile: ['Von ' + uz(s0) + ' Uhr bis ' + uz(e0) + ' Uhr sind es ', { a: String(Math.floor(d / 60)) }, ' h ', { a: String(d % 60) }, ' min.'],
+        tipp: 'Springe zuerst bis zur vollen Stunde.', weg: [{ typ: 'liste', zeilen: zl }] };
+    }
+    // Uhrzeit am Nachmittag oder Abend in der 24-Stunden-Schreibweise
+    if (p.typ === 'uhr24') {
+      var hh = ri(rnd, 1, 11), mm = ri(rnd, 0, 11) * 5;
+      return { art: 'luecken', teile: [hh + ':' + zwei(mm) + ' Uhr ' + (hh >= 6 ? 'am Abend' : 'am Nachmittag') + ' = ', { a: (hh + 12) + ':' + zwei(mm) }, ' Uhr'],
+        tipp: 'Am Nachmittag und am Abend rechne ich 12 Stunden dazu.', weg: [{ typ: 'liste', zeilen: [hh + ' + 12 = ' + (hh + 12), hh + ':' + zwei(mm) + ' Uhr ' + (hh >= 6 ? 'am Abend' : 'am Nachmittag') + ' = ' + (hh + 12) + ':' + zwei(mm) + ' Uhr'] }] };
     }
     if (p.typ === 'malprobe') {
       b = ri(rnd, 2, 9); q = ri(rnd, 102, Math.floor(999 / b)); a = q * b;
@@ -181,7 +262,7 @@
         weg: [{ typ: 'liste', zeilen: [q + ' · ' + b + ' = ' + a, 'Das ist die Zahl vom Anfang. Also stimmt ' + a + ' : ' + b + ' = ' + q + '.'] }] };
     }
     if (p.typ === 'einheiten') return einheiten(p, rnd);
-    if (p.typ === 'fragen') { var f = wahl(rnd, p.liste); return { art: 'luecken', teile: f.teile, tipp: f.tipp || '', weg: f.weg ? [{ typ: 'liste', zeilen: f.weg }] : [] }; }
+    if (p.typ === 'fragen') { var f = wahl(rnd, p.liste); return { art: 'luecken', teile: f.teile, tipp: f.tipp || '', weg: f.weg ? [{ typ: 'liste', zeilen: f.weg }] : [], r: f.r }; }
     throw new Error('unbekannte Probe: ' + p.typ);
   }
 
@@ -206,7 +287,11 @@
   }
   function pruefeLuecken(aufgabe, eingaben) {
     var soll = aufgabe.teile.filter(function (t) { return typeof t === 'object'; }), falsch = [];
-    soll.forEach(function (t, i) { if (norm(eingaben[i]) !== norm(t.a)) falsch.push(i); });
+    soll.forEach(function (t, i) {
+      var ein = String(eingaben[i] == null ? '' : eingaben[i]);
+      if (/:/.test(t.a)) ein = ein.replace(/[.,]/g, ':');                       // 14.30 oder 14,30 gilt als 14:30
+      if (norm(ein) !== norm(t.a)) falsch.push(i);
+    });
     return { ok: !falsch.length, falsch: falsch, text: falsch.length ? 'Das stimmt noch nicht.' + (aufgabe.tipp ? ' Tipp: ' + aufgabe.tipp : '') : 'Richtig! Jetzt schaffst du die Aufgabe in deinem Plan.' };
   }
   // ein = {b:[Ziffern von links] oder null, s:[Ziffern von links]}

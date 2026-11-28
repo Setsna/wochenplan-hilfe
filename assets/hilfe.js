@@ -463,6 +463,9 @@
       aus(); g.spalte(s.i).forEach(function (e) { e.classList.add('aktiv'); });
       s.schreibe.split('').reverse().forEach(function (c, j) { g.zelle('zs', s.i + j).textContent = c; });
       if (s.ueb) g.zelle('zue', s.i + 1).textContent = String(s.ueb);
+      // 28.11.2026: Die letzte Spalte schreibt beide Ziffern auf einmal (98763 + 45678). Der Übertrag in die neue Stelle
+      // gehört trotzdem ins Raster, wie auf dem Lösungsblatt und auf der Erklärkarte.
+      if (nr === r.schritte.length - 1 && s.schreibe.length > 1) { var zu = g.zelle('zue', s.i + 1); if (zu) zu.textContent = s.schreibe.slice(0, -1); }
       sag(bs.schritte && bs.schritte[nr] ? bs.schritte[nr] : s.text);
     }); });
     (bs.schritte || []).slice(r.schritte.length).concat(bs.schritte_plus || []).forEach(function (t) { schritte.push(function () { aus(); sag(t); }); });

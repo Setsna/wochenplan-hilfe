@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Verben und Zeitformen · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=15">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Verben und Zeitformen</h1>
+  <p id="kopfUnter">Deutsch · Klasse 4 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Verben und Zeitformen","woche":1,"aufgaben":{"1":"P","2":"P","3":"T","4":"T","5":"F","6":"F","7":"Q","8":"T"},"themen":{"P":{"titel":"Präsens","bausteine":[{"typ":"liste","titel":"Das Präsens","zeilen":["Das Präsens zeigt, was gerade passiert oder sich immer wiederholt.","Die Endung passt zur Person: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie -en."]},{"typ":"tabelle","titel":"Manchmal ändert sich der Wortstamm","kopf":["Grundform","du","er"],"fest":1,"zeilen":[["lesen","du liest","er liest"],["fangen","du fängst","er fängt"]]}],"merk":"Präsens: Das passiert jetzt oder immer wieder.","probe":{"typ":"fragen","liste":[{"teile":["du (spielen) → du ",{"a":"spielst","exakt":true}],"r":["'spielst'"],"tipp":"Bei du endet das Verb auf -st."},{"teile":["er (tragen) → er ",{"a":"trägt","exakt":true}],"r":["'trägt'"],"tipp":"Aus a wird ä."},{"teile":["wir (klettern) → wir ",{"a":"klettern","exakt":true}],"r":["'klettern'"],"tipp":"Bei wir sieht das Verb aus wie die Grundform."}]}},"T":{"titel":"Präteritum","bausteine":[{"typ":"liste","titel":"Das Präteritum","zeilen":["Das Präteritum zeigt, dass etwas vergangen ist.","Du benutzt es vor allem beim Schreiben, zum Beispiel in Geschichten."]},{"typ":"tabelle","titel":"Präsens → Präteritum","kopf":["Präsens","Präteritum"],"fest":1,"zeilen":[["Der Zug hält.","Der Zug hielt."],["Wir lachen laut.","Wir lachten laut."],["Opa liest die Zeitung.","Opa las die Zeitung."]]}],"merk":"Präteritum: vergangen, beim Schreiben.","probe":{"typ":"fragen","liste":[{"teile":["ich tanze → ich ",{"a":"tanzte","exakt":true}],"r":["'tanzte'"],"tipp":"Hänge -te an den Wortstamm."},{"teile":["sie ruft → sie ",{"a":"rief","exakt":true}],"r":["'rief'"],"tipp":"rufen ändert sich ganz: rief."},{"teile":["wir gehen → wir ",{"a":"gingen","exakt":true}],"r":["'gingen'"],"tipp":"gehen – ging. Bei wir: gingen."},{"teile":["er trinkt → er ",{"a":"trank","exakt":true}],"r":["'trank'"],"tipp":"i wird zu a."}]}},"F":{"titel":"Perfekt","bausteine":[{"typ":"liste","titel":"Das Perfekt","zeilen":["Das Perfekt benutzt du beim Erzählen von Vergangenem.","Es hat zwei Teile: haben oder sein und ein weiteres Verb.","Ich bin nach Hause gerannt. Wir haben eine Laterne gebastelt."]},{"typ":"frage","titel":"Haben oder sein?","text":"Der Ball … ins Wasser gefallen.","hinweis":"Bewegt sich etwas von einem Ort zum anderen? Dann meist sein.","loesung":"Der Ball ist ins Wasser gefallen."}],"merk":"Perfekt: haben oder sein plus ein weiteres Verb.","probe":{"typ":"fragen","liste":[{"teile":["Ich ",{"a":"bin","exakt":true}," zur Schule geradelt. (bin oder habe)"],"r":["'bin'"],"tipp":"Du bewegst dich von einem Ort zum anderen."},{"teile":["Wir ",{"a":"haben","exakt":true}," Kuchen gegessen. (sind oder haben)"],"r":["'haben'"],"tipp":"Essen ist keine Bewegung zu einem Ort."},{"teile":["Sie malt. → Sie hat ",{"a":"gemalt","exakt":true},"."],"r":["'gemalt'"],"tipp":"ge- vorne, -t hinten."}]}},"Q":{"titel":"Zeitformen-Quiz mit einem Partner","bausteine":[{"typ":"liste","titel":"So geht es","zeilen":["1.  Ein Kind liest einen Satz im Präsens vor.","2.  Das andere Kind sagt den Satz im Präteritum und im Perfekt.","3.  Stimmt es? Dann tauscht ihr.","4.  Zum Schluss schreibt jeder Sätze ins Schreibheft."]}],"merk":"Präteritum beim Schreiben, Perfekt beim Erzählen.","ohneProbe":"Das übst du zusammen mit deinem Partner."}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=15"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Werbung · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=15">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Werbung</h1>
+  <p id="kopfUnter">Deutsch · Klasse 4 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Werbung","woche":1,"aufgaben":{"1":"A","2":"S","3":"S","4":"D","5":"W","6":"W","7":"W"},"themen":{"A":{"titel":"Adjektive mit -ig, -lich und -isch","bausteine":[{"typ":"tabelle","titel":"Beispiele","kopf":["Nomen","Adjektiv"],"fest":1,"zeilen":[["der Bart","bärtig"],["der Freund","freundlich"]]},{"typ":"liste","titel":"Merke","zeilen":["Adjektive schreibst du klein.","Sprich das Adjektiv laut. Klingt es richtig?"]}],"merk":"Mit -ig, -lich, -isch bilde ich Adjektive.","probe":{"typ":"fragen","liste":[{"teile":["der Durst → ",{"a":"durstig","exakt":true}],"r":["'durstig'"],"tipp":"-ig."},{"teile":["der Herbst → ",{"a":"herbstlich","exakt":true}],"r":["'herbstlich'"],"tipp":"-lich."},{"teile":["das Tier → ",{"a":"tierisch","exakt":true}],"r":["'tierisch'"],"tipp":"-isch."}]}},"S":{"titel":"Weiterschwingen und ableiten","bausteine":[{"typ":"liste","titel":"Weiterschwingen","zeilen":["Am Wortende hörst du -ig oder -ich nicht genau.","Schwinge weiter: ein lustiges Spiel, also: lustig."]},{"typ":"liste","titel":"Ableiten","zeilen":["ä oder e? äu oder eu?","Suche ein verwandtes Wort mit a oder au: die Hände – die Hand, die Bäume – der Baum.","Gibt es keins, schreibst du e oder eu."]}],"merk":"Weiterschwingen bei -ig, ableiten bei ä und äu.","probe":{"typ":"fragen","liste":[{"teile":["fleiß_ (g oder ch): ",{"a":"g"}],"r":["'g'"],"tipp":"ein fleißiges Kind."},{"teile":["die W_nde (ä oder e): ",{"a":"ä"}],"r":["'ä'"],"tipp":"die Wand."},{"teile":["die M_se (äu oder eu): ",{"a":"äu"}],"r":["'äu'"],"tipp":"die Maus."},{"teile":["der Fr_nd (äu oder eu): ",{"a":"eu"}],"r":["'eu'"],"tipp":"Es gibt kein Wort mit au."}]}},"D":{"titel":"Wendediktat mit einem Partner","bausteine":[{"typ":"liste","titel":"So geht es","zeilen":["1.  Lies den Text einmal ganz vor.","2.  Diktiere Abschnitt für Abschnitt.","3.  Lies am Ende den ganzen Text noch einmal.","4.  Tauscht die Rollen.","5.  Kontrolliert gegenseitig. Falsche Wörter 3-mal ins Lernwörterheft."]}],"merk":"So übst du für das Diktat.","ohneProbe":"Das übst du zusammen mit deinem Partner."},"W":{"titel":"Werbung","bausteine":[{"typ":"liste","titel":"Was ist Werbung?","zeilen":["Werbung will, dass wir etwas kaufen oder benutzen.","Es gibt sie im Fernsehen, im Radio, auf Plakaten, in Zeitungen und im Internet.","Früher gab es Werbung auf dem Markt: Händler riefen laut ihre Waren aus."]},{"typ":"liste","titel":"Tipp","zeilen":["Lies jeden Text auf dem Arbeitsblatt genau.","Beim Lückentext: Probiere jedes Wort aus dem Kasten."]}],"merk":"Werbung will, dass wir etwas kaufen.","probe":{"typ":"fragen","liste":[{"teile":["Werbung, die du im Auto hörst, heißt …werbung: ",{"a":"Radio"}],"r":["'Radio'"],"tipp":"Was läuft im Auto?"},{"teile":["Werbung auf einem großen Poster an der Straße heißt …werbung: ",{"a":"Plakat"}],"r":["'Plakat'"],"tipp":"Ein großes Poster nennt man so."}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=15"></script>
+</body>
+</html>

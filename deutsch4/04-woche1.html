@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Gedichte · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=15">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Gedichte</h1>
+  <p id="kopfUnter">Deutsch · Klasse 4 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Gedichte","woche":1,"aufgaben":{"1":"R","2":"S","3":"B","4":"V","5":"V"},"themen":{"R":{"titel":"Reime","bausteine":[{"typ":"liste","titel":"Was ist ein Reim?","zeilen":["Reimwörter klingen am Ende gleich: Baum – Traum, Licht – Gedicht.","Sie müssen nicht gleich geschrieben werden: Schuh – Kuh, aber auch Stuhl – cool.","Sie können verschieden viele Silben haben und verschiedene Wortarten sein."]},{"typ":"frage","titel":"Probiere","text":"Was reimt sich auf „Sonne“?","hinweis":"Sprich das Wort laut. Was klingt am Ende gleich?","loesung":"Tonne, Wonne"}],"merk":"Reimwörter klingen am Ende gleich.","probe":{"typ":"fragen","liste":[{"teile":["Was reimt sich auf „Topf“? (Kopf, Hut, Tisch) ",{"a":"Kopf"}],"r":["'Kopf'"],"tipp":"Sprich die Wörter laut: Topf – …opf."},{"teile":["Was reimt sich auf „Mantel“? (Mütze, Hantel, Schal) ",{"a":"Hantel"}],"r":["'Hantel'"],"tipp":"Hör auf das Ende: …antel."},{"teile":["Was reimt sich auf „singen“? (springen, sagen, sehen) ",{"a":"springen"}],"r":["'springen'"],"tipp":"Hör auf das Ende: …ingen."}]}},"S":{"titel":"Paarreim und Kreuzreim","bausteine":[{"typ":"tabelle","titel":"Reimschema","kopf":["Name","Schema"],"fest":1,"zeilen":[["Paarreim","a a b b"],["Kreuzreim","a b a b"]]},{"typ":"liste","titel":"So gehst du vor","zeilen":["1.  Suche die Reimwörter am Ende der Verse.","2.  Male Reimpaare in der gleichen Farbe an.","3.  Reimen sich zwei Verse nacheinander? Paarreim.","4.  Reimt sich jeder zweite Vers? Kreuzreim."]},{"typ":"liste","titel":"Beispiel Kreuzreim","zeilen":["Der Wind pfeift übers Feld,","die Blätter fliegen weit.","Ganz grau ist jetzt die Welt,","bald ist es Winterzeit."]}],"merk":"Paarreim: a a b b. Kreuzreim: a b a b.","probe":{"typ":"fragen","liste":[{"teile":["Vers 1 reimt sich auf Vers 2, Vers 3 auf Vers 4. Das ist ein ",{"a":"Paarreim"}],"r":["'Paarreim'"],"tipp":"Zwei Verse direkt nacheinander: a a b b."},{"teile":["Vers 1 reimt sich auf Vers 3, Vers 2 auf Vers 4. Das ist ein ",{"a":"Kreuzreim"}],"r":["'Kreuzreim'"],"tipp":"Jeder zweite Vers: a b a b."},{"teile":["Wo stehen die Reime meistens? Am … eines Verses: ",{"a":"Ende"}],"r":["'Ende'"],"tipp":"Schau auf das letzte Wort in jeder Zeile."}]}},"B":{"titel":"Bildsprache","bausteine":[{"typ":"tabelle","titel":"Aus einfach wird bildhaft","kopf":["einfach","bildhaft"],"fest":1,"zeilen":[["Es regnet.","Der Regen trommelt ans Fenster."],["Der Hund ist schnell.","Der Hund flitzt wie der Blitz."]]},{"typ":"liste","titel":"Vergleiche mit „wie“","zeilen":["stark wie ein Bär","kalt wie Eis"]}],"merk":"Bildsprache macht einen Text lebendig.","probe":{"typ":"fragen","liste":[{"teile":["Welcher Satz ist bildhafter? A: Der Mann geht. B: Der Mann schlurft müde nach Hause. ",{"a":"B"}],"r":["'B'"],"tipp":"In welchem Satz kannst du dir mehr vorstellen?"},{"teile":["Welcher Satz ist bildhafter? A: Die Sonne lacht vom Himmel. B: Die Sonne scheint. ",{"a":"A"}],"r":["'A'"],"tipp":"Kann die Sonne wirklich lachen? Das ist ein Bild."},{"teile":["Ist „hart wie Stein“ ein Vergleich? (ja oder nein) ",{"a":"ja"}],"r":["'ja'"],"tipp":"Vergleiche haben oft das Wort „wie“."}]}},"V":{"titel":"Ein Gedicht auswendig lernen und vortragen","bausteine":[{"typ":"liste","titel":"Auswendig lernen","zeilen":["1.  Lies das ganze Gedicht laut.","2.  Lerne Strophe für Strophe.","3.  Sag jede Strophe ohne Blatt auf.","4.  Dann alles zusammen."]},{"typ":"liste","titel":"Vortragen","zeilen":["Sprich laut, langsam und deutlich.","Mach am Ende eines Verses eine kleine Pause.","Schau die Zuhörer an."]}],"merk":"Lerne Strophe für Strophe.","ohneProbe":"Das übst du mit Anton und mit deinem Partner."}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=15"></script>
+</body>
+</html>

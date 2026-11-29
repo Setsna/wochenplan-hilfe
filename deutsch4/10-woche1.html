@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Stolperwörter · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=15">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Stolperwörter</h1>
+  <p id="kopfUnter">Deutsch · Klasse 4 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Stolperwörter","woche":1,"aufgaben":{"1":"M","2":"K","3":"S","4":"H","5":"M","6":"X"},"themen":{"M":{"titel":"Häufige Merkwörter","bausteine":[{"typ":"liste","titel":"Merkwörter","zeilen":["Bei Merkwörtern hilft keine Regel. Du musst sie dir merken.","Schreibe sie ins Lernwörterheft und übe sie oft.","Im Zweifel: Schlage im Wörterbuch nach."]}],"merk":"Merkwörter muss ich mir merken.","probe":{"typ":"fragen","liste":[{"teile":["Schreibe richtig: WIEDER → ",{"a":"wieder","exakt":true}],"r":["'wieder'"],"tipp":"Klein, mit ie."},{"teile":["Schreibe richtig: ZIEMLICH → ",{"a":"ziemlich","exakt":true}],"r":["'ziemlich'"],"tipp":"Klein, mit ie."},{"teile":["Schreibe richtig: MORGENS → ",{"a":"morgens","exakt":true}],"r":["'morgens'"],"tipp":"„morgens“ schreibst du klein."}]}},"K":{"titel":"k oder ck, z oder tz","bausteine":[{"typ":"liste","titel":"So entscheidest du","zeilen":["Sprich das Wort langsam.","Kurzer Vokal: ck oder tz. der Rock, die Tatze","Langer Vokal oder nach l, n, r: k oder z. die Birke, das Salz"]}],"merk":"Kurzer Vokal: ck, tz. Sonst: k, z.","probe":{"typ":"fragen","liste":[{"teile":["die De_e (k oder ck): ",{"a":"ck"}],"r":["'ck'"],"tipp":"Das e klingt kurz: die Decke."},{"teile":["der Pil_ (z oder tz): ",{"a":"z"}],"r":["'z'"],"tipp":"Nach l steht nur z."},{"teile":["der Bli_ (z oder tz): ",{"a":"tz"}],"r":["'tz'"],"tipp":"Das i klingt kurz."}]}},"S":{"titel":"ss oder ß","bausteine":[{"typ":"liste","titel":"So entscheidest du","zeilen":["Kurzer Laut davor: ss. das Fass","Langer Laut oder Zwielaut (ei, au, eu) davor: ß. der Kloß, heiß"]}],"merk":"Kurz: ss. Lang oder ei, au, eu: ß.","probe":{"typ":"fragen","liste":[{"teile":["der Reisepa_ (ss oder ß): ",{"a":"ss"}],"r":["'ss'"],"tipp":"Das a in Pass klingt kurz."},{"teile":["drau_en (ss oder ß): ",{"a":"ß"}],"r":["'ß'"],"tipp":"au ist ein Zwielaut."},{"teile":["das Schlo_ (ss oder ß): ",{"a":"ss"}],"r":["'ss'"],"tipp":"Das o klingt kurz."}]}},"H":{"titel":"Wörter mit h","bausteine":[{"typ":"liste","titel":"Zwei Arten von h","zeilen":["Dehnungs-h: Du hörst es nicht. Der Vokal davor ist lang. die Kuh, der Lohn","Silbentrennendes h: Es steht am Anfang der zweiten Silbe. se-hen, dre-hen"]}],"merk":"Ein h nach dem Vokal macht ihn lang.","probe":{"typ":"fragen","liste":[{"teile":["die Ba_n (a oder ah): ",{"a":"ah"}],"r":["'ah'"],"tipp":"Das a klingt lang: die Bahn."},{"teile":["Wo steht das h in „mä-hen“? Am Anfang der … Silbe ",{"a":"zweiten"}],"r":["'zweiten'"],"tipp":"Klatsche: mä – hen."}]}},"X":{"titel":"Arbeitsblatt Stolperwörter","text":"Welche Nummer auf dem Blatt?","verweis":[{"thema":"K","knopf":"Nr. 1 k/ck und z/tz"},{"thema":"S","knopf":"Nr. 2 ss oder ß"},{"thema":"M","knopf":"Nr. 3 Partnerdiktat"}]}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=15"></script>
+</body>
+</html>

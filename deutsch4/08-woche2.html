@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Sätze und Satzglieder · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=15">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Sätze und Satzglieder</h1>
+  <p id="kopfUnter">Deutsch · Klasse 4 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Sätze und Satzglieder","woche":2,"aufgaben":{"1":"R","2":"R","3":"R","4":"E","5":"S","6":"S","7":"R"},"themen":{"R":{"titel":"Wörtliche Rede: Begleitsatz vorne und hinten","bausteine":[{"typ":"tabelle","titel":"So setzt du die Zeichen","kopf":["Begleitsatz","Beispiel"],"fest":1,"zeilen":[["vorne: Doppelpunkt","Der Koch sagt: „Die Suppe ist fertig.“"],["hinten: Komma","„Kommst du mit?“, fragt Tom."]]},{"typ":"liste","titel":"Merke","zeilen":["Fragezeichen und Ausrufezeichen bleiben in der Rede stehen.","Steht der Begleitsatz hinten, fällt der Punkt der Rede weg: „Die Suppe ist heiß“, warnt Mama.","Steht der Begleitsatz in der Mitte, brauchst du zwei Kommas (Aufgabe 1, Nr. 3 und Aufgabe 4)."]}],"merk":"Vorne: Doppelpunkt. Hinten: Komma.","probe":{"typ":"fragen","liste":[{"teile":["Der Lehrer sagt",{"a":":"}," „Packt eure Sachen ein.“"],"r":["':'"],"tipp":"Begleitsatz vorne: Doppelpunkt."},{"teile":["„Wo ist mein Schal?“",{"a":","}," fragt Jana."],"r":["','"],"tipp":"Begleitsatz hinten: Komma nach dem Redezeichen oben."},{"teile":["„Es schneit“, ruft Paul",{"a":"."}],"r":["'.'"],"tipp":"Am Ende des ganzen Satzes steht ein Punkt."}]}},"E":{"titel":"Der eingeschobene Begleitsatz","bausteine":[{"typ":"liste","titel":"Begleitsatz in der Mitte","zeilen":["Der Begleitsatz unterbricht die wörtliche Rede.","Davor und danach steht ein Komma.","„Heute“, ruft die Trainerin, „trainieren wir draußen.“"]}],"merk":"In der Mitte: zwei Kommas.","probe":{"typ":"fragen","liste":[{"teile":["Wie viele Kommas brauchst du bei einem eingeschobenen Begleitsatz? ",{"a":"2"}],"r":["'2'"],"tipp":"Eins davor, eins danach."},{"teile":["„Morgen“, sagt Opa",{"a":","}," „fahren wir ans Meer.“"],"r":["','"],"tipp":"Nach dem Begleitsatz kommt das zweite Komma."}]}},"S":{"titel":"Subjekt und Prädikat","bausteine":[{"typ":"tabelle","titel":"So fragst du","kopf":["Frage","Satzglied"],"fest":1,"zeilen":[["Wer oder was …?","Subjekt (blau)"],["Was tut …?","Prädikat (rot)"]]},{"typ":"liste","titel":"Beispiele","zeilen":["Der Hund bellt laut. Subjekt: der Hund. Prädikat: bellt.","Der Zug fährt pünktlich ab. Das Prädikat hat zwei Teile: fährt … ab."]}],"merk":"Wer oder was? Subjekt. Was tut? Prädikat.","probe":{"typ":"fragen","liste":[{"teile":["Die Kinder singen ein Lied. Subjekt: ",{"a":"Die Kinder"}],"r":["'Die Kinder'"],"tipp":"Wer oder was singt?"},{"teile":["Mein Bruder liest ein Comic. Prädikat: ",{"a":"liest"}],"r":["'liest'"],"tipp":"Was tut mein Bruder?"},{"teile":["Die Sonne geht unter. Prädikat: geht … ",{"a":"unter"}],"r":["'unter'"],"tipp":"Das Prädikat hat zwei Teile."}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=15"></script>
+</body>
+</html>

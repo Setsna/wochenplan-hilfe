@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Nomen und Pronomen · Woche 3</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=15">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Nomen und Pronomen</h1>
+  <p id="kopfUnter">Deutsch · Klasse 4 · Woche 3</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Nomen und Pronomen","woche":3,"aufgaben":{"1":"W","2":"W","3":"K","4":"W","5":"S"},"themen":{"W":{"titel":"Wortfamilien und Wortstamm","bausteine":[{"typ":"liste","titel":"Wortfamilie","zeilen":["Zu einer Wortfamilie gehören Wörter mit dem gleichen Wortstamm.","rufen, der Anruf, der Zuruf: Der Wortstamm ist ruf.","Der Wortstamm kann sich ein wenig ändern: springen, der Sprung."]},{"typ":"liste","titel":"Oberbegriff oder Wortfamilie?","zeilen":["Oberbegriff: ein Sammelname. Werkzeuge: Säge, Zange, Bohrer.","Wortfamilie: der gleiche Wortstamm. tanzen, der Tanz, die Tänzerin."]},{"typ":"frage","titel":"Gehört das Wort dazu?","text":"rufen, der Anruf, die Rute","hinweis":"Steckt der Wortstamm ruf in jedem Wort?","loesung":"Die Rute gehört nicht dazu. Sie hat nichts mit rufen zu tun."}],"merk":"Eine Wortfamilie hat den gleichen Wortstamm.","probe":{"typ":"fragen","liste":[{"teile":["Welches Wort gehört nicht dazu? schlafen, der Schläfer, die Schlange: ",{"a":"Schlange"}],"r":["'Schlange'"],"tipp":"In welchem Wort steckt schlaf oder schläf nicht?"},{"teile":["Welches Wort gehört nicht dazu? kochen, der Koch, der Kopf: ",{"a":"Kopf"}],"r":["'Kopf'"],"tipp":"In welchem Wort steckt koch nicht?"},{"teile":["Welches Wort gehört nicht dazu? fangen, der Fänger, die Fahne: ",{"a":"Fahne"}],"r":["'Fahne'"],"tipp":"In welchem Wort steckt fang oder fäng nicht?"},{"teile":["Wortfamilie oder Oberbegriff? Rose, Tulpe, Nelke: ",{"a":"Oberbegriff"}],"r":["'Oberbegriff'"],"tipp":"Haben die Wörter den gleichen Wortstamm?"}]}},"K":{"titel":"Das kann ich schon","bausteine":[{"typ":"liste","titel":"Das übst du auf Ballonheft S. 36","zeilen":["Nr. 1: Nomen erkennen","Nr. 2: Anredepronomen in Briefen","Nr. 3: Zusammengesetzte Nomen","Nr. 4: Nomen mit -heit, -keit, -nis, -schaft, -ung","Nr. 5: Oberbegriffe"]},{"typ":"liste","titel":"Merke","zeilen":["Nomen schreibst du groß.","In Briefen schreibst du Sie, Ihr, Ihre, Ihnen groß.","Das Grundwort steht hinten und bestimmt den Artikel.","Nomen mit -heit, -keit, -schaft und -ung haben den Artikel die."]}],"merk":"Hier übst du alles für die Grammatikarbeit.","probe":{"typ":"fragen","liste":[{"teile":["Können ",{"a":"Sie","exakt":true}," mir helfen? (sie oder Sie, höflich)"],"r":["'Sie'"],"tipp":"Höfliche Anrede: groß."},{"teile":["der Zahn + die Bürste → die ",{"a":"Zahnbürste","exakt":true}],"r":["'Zahnbürste'"],"tipp":"Beide Wörter zusammen, groß."},{"teile":["dunkel → die ",{"a":"Dunkelheit","exakt":true}],"r":["'Dunkelheit'"],"tipp":"Hänge -heit an."},{"teile":["Gurke, Möhre, Erbse: ",{"a":"Gemüse"}],"r":["'Gemüse'"],"tipp":"Es wächst im Garten, du kannst es essen, und es ist kein Obst."}]}},"S":{"titel":"Wortfamilien-Spiel mit einem Partner","bausteine":[{"typ":"liste","titel":"So geht es (Arbeitsblatt Nr. 4)","zeilen":["1.  Wählt einen Wortstamm aus dem Kasten.","2.  Schreibt abwechselnd ein Wort aus der Wortfamilie auf Schmierpapier.","3.  Wem kein Wort mehr einfällt, der verliert die Runde.","4.  Kontrolliert gegenseitig: Steckt der Wortstamm drin, und passt die Bedeutung?"]}],"merk":"In jedem Wort einer Wortfamilie steckt der Wortstamm.","ohneProbe":"Das übst du zusammen mit deinem Partner."}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=15"></script>
+</body>
+</html>

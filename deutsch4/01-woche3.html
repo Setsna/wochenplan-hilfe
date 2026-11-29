@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Wiederholung Klasse 3 · Woche 3</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=15">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Wiederholung Klasse 3</h1>
+  <p id="kopfUnter">Deutsch · Klasse 4 · Woche 3</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":4,"lb":"Wiederholung Klasse 3","woche":3,"aufgaben":{"1":"P","2":"A","3":"U","4":"S","5":"S","6":"S","7":"P"},"themen":{"P":{"titel":"Das Perfekt","bausteine":[{"typ":"liste","titel":"Perfekt","zeilen":["Das Perfekt ist Vergangenheit. Du benutzt es vor allem beim Erzählen.","Es hat zwei Teile: haben oder sein und das Partizip am Satzende."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Präsens","Perfekt"],"fest":1,"zeilen":[["Wir backen einen Kuchen.","Wir haben einen Kuchen gebacken."],["Ich laufe nach Hause.","Ich bin nach Hause gelaufen."]]},{"typ":"frage","titel":"haben oder sein?","text":"Die Katze ___ auf den Tisch gesprungen.","hinweis":"Die Katze bewegt sich von einem Ort zum anderen.","loesung":"Die Katze ist auf den Tisch gesprungen."}],"merk":"Bei Bewegung von einem Ort zum anderen meist „sein“, sonst „haben“.","probe":{"typ":"fragen","liste":[{"teile":["er baut → er ",{"a":"hat","exakt":true}," gebaut"],"r":["'hat'"],"tipp":"Bauen ist keine Bewegung von Ort zu Ort: haben."},{"teile":["wir rennen → wir ",{"a":"sind","exakt":true}," gerannt"],"r":["'sind'"],"tipp":"Rennen ist Bewegung: sein."},{"teile":["sie singt → sie hat ",{"a":"gesungen","exakt":true}],"r":["'gesungen'"],"tipp":"singen → gesungen (i wird u)."},{"teile":["du schwimmst → du ",{"a":"bist","exakt":true}," geschwommen"],"r":["'bist'"],"tipp":"du + sein → du bist."}]}},"A":{"titel":"Adjektive vergleichen","bausteine":[{"typ":"tabelle","titel":"Vergleichsstufen","kopf":["Grundstufe","1. Vergleichsstufe","2. Vergleichsstufe"],"fest":1,"zeilen":[["klein","kleiner","am kleinsten"],["warm","wärmer","am wärmsten"],["kurz","kürzer","am kürzesten"]]},{"typ":"liste","titel":"Vergleichen","zeilen":["Mit „als“ vergleichst du: Die Maus ist kleiner als die Katze.","Manchmal kommt ein Umlaut dazu: warm → wärmer."]}],"merk":"Grundstufe – 1. Vergleichsstufe (-er) – 2. Vergleichsstufe (am …-sten).","probe":{"typ":"fragen","liste":[{"teile":["hell – heller – am ",{"a":"hellsten","exakt":true}],"r":["'hellsten'"],"tipp":"Hänge -sten an."},{"teile":["jung – ",{"a":"jünger","exakt":true}," – am jüngsten"],"r":["'jünger'"],"tipp":"u wird ü, dazu -er."},{"teile":["kalt – kälter – am ",{"a":"kältesten","exakt":true}],"r":["'kältesten'"],"tipp":"Nach t kommt -esten: am kältesten."},{"teile":["Ein Bär ist ",{"a":"stärker","exakt":true}," als ein Hase. (stark)"],"r":["'stärker'"],"tipp":"a wird ä, dazu -er."}]}},"U":{"titel":"Satzglieder umstellen","bausteine":[{"typ":"liste","titel":"Umstellprobe","zeilen":["Mein Bruder | liest | abends | im Bett.","Abends | liest | mein Bruder | im Bett.","Im Bett | liest | mein Bruder | abends.","Liest | mein Bruder | abends | im Bett?"]},{"typ":"liste","titel":"Darauf achtest du","zeilen":["Was zusammenbleibt, ist ein Satzglied.","Im Aussagesatz steht das Prädikat an zweiter Stelle.","Im Fragesatz steht das Prädikat vorne."]}],"merk":"Satzglieder bleiben beim Umstellen zusammen.","probe":{"typ":"fragen","liste":[{"teile":["Wir essen um zwölf Uhr. → Um zwölf Uhr ",{"a":"essen","exakt":true}," wir."],"r":["'essen'"],"tipp":"Das Prädikat steht an zweiter Stelle."},{"teile":["Papa fährt morgen nach Hause. → Morgen ",{"a":"fährt","exakt":true}," Papa nach Hause."],"r":["'fährt'"],"tipp":"Das Prädikat steht an zweiter Stelle."},{"teile":["Die Kinder malen im Klassenraum. → Fragesatz: ",{"a":"Malen","exakt":true}," die Kinder im Klassenraum?"],"r":["'Malen'"],"tipp":"Im Fragesatz steht das Prädikat vorne. Satzanfang groß."}]}},"S":{"titel":"Satzglieder bestimmen","bausteine":[{"typ":"tabelle","titel":"Fragen und Farben","kopf":["Frage","Satzglied"],"fest":1,"zeilen":[["Wer oder was?","Subjekt (blau)"],["Was tut jemand?","Prädikat (rot)"],["Wann? Wie lange? Wie oft?","Zeitbestimmung (grün)"],["Wo? Woher? Wohin?","Ortsbestimmung (gelb)"]]},{"typ":"frage","titel":"Probiere","text":"Mein Bruder liest abends im Bett.","hinweis":"Frage: Wer liest? Was tut er? Wann? Wo?","loesung":"Subjekt: Mein Bruder · Prädikat: liest · Zeit: abends · Ort: im Bett"}],"merk":"Subjekt blau, Prädikat rot, Zeit grün, Ort gelb.","probe":{"typ":"fragen","liste":[{"teile":["„Die Ente schwimmt.“ Wer oder was schwimmt? ",{"a":"die Ente"}],"r":["'die Ente'"],"tipp":"Das Subjekt findest du mit „Wer oder was?“."},{"teile":["„Im Garten singt ein Vogel.“ Wo singt ein Vogel? ",{"a":"im Garten"}],"r":["'im Garten'"],"tipp":"Die Ortsbestimmung findest du mit „Wo?“."},{"teile":["„Heute regnet es.“ Wann regnet es? ",{"a":"heute"}],"r":["'heute'"],"tipp":"Die Zeitbestimmung findest du mit „Wann?“."},{"teile":["„Der Opa gießt die Blumen.“ Was tut der Opa? ",{"a":"gießt"}],"r":["'gießt'"],"tipp":"Das Prädikat findest du mit „Was tut jemand?“."}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=15"></script>
+</body>
+</html>

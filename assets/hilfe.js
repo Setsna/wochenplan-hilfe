@@ -316,6 +316,7 @@
     var soll = aufgabe.teile.filter(function (t) { return typeof t === 'object'; }), falsch = [];
     soll.forEach(function (t, i) {
       var ein = String(eingaben[i] == null ? '' : eingaben[i]);
+      if (t.exakt) { if (ein.trim().replace(/\s+/g, ' ') !== t.a) falsch.push(i); return; }   // Deutsch: Groß- und Kleinschreibung zählt
       if (/:/.test(t.a)) ein = ein.replace(/[.,]/g, ':');                       // 14.30 oder 14,30 gilt als 14:30
       if (norm(ein) !== norm(t.a)) falsch.push(i);
     });
@@ -579,7 +580,9 @@
       var p = h('p', { klasse: 'luecken' }), nr = 0;
       probe.teile.forEach(function (t) {
         if (typeof t === 'string') p.appendChild(h('span', { text: t }));
-        else p.appendChild(h('input', { inputmode: /^\d+$/.test(t.a) ? 'numeric' : 'text', autocomplete: 'off', size: Math.max(3, t.a.length + 1), 'aria-label': 'Antwort ' + (++nr), 'data-l': nr - 1 }));
+        else if (/^\d+$/.test(t.a)) p.appendChild(h('input', { inputmode: 'numeric', autocomplete: 'off', size: Math.max(3, t.a.length + 1), 'aria-label': 'Antwort ' + (++nr), 'data-l': nr - 1 }));
+        // Wörter (Deutsch, 29.11.2026): keine Autokorrektur und keine automatische Großschreibung, sonst schreibt das iPad die Antwort für das Kind
+        else p.appendChild(h('input', { inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', size: Math.max(3, t.a.length + 1), 'aria-label': 'Antwort ' + (++nr), 'data-l': nr - 1 }));
       });
       ziel.appendChild(p); probeFeld = p;
     }
@@ -632,7 +635,7 @@
   }
   document.title = 'Hilfe · ' + W.lb + ' · Woche ' + W.woche;
   $('kopfTitel').textContent = 'Hilfe: ' + W.lb;
-  $('kopfUnter').textContent = 'Mathe · Klasse ' + W.klasse + ' · Woche ' + W.woche;
+  $('kopfUnter').textContent = (W.fach || 'Mathe') + ' · Klasse ' + W.klasse + ' · Woche ' + W.woche;
   Object.keys(W.aufgaben).forEach(function (nr) {
     var b = h('button', { 'aria-pressed': 'false', 'aria-label': 'Aufgabe ' + nr, text: nr });
     b.onclick = function () {

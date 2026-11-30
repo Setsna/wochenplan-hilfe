@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Wiederholung Wortarten und Satzarten · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=16">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Wiederholung Wortarten und Satzarten</h1>
+  <p id="kopfUnter">Deutsch · Klasse 3 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":3,"lb":"Wiederholung Wortarten und Satzarten","woche":2,"aufgaben":{"1":"V","2":"S","3":"S","4":"S","5":"O","6":"AR","7":"M","8":"W","9":"G"},"themen":{"V":{"titel":"Verben: Grundform und Personalform","bausteine":[{"typ":"liste","titel":"Verben","zeilen":["Verben sagen, was jemand tut oder was geschieht.","Sie können in der Grundform oder in einer Personalform stehen.","Der Wortstamm bleibt meist gleich, die Endung verändert sich."]},{"typ":"tabelle","titel":"Beispiel: bauen","kopf":["Person","Personalform"],"fest":1,"zeilen":[["ich","baue"],["du","baust"],["er/sie/es","baut"],["wir","bauen"],["ihr","baut"],["sie","bauen"]]}],"merk":"Verben stehen in der Grundform oder in einer Personalform.","probe":{"typ":"fragen","liste":[{"teile":["Schreibe die Grundform: er singt → ",{"a":"singen","exakt":true}],"r":["'singen'"],"tipp":"Die Grundform endet meist auf -en."},{"teile":["Schreibe die Grundform: sie läuft → ",{"a":"laufen","exakt":true}],"r":["'laufen'"],"tipp":"Die Grundform endet meist auf -en."},{"teile":["Schreibe die Personalform von rufen: du ",{"a":"rufst","exakt":true}],"r":["'rufst'"],"tipp":"Bei du endet das Verb meist auf -st."}]}},"S":{"titel":"Satzarten und Satzzeichen","bausteine":[{"typ":"liste","titel":"Drei Satzzeichen","zeilen":["Mit einem Aussagesatz erzählst du etwas. Am Ende steht ein Punkt.","Mit einem Fragesatz erfragst du etwas. Am Ende steht ein Fragezeichen.","Nach einem Ausruf oder einer Aufforderung steht ein Ausrufezeichen."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Satz","Satzart"],"fest":1,"zeilen":[["Der Bus kommt gleich.","Aussagesatz"],["Kommt der Bus gleich?","Fragesatz"],["Steig sofort ein!","Aufforderungssatz"]]}],"merk":"Nach einem Aussagesatz steht ein Punkt, nach einem Fragesatz ein Fragezeichen, nach einem Ausruf oder einer Aufforderung ein Ausrufezeichen.","probe":{"typ":"fragen","liste":[{"teile":["Welche Satzart ist das? Wie spät ist es? → ",{"a":"Fragesatz"}],"r":["'Fragesatz'"],"tipp":"Schau auf das Satzzeichen am Ende."},{"teile":["Welche Satzart ist das? Mein Pony heißt Flocke. → ",{"a":"Aussagesatz"}],"r":["'Aussagesatz'"],"tipp":"Hier erzählt jemand etwas."},{"teile":["Welche Satzart ist das? Wohnst du hier? → ",{"a":"Fragesatz"}],"r":["'Fragesatz'"],"tipp":"Schau auf das Satzzeichen am Ende."},{"teile":["Welche Satzart ist das? Hol bitte die Leiter! → ",{"a":"Aufforderungssatz"}],"r":["'Aufforderungssatz'"],"tipp":"Das Verb steht am Anfang. Jemand soll etwas tun."}]}},"O":{"titel":"Oberbegriffe","bausteine":[{"typ":"liste","titel":"Oberbegriffe","zeilen":["Oberbegriffe sind Sammelnamen für Nomen aus einem bestimmten Bereich."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Oberbegriff","Nomen"],"fest":1,"zeilen":[["Werkzeug","der Hammer, die Zange, die Säge"],["Fahrzeuge","der Roller, der Traktor, der Lastwagen"],["Instrumente","die Geige, die Flöte, die Trommel"]]}],"merk":"Oberbegriffe sind Sammelnamen für Nomen aus einem bestimmten Bereich.","probe":{"typ":"fragen","liste":[{"teile":["Welches Nomen passt nicht? Gitarre, Klavier, Harfe, Socke → ",{"a":"Socke","exakt":true}],"r":["'Socke'"],"tipp":"Drei davon sind Instrumente."},{"teile":["Welches Nomen passt nicht? Bagger, Kran, Laster, Kerze → ",{"a":"Kerze","exakt":true}],"r":["'Kerze'"],"tipp":"Drei davon sind Fahrzeuge."},{"teile":["Welches Nomen passt nicht? Löwe, Elefant, Giraffe, Mütze → ",{"a":"Mütze","exakt":true}],"r":["'Mütze'"],"tipp":"Drei davon sind Tiere."}]}},"AR":{"titel":"Artikel verändern sich","bausteine":[{"typ":"liste","titel":"Bestimmt oder unbestimmt?","zeilen":["Den bestimmten Artikel der, die oder das benutzt du, wenn du jemanden oder etwas Bestimmtes benennen möchtest.","Ist die Person dir nicht näher bekannt oder der Gegenstand einer von vielen, kannst du ein oder eine verwenden.","Bestimmte und unbestimmte Artikel können sich verändern."]},{"typ":"tabelle","titel":"Beispiel: der Pinsel","kopf":["bestimmt","unbestimmt"],"fest":1,"zeilen":[["Ich wasche den Pinsel.","Ich wasche einen Pinsel."]]}],"merk":"Artikel können sich verändern: der Pinsel – den Pinsel, ein Pinsel – einen Pinsel.","probe":{"typ":"fragen","liste":[{"teile":["Bestimmter Artikel: Ich streichle ___ Hasen. → ",{"a":"den","exakt":true}],"r":["'den'"],"tipp":"der Hase → Ich streichle …"},{"teile":["Unbestimmter Artikel: Wir bauen ___ Schneemann. → ",{"a":"einen","exakt":true}],"r":["'einen'"],"tipp":"ein Schneemann → Wir bauen …"}]}},"M":{"titel":"Nomen ohne Mehrzahl","bausteine":[{"typ":"liste","titel":"Einzahl und Mehrzahl","zeilen":["Die meisten Nomen können in der Einzahl und in der Mehrzahl stehen.","Von manchen Nomen gibt es keine Mehrzahl."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Einzahl","Mehrzahl"],"fest":1,"zeilen":[["der Kran","die Kräne"],["die Rakete","die Raketen"],["das Gepäck","keine Mehrzahl"]]}],"merk":"Von manchen Nomen gibt es keine Mehrzahl.","probe":{"typ":"fragen","liste":[{"teile":["Schreibe die Mehrzahl ohne Artikel: der Turm → ",{"a":"Türme","exakt":true}],"r":["'Türme'"],"tipp":"Sprich: ein Turm, viele …"},{"teile":["Schreibe die Mehrzahl ohne Artikel: die Tasse → ",{"a":"Tassen","exakt":true}],"r":["'Tassen'"],"tipp":"Sprich: eine Tasse, viele …"},{"teile":["Welches Nomen hat keine Mehrzahl? Gepäck, Teller, Löffel → ",{"a":"Gepäck","exakt":true}],"r":["'Gepäck'"],"tipp":"Kannst du „viele …“ sagen?"}]}},"W":{"titel":"Wortarten bestimmen","bausteine":[{"typ":"liste","titel":"Drei Proben","zeilen":["Nomen: Passt der, die oder das davor?","Verb: Kann ich sagen: ich …, du …?","Adjektiv: Passt es zwischen Artikel und Nomen?"]},{"typ":"tabelle","titel":"Beispiele","kopf":["Wort","Wortart"],"fest":1,"zeilen":[["der Teppich","Nomen"],["ich bastle, du bastelst","Verb"],["der müde Esel","Adjektiv"]]}],"merk":"Artikel-Probe (Nomen), ich/du-Probe (Verb), Wortgruppen-Probe (Adjektiv).","probe":{"typ":"fragen","liste":[{"teile":["Nomen, Verb oder Adjektiv? KLINGELT → ",{"a":"Verb"}],"r":["'Verb'"],"tipp":"Mache die ich/du-Probe."},{"teile":["Nomen, Verb oder Adjektiv? PFLAUME → ",{"a":"Nomen"}],"r":["'Nomen'"],"tipp":"Mache die Artikel-Probe."},{"teile":["Nomen, Verb oder Adjektiv? TAPFER → ",{"a":"Adjektiv"}],"r":["'Adjektiv'"],"tipp":"Mache die Wortgruppen-Probe."}]}},"G":{"titel":"Nomen für Gefühle und Zustände","bausteine":[{"typ":"liste","titel":"Gefühle sind auch Nomen","zeilen":["Es gibt Nomen für Gefühle und Zustände.","Du kannst sie nicht anfassen. Trotzdem passt ein Artikel davor."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Nomen","Satz"],"fest":1,"zeilen":[["die Sorge","Meine Sorge ist groß."],["der Neid","Neid ist kein schönes Gefühl."],["die Langeweile","Am Sonntag hatte ich Langeweile."]]}],"merk":"Es gibt Nomen für Gefühle und Zustände.","probe":{"typ":"fragen","liste":[{"teile":["Welches Wort ist ein Nomen für ein Gefühl? mutig, Mut, ermutigen → ",{"a":"Mut","exakt":true}],"r":["'Mut'"],"tipp":"Vor ein Nomen passt der, die oder das."},{"teile":["Welches Wort ist ein Nomen für ein Gefühl? hoffen, Hoffnung, hoffnungsvoll → ",{"a":"Hoffnung","exakt":true}],"r":["'Hoffnung'"],"tipp":"Vor ein Nomen passt der, die oder das."}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=16"></script>
+</body>
+</html>

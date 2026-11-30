@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Sachtexte / Tierbeschreibung · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=16">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Sachtexte / Tierbeschreibung</h1>
+  <p id="kopfUnter">Deutsch · Klasse 3 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":3,"lb":"Sachtexte / Tierbeschreibung","woche":1,"aufgaben":{"1":"M","2":"M","3":"V"},"themen":{"M":{"titel":"Informationen sammeln mit der Mindmap","bausteine":[{"typ":"liste","titel":"Informationen markieren","zeilen":["Lies den Text genau.","Jedes Unterthema hat eine Farbe.","Markiere jede Information in der Farbe ihres Unterthemas."]},{"typ":"liste","titel":"So geht eine Mindmap","zeilen":["Schreibe das Thema in die Mitte eines Blattes.","Ziehe farbige Linien, die vom Thema zu den Unterthemen führen.","Schreibe wichtige Informationen unter die Unterthemen."]},{"typ":"tabelle","titel":"Beispiel: Die Erdbeere","kopf":["Unterthema","Stichwörter"],"fest":1,"zeilen":[["Aussehen","rote Frucht, kleine gelbe Kerne"],["Lebensraum","im Beet, am Waldboden"],["Besonderheiten","süß, gut für Marmelade"]]}],"merk":"Thema in die Mitte, Linien zu den Unterthemen, Informationen darunter.","probe":{"typ":"fragen","liste":[{"teile":["Das Thema schreibst du in die ",{"a":"Mitte"}," des Blattes."],"r":["'Mitte'"],"tipp":"Nicht an den Rand, sondern …"},{"teile":["Vom Thema führen farbige ",{"a":"Linien"}," zu den Unterthemen."],"r":["'Linien'"],"tipp":"Man zieht sie mit dem Stift."}]}},"V":{"titel":"Mindmaps vergleichen","bausteine":[{"typ":"liste","titel":"So geht es","zeilen":["1.  Legt eure Mindmaps nebeneinander.","2.  Habt ihr beide drei Unterthemen?","3.  Passt jedes Stichwort zu seinem Unterthema?","4.  Was dein Partner hat und du nicht: Ergänze es."]}],"merk":"Vergleichen hilft: Zwei finden mehr als einer.","ohneProbe":"Das übst du mit deinem Partner."}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Gedichte / Sachtexte · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=16">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Gedichte / Sachtexte</h1>
+  <p id="kopfUnter">Deutsch · Klasse 3 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":3,"lb":"Gedichte / Sachtexte","woche":1,"aufgaben":{"1":"R","2":"V","3":"U"},"themen":{"R":{"titel":"Ein Rondell schreiben","bausteine":[{"typ":"liste","titel":"Der Bauplan","zeilen":["Ein Rondell hat 8 Zeilen.","Zeile 1 kommt noch einmal in Zeile 4 und 7.","Zeile 2 kommt noch einmal in Zeile 8.","Zeile 3, 5 und 6 kommen nur einmal vor."]},{"typ":"tabelle","titel":"Beispiel: Winter","kopf":["Zeile","Satz"],"fest":1,"zeilen":[["1","Schnee fällt leise."],["2","Der Teich ist gefroren."],["3","Wir bauen einen Schneemann."],["4","Schnee fällt leise."],["5","Die Wangen werden rot."],["6","Oma backt Plätzchen."],["7","Schnee fällt leise."],["8","Der Teich ist gefroren."]]}],"merk":"Zeile 1 = 4 = 7 und Zeile 2 = 8.","probe":{"typ":"fragen","liste":[{"teile":["Wie oft kommt Zeile 1 im Rondell vor? Schreibe als Wort, ohne Ziffer: ",{"a":"dreimal"}],"r":["'dreimal'"],"tipp":"Zeile 1 steht in Zeile 1, 4 und 7."},{"teile":["Wie oft kommt Zeile 2 im Rondell vor? Schreibe als Wort, ohne Ziffer: ",{"a":"zweimal"}],"r":["'zweimal'"],"tipp":"Zeile 2 steht in Zeile 2 und 8."}]}},"V":{"titel":"Ein Gedicht vortragen","bausteine":[{"typ":"liste","titel":"So trägst du gut vor","zeilen":["Laut und deutlich","Langsam, mit Pausen","Mit Gefühl betont","Blickkontakt","Aufrecht stehen"]},{"typ":"liste","titel":"Geräusche zum Gedicht","zeilen":["Suche im Gedicht Wörter, die ein Geräusch nennen.","Überlegt zu zweit: Wie könnt ihr das Geräusch machen?","Einer trägt vor, der andere macht die Geräusche."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Geräusch","So geht es"],"fest":1,"zeilen":[["tropfen","mit dem Finger auf den Tisch tippen"],["quietschen","mit einem nassen Finger über einen Teller reiben"]]}],"merk":"Laut, langsam und mit Gefühl vortragen.","ohneProbe":"Das übst du mit deinem Partner."},"U":{"titel":"Unbekannte Wörter klären","bausteine":[{"typ":"liste","titel":"So gehst du vor","zeilen":["1.  Lies den Text. Markiere Wörter, die du nicht verstehst.","2.  Lies den Satz davor und danach. Verstehst du es jetzt?","3.  Schlage im Lexikon oder Wörterbuch nach oder suche im Internet mit dem iPad.","4.  Frage nach."]},{"typ":"tabelle","titel":"Beispiel","kopf":["Wort","Erklärung"],"fest":1,"zeilen":[["der Vulkan","ein Berg, aus dem heiße Lava kommen kann"]]}],"merk":"Erst im Text nachlesen, dann nachschlagen, dann fragen.","probe":{"typ":"fragen","liste":[{"teile":["Du verstehst ein Wort nicht. Lies den Satz davor und ",{"a":"danach"},"."],"r":["'danach'"],"tipp":"Davor und …"}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Spezielle Laute · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=16">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Spezielle Laute</h1>
+  <p id="kopfUnter">Deutsch · Klasse 3 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":3,"lb":"Spezielle Laute","woche":1,"aufgaben":{"1":"Q","2":"A","3":"H","4":"H","5":"I","6":"R","7":"M","8":"E"},"themen":{"Q":{"titel":"Wörter mit Qu/qu","bausteine":[{"typ":"liste","titel":"So schreibst du kw","zeilen":["Sprichst du kw, schreibst du Qu oder qu.","Wörter mit Qu/qu sind Merkwörter."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Du hörst","Du schreibst"],"fest":1,"zeilen":[["kwer","quer"],["der Kwader","der Quader"],["die Kwal","die Qual"]]}],"merk":"kw schreibst du Qu oder qu.","probe":{"typ":"fragen","liste":[{"teile":["Schreibe richtig. Schreibe das ganze Wort: kwengeln → ",{"a":"quengeln"}],"r":["'quengeln'"],"tipp":"kw schreibst du qu, wie bei quer."},{"teile":["Schreibe richtig. Schreibe das ganze Wort: das Kwartett → das ",{"a":"Quartett"}],"r":["'Quartett'"],"tipp":"kw schreibst du Qu, wie bei der Quader."},{"teile":["Schreibe richtig. Schreibe das ganze Wort: kwälen → ",{"a":"quälen"}],"r":["'quälen'"],"tipp":"kw schreibst du qu. Das ä bleibt."}]}},"A":{"titel":"Wörter mit ai","bausteine":[{"typ":"liste","titel":"ei oder ai?","zeilen":["Hörst du in einem Wort den Laut ei, schreibst du meist ei.","Nur wenige Wörter schreibst du mit ai.","Merke dir diese Wörter. Übe sie mit dem Lernwörterheft.","Das rote M im Heft heißt: Merke dir diese Wörter."]}],"merk":"Meist ei, nur wenige Wörter mit ai.","probe":{"typ":"fragen","liste":[{"teile":["Hörst du den Laut ei, schreibst du meist ",{"a":"ei"}],"r":["'ei'"],"tipp":"Lies die erste Zeile im Merkkasten."},{"teile":["Gibt es viele oder wenige Wörter mit ai? Schreibe: ",{"a":"wenige"}],"r":["'wenige'"],"tipp":"Lies die zweite Zeile im Merkkasten."},{"teile":["Wörter mit ai musst du dir merken. Wie heißen solche Wörter? ",{"a":"Merkwörter"}],"r":["'Merkwörter'"],"tipp":"Merke dir diese …"}]}},"H":{"titel":"Wörter mit Dehnungs-h","bausteine":[{"typ":"liste","titel":"Das stumme h","zeilen":["Nach langen Vokalen schreibst du oft ein h.","Es steht meist vor l, m, n und r.","Du hörst das h nicht. Merke dir diese Wörter.","Das rote M im Heft heißt: Merke dir diese Wörter.","Geordnet aufschreiben: erst alle Wörter mit ah, dann eh, dann oh, dann uh."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Wort","Das h steht vor"],"fest":1,"zeilen":[["der Stahl","l"],["nehmen","m"],["die Bohne","n"],["bohren","r"]]},{"typ":"tabelle","titel":"Einzahl und Mehrzahl","kopf":["Einzahl","Mehrzahl"],"fest":1,"zeilen":[["die Bohne","die Bohnen"],["die Kohle","die Kohlen"]]}],"merk":"Das h hörst du nicht: Merkwort!","probe":{"typ":"fragen","liste":[{"teile":["Ergänze ah, eh, oh oder uh. Schreibe das ganze Wort: Ich habe keine (__nung) ",{"a":"Ahnung"},"."],"r":["'Ahnung'"],"tipp":"Das h steht vor n, wie bei die Bohne."},{"teile":["Ergänze ah, eh, oh oder uh. Schreibe das ganze Wort: Ich möchte (m__r) ",{"a":"mehr"}," Saft."],"r":["'mehr'"],"tipp":"Das h steht vor r, wie bei bohren."},{"teile":["Wie heißt die Mehrzahl? Schreibe das ganze Wort: die Sohle → die ",{"a":"Sohlen"}],"r":["'Sohlen'"],"tipp":"Das h bleibt, wie bei die Bohne – die Bohnen."}]}},"I":{"titel":"Wörter mit ie und -ine","bausteine":[{"typ":"liste","titel":"Das lange i","zeilen":["Für ein langes i schreibst du meist ie.","Bei Wörtern mit -ine klingt das i lang. Trotzdem schreibst du nur i.","Kurzes i: nur i, zum Beispiel der Stift.","Das rote M im Heft heißt: Merke dir diese Wörter.","Lila A?a im Heft: Groß oder klein? Satzanfänge und Nomen schreibst du groß."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Wort","So schreibst du das i"],"fest":1,"zeilen":[["der Dieb","ie"],["schief","ie"],["die Sardine","-ine: nur i"]]}],"merk":"Langes i meist ie, aber -ine nur mit i.","probe":{"typ":"fragen","liste":[{"teile":["ie oder i? Schreibe das ganze Wort: Der Bauer hat einen (St__r) ",{"a":"Stier"},"."],"r":["'Stier'"],"tipp":"Das i klingt lang, wie bei der Dieb."},{"teile":["Schreibe das ganze Wort: Die (Nektar__ne) ",{"a":"Nektarine"}," ist eine Frucht."],"r":["'Nektarine'"],"tipp":"Das Wort endet auf -ine, wie die Sardine."},{"teile":["Wie schreibst du ein langes i meist? Schreibe: ",{"a":"ie"}],"r":["'ie'"],"tipp":"Lies die erste Zeile."}]}},"R":{"titel":"Reimpaare mit ie","bausteine":[{"typ":"liste","titel":"So geht es","zeilen":["1.  Schaut euch zusammen die Bilder an. Sagt die Wörter laut.","2.  Sucht zu jedem Bild das Bild, das sich reimt.","3.  Jeder schreibt die Paare mit Artikel ins Schreibheft, so: der Riegel – der Ziegel.","4.  Vergleicht am Lösungsblatt."]}],"merk":"Reimwörter klingen am Ende gleich.","ohneProbe":"Das übst du mit deinem Partner."},"M":{"titel":"ai, h und ie","bausteine":[{"typ":"liste","titel":"Drei Regeln","zeilen":["ai: nur wenige Wörter, meist schreibst du ei.","Dehnungs-h: oft nach langem Vokal, meist vor l, m, n und r.","Langes i: meist ie, aber -ine nur mit i.","Kurzes i: nur i."]}],"merk":"Erst sprechen, dann überlegen, dann schreiben.","probe":{"typ":"fragen","liste":[{"teile":["ai oder ei? Schreibe das ganze Wort: Ich klebe mit (L__m) ",{"a":"Leim"},"."],"r":["'Leim'"],"tipp":"Meist schreibst du ei."},{"teile":["Ergänze ah, eh, oh oder uh. Schreibe das ganze Wort: Wir haben eine neue (W__nung) ",{"a":"Wohnung"},"."],"r":["'Wohnung'"],"tipp":"Das h steht vor n."},{"teile":["ie oder i? Schreibe das ganze Wort: Das (K__nd) ",{"a":"Kind"}," spielt."],"r":["'Kind'"],"tipp":"Das i klingt kurz."}]}},"E":{"titel":"Wörter mit -ine erklären","bausteine":[{"typ":"liste","titel":"So geht es","zeilen":["1.  Einer liest ein Wort aus Nr. 5 vor.","2.  Der andere erklärt, was das Wort bedeutet.","3.  Dann wechselt ihr.","4.  Unklar? Schaut im Wörterbuch oder Kinderlexikon nach."]},{"typ":"tabelle","titel":"So kannst du erklären","kopf":["Wort","Erklärung"],"fest":1,"zeilen":[["die Kantine","In einer Kantine essen viele Menschen zu Mittag."]]}],"merk":"Erklären heißt: Sag, was das Wort bedeutet.","ohneProbe":"Das übst du mit deinem Partner."}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=16"></script>
+</body>
+</html>

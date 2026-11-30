@@ -313,13 +313,19 @@
     return { ok: true, falsch: [], text: 'Richtig! Jetzt schaffst du die Aufgabe in deinem Plan.' };
   }
   function pruefeLuecken(aufgabe, eingaben) {
-    var soll = aufgabe.teile.filter(function (t) { return typeof t === 'object'; }), falsch = [];
+    var soll = aufgabe.teile.filter(function (t) { return typeof t === 'object'; }), falsch = [], nurGross = true;
     soll.forEach(function (t, i) {
       var ein = String(eingaben[i] == null ? '' : eingaben[i]);
-      if (t.exakt) { if (ein.trim().replace(/\s+/g, ' ') !== t.a) falsch.push(i); return; }   // Deutsch: Groß- und Kleinschreibung zählt
+      if (t.exakt) {   // Deutsch: Groß- und Kleinschreibung zählt
+        var e = ein.trim().replace(/\s+/g, ' ');
+        if (e !== t.a) { falsch.push(i); if (e.toLowerCase() !== t.a.toLowerCase()) nurGross = false; }
+        return;
+      }
       if (/:/.test(t.a)) ein = ein.replace(/[.,]/g, ':');                       // 14.30 oder 14,30 gilt als 14:30
-      if (norm(ein) !== norm(t.a)) falsch.push(i);
+      if (norm(ein) !== norm(t.a)) { falsch.push(i); nurGross = false; }
     });
+    // Nur Groß- und Kleinschreibung falsch (Ingo, 30.11.2026): eigene Meldung statt Sach-Tipp
+    if (falsch.length && nurGross) return { ok: false, falsch: falsch, text: 'Fast! Achte auf Groß- und Kleinschreibung.' };
     return { ok: !falsch.length, falsch: falsch, text: falsch.length ? 'Das stimmt noch nicht.' + (aufgabe.tipp ? ' Tipp: ' + aufgabe.tipp : '') : 'Richtig! Jetzt schaffst du die Aufgabe in deinem Plan.' };
   }
   // ein = {b:[Ziffern von links] oder null, s:[Ziffern von links]}

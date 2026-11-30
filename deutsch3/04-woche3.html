@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Verben und Zeitformen · Woche 3</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=16">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Verben und Zeitformen</h1>
+  <p id="kopfUnter">Deutsch · Klasse 3 · Woche 3</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":3,"lb":"Verben und Zeitformen","woche":3,"aufgaben":{"1":"V","2":"V","3":"P","4":"P","5":"D","6":"P","7":"P"},"themen":{"V":{"titel":"Präteritum: Der Wortstamm ändert sich","bausteine":[{"typ":"liste","titel":"Besondere Verben im Präteritum","zeilen":["Im Präteritum ändert sich bei einigen Verben der Wortstamm.","Diese Formen musst du dir merken.","Wenn du unsicher bist: Schau in der Wörterliste nach."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Grundform","Präteritum"],"fest":1,"zeilen":[["singen","ich sang"],["reiten","ich ritt"],["schieben","ich schob"]]},{"typ":"frage","titel":"Was ändert sich?","text":"Vergleiche: singen – ich sang.","hinweis":"Schau auf den Vokal im Wortstamm.","loesung":"Aus i wird a."}],"merk":"Im Präteritum ändert sich bei einigen Verben der Wortstamm.","probe":{"typ":"fragen","liste":[{"teile":["ich ",{"a":"rief","exakt":true}," (rufen)"],"r":["'rief'"],"tipp":"Aus u wird ie."},{"teile":["der Vogel ",{"a":"flog","exakt":true}," (fliegen)"],"r":["'flog'"],"tipp":"Aus ie wird o."},{"teile":["das Baby ",{"a":"schlief","exakt":true}," (schlafen)"],"r":["'schlief'"],"tipp":"Aus a wird ie."}]}},"P":{"titel":"Perfekt (zusammengesetzte Vergangenheit)","bausteine":[{"typ":"liste","titel":"Wann nimmst du das Perfekt?","zeilen":["Das Perfekt verwendest du meist beim Erzählen von vergangenen Ereignissen.","Du bildest es mit einer Form von haben oder sein und einem weiteren Verb.","Bei Bewegung von einem Ort zum anderen meist mit sein, sonst meist mit haben.","Arbeitsblatt Nr. 3: Welche Zeitform? Mehr dazu steht bei Aufgabe 5."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Präsens","Perfekt"],"zeilen":[["Ich baue einen Turm.","Ich habe einen Turm gebaut."],["Ich fliege nach Rom.","Ich bin nach Rom geflogen."]]},{"typ":"frage","titel":"haben oder sein?","text":"Lea ___ in den Bus eingestiegen. Heißt es hat oder ist?","hinweis":"Bewegt sich Lea von einem Ort zum anderen?","loesung":"Lea ist in den Bus eingestiegen."}],"merk":"Das Perfekt bildest du mit haben oder sein und einem weiteren Verb.","probe":{"typ":"fragen","liste":[{"teile":["Ich ",{"a":"habe","exakt":true}," den Tisch gedeckt."],"r":["'habe'"],"tipp":"Decken ist keine Bewegung von einem Ort zum anderen."},{"teile":["Er ",{"a":"hat","exakt":true}," Musik gehört."],"r":["'hat'"],"tipp":"Hören ist keine Bewegung von einem Ort zum anderen."},{"teile":["Ihr ",{"a":"seid","exakt":true}," durch den Wald gewandert."],"r":["'seid'"],"tipp":"Wandern ist Bewegung von einem Ort zum anderen."}]}},"D":{"titel":"Drei Zeitformen","bausteine":[{"typ":"liste","titel":"Präsens, Präteritum, Perfekt","zeilen":["Präsens (Gegenwart): Etwas geschieht gerade oder immer wieder.","Präteritum (einfache Vergangenheit): Etwas ist vergangen. Vor allem beim Schreiben.","Perfekt (zusammengesetzte Vergangenheit): Etwas ist vergangen. Vor allem beim Erzählen.","Das Perfekt hat zwei Teile: eine Form von haben oder sein und ein weiteres Verb."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Präsens","Präteritum","Perfekt"],"zeilen":[["ich koche","ich kochte","ich habe gekocht"],["ich fliege","ich flog","ich bin geflogen"]]},{"typ":"frage","titel":"Welche Zeitform?","text":"„Lea hat geweint.“ Welche Zeitform ist das?","hinweis":"Wie viele Teile hat das Verb?","loesung":"Perfekt: hat und geweint."}],"merk":"Die Zeitform erkennst du am Verb.","probe":{"typ":"fragen","liste":[{"teile":["„Der Hahn krähte.“ Welche Zeitform? ",{"a":"Präteritum"}],"r":["'Präteritum'"],"tipp":"Vergangen und nur ein Verb."},{"teile":["„Die Uhr tickt.“ Welche Zeitform? ",{"a":"Präsens"}],"r":["'Präsens'"],"tipp":"Geschieht es gerade?"},{"teile":["„Wir sind gewandert.“ Welche Zeitform? ",{"a":"Perfekt"}],"r":["'Perfekt'"],"tipp":"Das Verb hat zwei Teile."}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=16"></script>
+</body>
+</html>

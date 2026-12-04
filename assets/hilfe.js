@@ -660,13 +660,13 @@
   // Wochen mit eigenen Blättern je Figur (seit 04.12.2026): W.figuren = {delfin:{'7':'F'}, seestern:{'7':'E'}}.
   // Das Kind tippt zuerst auf die Figur seines Plans, dann gelten für diese Figur die abweichenden Nummern.
   if (W.figuren) {
-    var NAMEN = { delfin: 'Delfin', seepferdchen: 'Seepferdchen', seestern: 'Seestern' };
+    var FIGNAMEN = { delfin: 'Delfin', seepferdchen: 'Seepferdchen', seestern: 'Seestern' };   // nicht NAMEN: das sind die Stellennamen oben
     var frage = document.querySelector('main .frage'), nav = h('nav', { id: 'figuren', 'aria-label': 'Figur auf deinem Wochenplan' });
     var vor = h('p', { klasse: 'frage', text: 'Welche Figur ist oben auf deinem Wochenplan? Tippe sie an.' });
     frage.parentNode.insertBefore(vor, frage); frage.parentNode.insertBefore(nav, frage);
     frage.hidden = true; $('nummern').hidden = true;
-    Object.keys(NAMEN).forEach(function (f) {
-      var b = h('button', { 'aria-pressed': 'false', 'aria-label': NAMEN[f] });
+    Object.keys(FIGNAMEN).forEach(function (f) {
+      var b = h('button', { 'aria-pressed': 'false', 'aria-label': FIGNAMEN[f] });
       b.appendChild(h('img', { src: '../assets/bilder/figur-' + f + '.png', alt: '' }));
       b.onclick = function () {
         nav.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });

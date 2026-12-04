@@ -643,16 +643,42 @@
   document.title = 'Hilfe · ' + W.lb + ' · Woche ' + W.woche;
   $('kopfTitel').textContent = 'Hilfe: ' + W.lb;
   $('kopfUnter').textContent = (W.fach || 'Mathe') + ' · Klasse ' + W.klasse + ' · Woche ' + W.woche;
-  Object.keys(W.aufgaben).forEach(function (nr) {
-    var b = h('button', { 'aria-pressed': 'false', 'aria-label': 'Aufgabe ' + nr, text: nr });
-    b.onclick = function () {
-      document.querySelectorAll('#nummern button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-      b.setAttribute('aria-pressed', 'true');
-      var key = W.aufgaben[nr]; oeffne(key, 'Aufgabe ' + nr + ': ' + W.themen[key].titel);
-      (W.themen[key].verweis ? $('verweis') : $('thema')).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    $('nummern').appendChild(b);
-  });
+  // Nummern-Knöpfe. zuordnung = Plan-Nummer -> Thema
+  function baueNummern(zuordnung) {
+    $('nummern').innerHTML = ''; $('verweis').hidden = true; $('thema').hidden = true;
+    Object.keys(zuordnung).forEach(function (nr) {
+      var b = h('button', { 'aria-pressed': 'false', 'aria-label': 'Aufgabe ' + nr, text: nr });
+      b.onclick = function () {
+        document.querySelectorAll('#nummern button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        var key = zuordnung[nr]; oeffne(key, 'Aufgabe ' + nr + ': ' + W.themen[key].titel);
+        (W.themen[key].verweis ? $('verweis') : $('thema')).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      $('nummern').appendChild(b);
+    });
+  }
+  // Wochen mit eigenen Blättern je Figur (seit 04.12.2026): W.figuren = {delfin:{'7':'F'}, seestern:{'7':'E'}}.
+  // Das Kind tippt zuerst auf die Figur seines Plans, dann gelten für diese Figur die abweichenden Nummern.
+  if (W.figuren) {
+    var NAMEN = { delfin: 'Delfin', seepferdchen: 'Seepferdchen', seestern: 'Seestern' };
+    var frage = document.querySelector('main .frage'), nav = h('nav', { id: 'figuren', 'aria-label': 'Figur auf deinem Wochenplan' });
+    var vor = h('p', { klasse: 'frage', text: 'Welche Figur ist oben auf deinem Wochenplan? Tippe sie an.' });
+    frage.parentNode.insertBefore(vor, frage); frage.parentNode.insertBefore(nav, frage);
+    frage.hidden = true; $('nummern').hidden = true;
+    Object.keys(NAMEN).forEach(function (f) {
+      var b = h('button', { 'aria-pressed': 'false', 'aria-label': NAMEN[f] });
+      b.appendChild(h('img', { src: '../assets/bilder/figur-' + f + '.png', alt: '' }));
+      b.onclick = function () {
+        nav.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        var z = {}, eigen = W.figuren[f] || {};
+        Object.keys(W.aufgaben).forEach(function (nr) { z[nr] = eigen[nr] || W.aufgaben[nr]; });
+        frage.hidden = false; $('nummern').hidden = false; baueNummern(z);
+        frage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      nav.appendChild(b);
+    });
+  } else baueNummern(W.aufgaben);
   $('weiter').onclick = weiter;
   $('vonvorn').onclick = function () { erklaere(thema.bausteine, thema.merk); };
   $('pruefen').onclick = pruefen;

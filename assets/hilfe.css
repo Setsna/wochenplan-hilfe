@@ -14,6 +14,10 @@ p { margin:6px 0; }
 #nummern { display:flex; flex-wrap:wrap; gap:10px; }
 #nummern button { width:72px; height:72px; border-radius:14px; border:3px solid var(--tuerkis); background:#fff; color:var(--dunkel); font-size:30px; font-weight:bold; }
 #nummern button[aria-pressed="true"] { background:var(--tuerkis); color:#fff; }
+#figuren { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:16px; }
+#figuren button { width:132px; height:132px; border-radius:18px; border:3px solid var(--tuerkis); background:#fff; padding:10px; }
+#figuren button img { max-width:100%; max-height:100%; display:block; margin:auto; }
+#figuren button[aria-pressed="true"] { background:var(--hell,#E4F4F8); border-width:6px; padding:7px; }
 .karte { background:#fff; border-radius:16px; padding:18px; margin:14px 0; box-shadow:0 1px 4px rgba(11,79,108,.18); }
 .baustein { margin-bottom:18px; }
 .zu { display:none !important; }

@@ -106,9 +106,13 @@
     var G = p.gross, K = p.klein, F = p.faktor, art = wahl(rnd, p.arten), g = ri(rnd, 1, p.maxGross || 9);
     var k = rnd() < 0.35 && F >= 100 ? ri(rnd, 1, 9) : ri(rnd, 1, F - 1), n = g * F + k;
     var regel = '1 ' + G + ' = ' + F + ' ' + K;
-    if (art === 'bisGross') { var sw = p.schritt || 50, nb = ri(rnd, 1, F / sw - 1) * sw;
-      return { art: 'luecken', teile: [nb + ' ' + K + ' + ', { a: String(F - nb) }, ' ' + K + ' = 1 ' + G], tipp: regel + '. Erst bis zum nächsten Hunderter, dann weiter.',
-        weg: [{ typ: 'liste', zeilen: [regel, nb + ' ' + K + ' + ' + (F - nb) + ' ' + K + ' = ' + F + ' ' + K + ' = 1 ' + G] }] }; }
+    // bisMax (05.12.2026, Fable-Prüfung): Ziel 1 bis bisMax große Einheiten, z. B. 175 cm + __ = 2 m. Ohne bisMax wie bisher bis 1.
+    // nichtStart (05.12.2026, Gegenprüfung): Startwerte, die als Aufgabe auf einem Blatt stehen, z. B. [650, 380, 925]
+    if (art === 'bisGross') { var sw = p.schritt || 50, zg, T, nb, vs = 0;
+      do { zg = ri(rnd, 1, p.bisMax || 1); T = zg * F; nb = ri(rnd, 1, T / sw - 1) * sw; } while (p.nichtStart && p.nichtStart.indexOf(nb) >= 0 && ++vs < 500);
+      if (vs >= 500) throw new Error('bisGross: nichtStart schließt alles aus');
+      return { art: 'luecken', teile: [pu(nb) + ' ' + K + ' + ', { a: String(T - nb) }, ' ' + K + ' = ' + zg + ' ' + G], tipp: regel + '. Erst bis zum nächsten Hunderter, dann weiter.',
+        weg: [{ typ: 'liste', zeilen: [regel].concat(zg > 1 ? [zg + ' ' + G + ' = ' + pu(T) + ' ' + K] : []).concat([pu(nb) + ' ' + K + ' + ' + pu(T - nb) + ' ' + K + ' = ' + pu(T) + ' ' + K + ' = ' + zg + ' ' + G]) }] }; }
     if (art === 'zuKlein') return { art: 'luecken', teile: [g + ' ' + G + ' ' + k + ' ' + K + ' = ', { a: String(n) }, ' ' + K], tipp: regel,
       weg: [{ typ: 'liste', zeilen: [regel, g + ' ' + G + ' = ' + pu(g * F) + ' ' + K, pu(g * F) + ' ' + K + ' + ' + k + ' ' + K + ' = ' + pu(n) + ' ' + K] }] };
     if (art === 'zuGemischt') return { art: 'luecken', teile: [pu(n) + ' ' + K + ' = ', { a: String(g) }, ' ' + G + ' ', { a: String(k) }, ' ' + K], tipp: regel,
@@ -164,11 +168,16 @@
       }
     }
     if (p.typ === 'plus') {
+      // 05.12.2026 (Fable-Prüfung): summanden (Standard 2), bereich je Summand (Standard 100–899), min/max der Summe (Standard bis 999),
+      // ue = ein Übertragsmuster [Einer, Zehner] oder eine Liste davon, aus der jedes passt; ohne ue ist jedes Muster recht.
+      var anz = p.summanden || 2, ber = p.bereich || [100, 899], mx = p.max === undefined ? 999 : p.max, mn = p.min || 0;
+      var ues = !p.ue ? null : Array.isArray(p.ue[0]) ? p.ue : [p.ue];
       for (i = 0; i < 20000; i++) {
-        a = ri(rnd, 100, 899); b = ri(rnd, 100, 899);
-        if (a + b > 999) continue;
-        u = plus([a, b]).schritte.map(function (x) { return x.ueb; });
-        if (u[0] === p.ue[0] && u[1] === p.ue[1]) return { art: 'plus', z: [a, b] };
+        var zp = [], su = 0;
+        for (var j = 0; j < anz; j++) { zp.push(ri(rnd, ber[0], ber[1])); su += zp[j]; }
+        if (su > mx || su < mn) continue;
+        u = plus(zp).schritte.map(function (x) { return x.ueb; });
+        if (!ues || ues.some(function (e) { return u[0] === e[0] && u[1] === e[1]; })) return { art: 'plus', z: zp };
       }
       throw new Error('keine Plusaufgabe gefunden');
     }
@@ -190,6 +199,7 @@
         if (p.merken !== undefined && merken !== p.merken) continue;
         if (p.max && a * z1 > p.max) continue;
         b = z1 * Math.pow(10, kz);
+        if (p.nicht && p.nicht.some(function (x) { return x[0] === a && x[1] === b; })) continue;   // 05.12.2026: Planaufgaben der Woche nicht als Probe
         return { art: 'luecken', teile: ['Rechne schriftlich im Heft: ', a + ' · ' + b + ' = ', { a: String(a * b) }],
           tipp: kz ? 'Rechne erst ohne die Null' + (kz > 1 ? 'en' : '') + '. Hänge dann ' + (kz > 1 ? 'zwei Nullen' : 'die Null') + ' an.' : 'Fange rechts bei den Einern an.', weg: [{ typ: 'mal', a: a, b: b, stil: p.stil }] };
       }
@@ -216,9 +226,19 @@
         if (op === ':') { b = zz(p.b); erg = zz(p.q || [2, 10]); rest = p.rest ? ri(rnd, 1, b - 1) : 0; a = erg * b + rest; }
         else { a = zz(p.a); b = zz(p.b); erg = op === '+' ? a + b : op === '−' ? a - b : a * b; }
         if (erg < (p.min === undefined ? 0 : p.min) || (p.max !== undefined && erg > p.max) || a === b) continue;
+        if (p.nicht && p.nicht.some(function (x) { return x[0] === a && x[1] === b; })) continue;   // 05.12.2026: Planaufgaben der Woche nicht als Probe
+        // ohneUebergang (05.12.2026): keine Stelle geht über 9 (plus) bzw. unter 0 (minus), z. B. 257 + 30, nicht 636 + 70
+        if (p.ohneUebergang && (op === '+' || op === '−')) {
+          var ueb = false;
+          for (var st = 1; st <= Math.max(a, b); st *= 10) { var za = Math.floor(a / st) % 10, zb = Math.floor(b / st) % 10; if (op === '+' ? za + zb > 9 : za < zb) ueb = true; }
+          if (ueb) continue;
+        }
         var tl = [(p.text || '') + pu(a) + ' ' + op + ' ' + pu(b) + ' = ', { a: String(erg) }];
         if (p.rest) tl.push(' R ', { a: String(rest) });
-        var fuell = function (s) { return s.replace(/\{a\}/g, pu(a)).replace(/\{b\}/g, pu(b)).replace(/\{e\}/g, pu(erg)).replace(/\{r\}/g, rest); };
+        // {zerlegung}/{teilprodukte} (05.12.2026): 134 · 2 = 100 · 2 + 30 · 2 + 4 · 2 = 200 + 60 + 8
+        var stz = String(a).split('').map(function (c, k, l) { return Number(c) * Math.pow(10, l.length - 1 - k); }).filter(function (x) { return x; });
+        var zerl = stz.map(function (x) { return x + ' · ' + b; }).join(' + '), tprod = stz.map(function (x) { return x * b; }).join(' + ');
+        var fuell = function (s) { return s.replace(/\{zerlegung\}/g, zerl).replace(/\{teilprodukte\}/g, tprod).replace(/\{a\}/g, pu(a)).replace(/\{b\}/g, pu(b)).replace(/\{e\}/g, pu(erg)).replace(/\{r\}/g, rest); };
         return { art: 'luecken', teile: tl, tipp: p.tipp || '', weg: p.weg ? [{ typ: 'liste', zeilen: p.weg.map(fuell) }] : [] };
       }
       throw new Error('keine Rechenaufgabe gefunden');
@@ -659,6 +679,7 @@
   }
   // Wochen mit eigenen Blättern je Figur (seit 04.12.2026): W.figuren = {delfin:{'7':'F'}, seestern:{'7':'E'}}.
   // Das Kind tippt zuerst auf die Figur seines Plans, dann gelten für diese Figur die abweichenden Nummern.
+  // null blendet eine Nummer für diese Figur aus (05.12.2026): Bei ihr ist das eine Wahlaufgabe, z. B. {seestern:{'8':null,'9':null}}.
   if (W.figuren) {
     var FIGNAMEN = { delfin: 'Delfin', seepferdchen: 'Seepferdchen', seestern: 'Seestern' };   // nicht NAMEN: das sind die Stellennamen oben
     var frage = document.querySelector('main .frage'), nav = h('nav', { id: 'figuren', 'aria-label': 'Figur auf deinem Wochenplan' });
@@ -672,7 +693,7 @@
         nav.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         b.setAttribute('aria-pressed', 'true');
         var z = {}, eigen = W.figuren[f] || {};
-        Object.keys(W.aufgaben).forEach(function (nr) { z[nr] = eigen[nr] || W.aufgaben[nr]; });
+        Object.keys(W.aufgaben).forEach(function (nr) { if (eigen[nr] === null) return; z[nr] = eigen[nr] || W.aufgaben[nr]; });
         frage.hidden = false; $('nummern').hidden = false; baueNummern(z);
         frage.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };

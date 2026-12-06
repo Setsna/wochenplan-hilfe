@@ -432,7 +432,8 @@
     [].concat(bs.text).forEach(function (z) { box.appendChild(h('p', { klasse: 'gross', text: z })); });
     if (bs.hinweis) box.appendChild(h('p', { klasse: 'hinweis', text: bs.hinweis }));
     var l = h('p', { klasse: 'loesung zu', text: bs.loesung }); box.appendChild(l);
-    return { el: box, schritte: [function () { zeig(l); }] };
+    // zwei Schritte (06.12.2026): erst Frage und Hinweis zeigen, dann mit dem nächsten Klick die Lösung
+    return { el: box, schritte: [function () {}, function () { zeig(l); }] };
   };
   BAU.halb = function (bs) {
     var r = halb(bs.a, bs.b, bs.teile), zeilen = ['Zerlegen: ' + bs.a + ' = ' + r.teile.join(' + ')];
@@ -594,7 +595,8 @@
       var b = BAU[bs.typ](bs), wrap = h('div', { klasse: 'baustein' + (nr ? ' zu' : '') });
       if (bs.titel) wrap.appendChild(h('h4', { text: bs.titel }));
       wrap.appendChild(b.el); ziel.appendChild(wrap);
-      b.schritte.forEach(function (f, i) { schritte.push(function () { if (i === 0) wrap.classList.remove('zu'); f(); if (i === 0 && nr) wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }); });
+      // Baustein ohne eigene Schritte (z. B. tabelle mit fest = alle Zeilen): ein Schritt, der nur ihn zeigt (06.12.2026)
+      (b.schritte.length ? b.schritte : [function () {}]).forEach(function (f, i) { schritte.push(function () { if (i === 0) wrap.classList.remove('zu'); f(); if (i === 0 && nr) wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }); });
     });
     $('merk').hidden = true; $('merk').textContent = merk ? 'Merke: ' + merk : '';
     $('weiter').disabled = false;

@@ -101,10 +101,17 @@
   function ri(rnd, von, bis) { return von + Math.floor(rnd() * (bis - von + 1)); }
   function wahl(rnd, liste) { return liste[Math.floor(rnd() * liste.length)]; }
   function zwei(k) { return (k < 10 ? '0' : '') + k; }
+  // nicht = Liste von Paaren [a, b], die als Probe nicht vorkommen dürfen (Planaufgaben der Woche).
+  // 06.12.2026 (Fable-Prüfung K4, Etappe 3) auch für div, halb, malprobe, mal zweistellig, mal cent. Bei Cent-Aufgaben steht a in Cent.
+  function nichtPaar(p, a, b) { return !!(p.nicht && p.nicht.some(function (x) { return Array.isArray(x) && x[0] === a && x[1] === b; })); }
 
   function einheiten(p, rnd) {
     var G = p.gross, K = p.klein, F = p.faktor, art = wahl(rnd, p.arten), g = ri(rnd, 1, p.maxGross || 9);
     var k = rnd() < 0.35 && F >= 100 ? ri(rnd, 1, 9) : ri(rnd, 1, F - 1), n = g * F + k;
+    // nichtWert (06.12.2026, Etappe 3): Werte in der kleinen Einheit, die als Probe nicht vorkommen dürfen, z. B. [46, 72] für 4 cm 6 mm und 7 cm 2 mm
+    if (p.nichtWert && art !== 'bisGross') { var vw = 0;
+      while (p.nichtWert.indexOf(n) >= 0) { if (++vw > 500) throw new Error('einheiten: nichtWert schließt alles aus');
+        g = ri(rnd, 1, p.maxGross || 9); k = rnd() < 0.35 && F >= 100 ? ri(rnd, 1, 9) : ri(rnd, 1, F - 1); n = g * F + k; } }
     var regel = '1 ' + G + ' = ' + F + ' ' + K;
     // bisMax (05.12.2026, Fable-Prüfung): Ziel 1 bis bisMax große Einheiten, z. B. 175 cm + __ = 2 m. Ohne bisMax wie bisher bis 1.
     // nichtStart (05.12.2026, Gegenprüfung): Startwerte, die als Aufgabe auf einem Blatt stehen, z. B. [650, 380, 925]
@@ -144,7 +151,7 @@
     }
     if (p.typ === 'div' && p.cent) {                                            // 9,36 € : 4
       for (i = 0; i < 20000; i++) {
-        b = ri(rnd, 2, 9); q = ri(rnd, 21, 499); a = q * b; if (a > 9999 || q % 10 === 0) continue;
+        b = ri(rnd, 2, 9); q = ri(rnd, 21, 499); a = q * b; if (a > 9999 || q % 10 === 0 || nichtPaar(p, a, b)) continue;
         var ec = function (c) { var s = String(c); while (s.length < 3) s = '0' + s; return pu(Number(s.slice(0, -2))) + ',' + s.slice(-2); };
         return { art: 'luecken', teile: ['Rechne: ' + ec(a) + ' € : ' + b + ' = ', { a: ec(q) }, ' €'], tipp: 'Rechne in Cent: ' + ec(a) + ' € = ' + a + ' ct.',
           weg: [{ typ: 'liste', zeilen: ['In Cent umrechnen: ' + ec(a) + ' € = ' + a + ' ct', 'Mit der Ampel teilen: ' + a + ' ct : ' + b + ' = ' + q + ' ct', 'Zurück in Euro: ' + q + ' ct = ' + ec(q) + ' €'] }, { typ: 'div', a: a, b: b }] };
@@ -155,6 +162,7 @@
         b = ri(rnd, 2, 9); a = ri(rnd, p.von || 100, p.bis || 999); q = Math.floor(a / b);
         if (!!(a % b) !== !!p.rest || q < 12) continue;
         if (p.null && String(q).indexOf('0') < 0) continue;
+        if (nichtPaar(p, a, b)) continue;
         var t = [p.text || 'Rechne im Heft mit der Ampel: ', a + ' : ' + b + ' = ', { a: String(q) }];
         if (p.rest) t.push(' R ', { a: String(a % b) });
         return { art: 'luecken', teile: t, tipp: '1. Teilen · 2. Mal und minus · 3. Runterholen', weg: [{ typ: 'div', a: a, b: b }] };
@@ -163,7 +171,7 @@
     if (p.typ === 'halb') {
       for (i = 0; i < 20000; i++) {
         b = ri(rnd, 2, 9); q = ri(rnd, 12, 98); a = q * b;
-        if (q % 10 === 0 || a < 100 || a > 999) continue;
+        if (q % 10 === 0 || a < (p.von || 100) || a > (p.bis || 999) || nichtPaar(p, a, b)) continue;   // von/bis (06.12.2026): Bereich des Dividenden
         return { art: 'luecken', teile: ['Teile halbschriftlich: ', a + ' : ' + b + ' = ', { a: String(q) }], tipp: 'Zerlege in eine leichte Aufgabe und den Rest.', weg: [{ typ: 'halb', a: a, b: b }] };
       }
     }
@@ -182,11 +190,11 @@
       throw new Error('keine Plusaufgabe gefunden');
     }
     if (p.typ === 'mal' && p.zweistellig) {                                    // 176 · 23: zweistelliger Faktor
-      for (i = 0; i < 20000; i++) { a = ri(rnd, 112, 987); b = ri(rnd, 12, 98); if (b % 10 === 0 || a % 10 === 0) continue;
+      for (i = 0; i < 20000; i++) { a = ri(rnd, 112, 987); b = ri(rnd, 12, 98); if (b % 10 === 0 || a % 10 === 0 || nichtPaar(p, a, b)) continue;
         return { art: 'luecken', teile: ['Rechne schriftlich im Heft: ' + a + ' · ' + b + ' = ', { a: String(a * b) }], tipp: 'Für jede Stelle eine Zeile. Die Null bei den Zehnern nicht vergessen. Am Ende addieren.', weg: [{ typ: 'mal', a: a, b: b }] }; }
     }
     if (p.typ === 'mal' && p.cent) {                                            // 0,79 € · 4
-      for (i = 0; i < 20000; i++) { a = ri(rnd, 11, 499); b = ri(rnd, 2, 9); if (a % 10 === 0) continue;
+      for (i = 0; i < 20000; i++) { a = ri(rnd, 11, 499); b = ri(rnd, 2, 9); if (a % 10 === 0 || nichtPaar(p, a, b)) continue;
         var eu = function (c) { var s = String(c); while (s.length < 3) s = '0' + s; return pu(Number(s.slice(0, -2))) + ',' + s.slice(-2); };
         return { art: 'luecken', teile: ['Rechne: ' + eu(a) + ' € · ' + b + ' = ', { a: eu(a * b) }, ' €'], tipp: 'Rechne erst ohne Komma. Das Komma steht vor den letzten zwei Ziffern.', weg: [{ typ: 'mal', a: a, b: b, cent: true }] }; }
     }
@@ -305,9 +313,13 @@
         tipp: 'Am Nachmittag und am Abend rechne ich 12 Stunden dazu.', weg: [{ typ: 'liste', zeilen: [hh + ' + 12 = ' + (hh + 12), hh + ':' + zwei(mm) + ' Uhr ' + (hh >= 6 ? 'am Abend' : 'am Nachmittag') + ' = ' + (hh + 12) + ':' + zwei(mm) + ' Uhr'] }] };
     }
     if (p.typ === 'malprobe') {
-      b = ri(rnd, 2, 9); q = ri(rnd, 102, Math.floor(999 / b)); a = q * b;
-      return { art: 'luecken', teile: ['Stimmt ' + a + ' : ' + b + ' = ' + q + '? Prüfe mit der Malaufgabe: ', q + ' · ' + b + ' = ', { a: String(a) }], tipp: 'Rechne Ergebnis mal ' + b + '.',
-        weg: [{ typ: 'liste', zeilen: [q + ' · ' + b + ' = ' + a, 'Das ist die Zahl vom Anfang. Also stimmt ' + a + ' : ' + b + ' = ' + q + '.'] }] };
+      for (i = 0; i < 20000; i++) {
+        b = ri(rnd, 2, 9); q = ri(rnd, 102, Math.floor(999 / b)); a = q * b;
+        if (nichtPaar(p, a, b)) continue;
+        return { art: 'luecken', teile: ['Stimmt ' + a + ' : ' + b + ' = ' + q + '? Prüfe mit der Malaufgabe: ', q + ' · ' + b + ' = ', { a: String(a) }], tipp: 'Rechne Ergebnis mal ' + b + '.',
+          weg: [{ typ: 'liste', zeilen: [q + ' · ' + b + ' = ' + a, 'Das ist die Zahl vom Anfang. Also stimmt ' + a + ' : ' + b + ' = ' + q + '.'] }] };
+      }
+      throw new Error('keine Malprobe gefunden');
     }
     if (p.typ === 'einheiten') return einheiten(p, rnd);
     if (p.typ === 'fragen') { var f = wahl(rnd, p.liste); return { art: 'luecken', teile: f.teile, tipp: f.tipp || '', weg: f.weg ? [{ typ: 'liste', zeilen: f.weg }] : [], r: f.r }; }
@@ -319,6 +331,8 @@
     s = String(s == null ? '' : s).trim().replace(/\s+/g, '').toLowerCase();
     if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');                // 26.010 → 26010 (Tausenderpunkt)
     s = s.replace(/\./g, ',');
+    var km = /^(\d+),(\d*)$/.exec(s);                                             // Kommazahl nach dem Wert: 4,500 = 4,50 = 4,5; 4,0 = 4 (Fable-Prüfung K4, 06.12.2026)
+    if (km) { var nk = km[2].replace(/0+$/, ''); return String(Number(km[1])) + (nk ? ',' + nk : ''); }
     return /^\d+$/.test(s) ? String(Number(s)) : s;
   }
   // s = Ergebnisziffern von links, so breit wie das Ergebnis

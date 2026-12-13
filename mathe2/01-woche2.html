@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Päckchen und Mauern · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Päckchen und Mauern</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Päckchen und Mauern","woche":2,"aufgaben":{"1":"P","2":"P","3":"T","4":"D","5":"M","6":"S"},"themen":{"P":{"titel":"Ein starkes Päckchen fortsetzen","bausteine":[{"typ":"liste","zeilen":["Die erste Zahl wird immer um 2 größer.","Die zweite Zahl bleibt gleich.","Die nächste Aufgabe: 16 + 3 = 19"],"titel":"10 + 3 , 12 + 3 , 14 + 3"},{"typ":"liste","zeilen":["Die erste Zahl bleibt gleich.","Die zweite Zahl wird immer um 1 größer.","Die nächste Aufgabe: 8 − 6 = 2"],"titel":"8 − 3 , 8 − 4 , 8 − 5"},{"typ":"liste","zeilen":["Beide Zahlen werden immer um 1 größer.","Die nächste Aufgabe: 11 − 4 = 7"],"titel":"8 − 1 , 9 − 2 , 10 − 3"}],"merk":"Ich schaue zuerst auf die erste Zahl und dann auf die zweite Zahl.","probe":{"typ":"fragen","liste":[{"teile":["11 + 1 , 12 + 1 , 13 + 1. Die nächste Aufgabe heißt ",{"a":"14"}," + ",{"a":"1"}," = ",{"a":"15"}],"r":["14","1","14+1"],"tipp":"Was passiert mit der ersten Zahl?","weg":["Die erste Zahl wird um 1 größer.","14 + 1 = 15"]},{"teile":["9 − 2 , 11 − 2 , 13 − 2. Die nächste Aufgabe heißt ",{"a":"15"}," − ",{"a":"2"}," = ",{"a":"13"}],"r":["15","2","15-2"],"tipp":"Was passiert mit der ersten Zahl?","weg":["Die erste Zahl wird um 2 größer.","15 − 2 = 13"]},{"teile":["5 − 1 , 5 − 2 , 5 − 3. Die nächste Aufgabe heißt ",{"a":"5"}," − ",{"a":"4"}," = ",{"a":"1"}],"r":["5","4","5-4"],"tipp":"Was passiert mit der zweiten Zahl?","weg":["Die zweite Zahl wird um 1 größer.","5 − 4 = 1"]},{"teile":["11 − 7 , 12 − 8 , 13 − 9. Die nächste Aufgabe heißt ",{"a":"14"}," − ",{"a":"10"}," = ",{"a":"4"}],"r":["14","10","14-10"],"tipp":"Schau auf beide Zahlen.","weg":["Beide Zahlen werden um 1 größer.","14 − 10 = 4"]}]}},"T":{"titel":"Stark oder nicht stark?","bausteine":[{"typ":"frage","text":["1 + 8 , 1 + 10 , 1 + 11 , 1 + 12"],"hinweis":"Schau auf die zweite Zahl: 8, 10, 11, 12.","loesung":"Nicht stark. Die Zahlen haben kein Muster.","titel":"Ist das Päckchen stark?"},{"typ":"frage","text":["12 + 1 , 13 + 1 , 14 + 1 , 16 + 1"],"hinweis":"Welche Zahl passt nicht ins Muster?","loesung":"Aus 16 wird 15: 15 + 1. Jetzt ist es stark.","titel":"Ändere eine Zahl"}],"merk":"Stark heißt: Beide Zahlen haben ein Muster. Eine Zahl darf auch gleich bleiben.","probe":{"typ":"fragen","liste":[{"teile":["11 − 2 , 11 − 4 , 11 − 6 , 11 − 8. Ist das Päckchen stark? Schreibe ja oder nein: ",{"a":"ja"}],"r":["'ja'"],"tipp":"Schau auf die zweite Zahl.","weg":["Die zweite Zahl wird immer um 2 größer: stark."]},{"teile":["3 + 10 , 3 + 11 , 3 + 12 , 3 + 14. Ist das Päckchen stark? Schreibe ja oder nein: ",{"a":"nein"}],"r":["'nein'"],"tipp":"Schau auf die zweite Zahl.","weg":["10, 11, 12, 14: kein Muster."]},{"teile":["8 − 3 , 8 − 5 , 8 − 6 , 8 − 7. Ist das Päckchen stark? Schreibe ja oder nein: ",{"a":"nein"}],"r":["'nein'"],"tipp":"Schau auf die zweite Zahl.","weg":["3, 5, 6, 7: kein Muster."]},{"teile":["2 + 7 , 4 + 7 , 6 + 7 , 8 + 7. Ist das Päckchen stark? Schreibe ja oder nein: ",{"a":"ja"}],"r":["'ja'"],"tipp":"Schau auf die erste Zahl.","weg":["Die erste Zahl wird immer um 2 größer: stark."]}]}},"D":{"titel":"Rechendreieck","bausteine":[{"typ":"bild","datei":"k2-01w2-dreieck.png","alt":"Rechendreieck: innen 7, 4 und 9, außen 11, 16 und 13"},{"typ":"liste","zeilen":["Zwei Innenzahlen zusammen ergeben die Außenzahl.","7 + 4 = 11 , 7 + 9 = 16 , 4 + 9 = 13","Fehlt innen eine Zahl? Rechne minus: 11 − 4 = 7"]}],"merk":"Nach außen rechne ich plus. Nach innen rechne ich minus.","probe":{"typ":"fragen","liste":[{"teile":["Innen stehen 4 und 12. Außen steht ",{"a":"16"}],"r":["4+12"],"tipp":"Nach außen rechnest du plus.","weg":["4 + 12 = 16"]},{"teile":["Außen steht 11. Innen steht 2. Die andere Innenzahl ist ",{"a":"9"}],"r":["11-2"],"tipp":"Nach innen rechnest du minus.","weg":["11 − 2 = 9"]},{"teile":["Innen stehen 8 und 6. Außen steht ",{"a":"14"}],"r":["8+6"],"tipp":"Nach außen rechnest du plus.","weg":["8 + 6 = 14"]}]}},"M":{"titel":"Zahlenmauer","bausteine":[{"typ":"bild","datei":"k2-01w2-mauer.png","alt":"Zahlenmauer: unten 6, 1 und 8, darüber 7 und 9, oben 16"},{"typ":"liste","zeilen":["Zwei Steine zusammen ergeben den Stein darüber: 6 + 1 = 7","Fehlt unten ein Stein? Rechne minus.","Über 6 liegt 7. Der andere Stein unten ist 7 − 6 = 1."]}],"merk":"Nach oben rechne ich plus. Nach unten rechne ich minus.","probe":{"typ":"fragen","liste":[{"teile":["Unten liegen 7 und 8. Im Stein darüber steht ",{"a":"15"}],"r":["7+8"],"tipp":"Nach oben rechnest du plus.","weg":["7 + 8 = 15"]},{"teile":["Oben steht 15. Darunter steht links 2. Rechts steht ",{"a":"13"}],"r":["15-2"],"tipp":"Nach unten rechnest du minus.","weg":["15 − 2 = 13"]},{"teile":["Unten liegen 3 und 12. Im Stein darüber steht ",{"a":"15"}],"r":["3+12"],"tipp":"Nach oben rechnest du plus.","weg":["3 + 12 = 15"]}]}},"S":{"titel":"Drei Zahlen geschickt rechnen","bausteine":[{"typ":"liste","zeilen":["Ich suche die 10: 9 + 1 = 10","Dann die letzte Zahl: 10 + 3 = 13"],"titel":"9 + 3 + 1"}],"merk":"Ich suche zuerst die zwei Zahlen, die zusammen 10 ergeben.","probe":{"typ":"fragen","liste":[{"teile":["2 + 9 + 8 = ",{"a":"19"}],"r":["2+9+8"],"tipp":"Welche zwei Zahlen ergeben 10?","weg":["2 + 8 = 10","10 + 9 = 19"]},{"teile":["6 + 3 + 4 = ",{"a":"13"}],"r":["6+3+4"],"tipp":"Welche zwei Zahlen ergeben 10?","weg":["6 + 4 = 10","10 + 3 = 13"]},{"teile":["5 + 8 + 5 = ",{"a":"18"}],"r":["5+8+5"],"tipp":"Welche zwei Zahlen ergeben 10?","weg":["5 + 5 = 10","10 + 8 = 18"]},{"teile":["9 + 4 + 1 = ",{"a":"14"}],"r":["9+4+1"],"tipp":"Welche zwei Zahlen ergeben 10?","weg":["9 + 1 = 10","10 + 4 = 14"]}]}},"F":{"titel":"Muster-Forscher","bausteine":[{"typ":"liste","zeilen":["Dreieck: Rechne alle drei Dreiecke. Vergleiche die Außenzahlen.","Mauer: Probiere unten verschiedene Reihenfolgen. Vergleiche die Zahl oben.","Päckchen: Schreibe zwei Aufgaben. Sind die Ergebnisse gerade oder ungerade? Dann setze das Muster fort."],"titel":"So forschst du"}],"merk":"Forschen heißt: probieren, rechnen und vergleichen.","ohneProbe":"Probiere zuerst auf einem Schmierblatt."}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"P"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

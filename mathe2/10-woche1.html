@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Einmaleins mit 4 und 8 · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Einmaleins mit 4 und 8</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Einmaleins mit 4 und 8","woche":1,"aufgaben":{"1":"N","2":"G","3":"N","4":"D","5":"G","6":"N"},"themen":{"N":{"titel":"Von der Kernaufgabe weiter","bausteine":[{"typ":"liste","zeilen":["5 · 3 = 15 und 1 · 3 = 3","15 − 3 = 12, also 4 · 3 = 12"],"titel":"4 · 3 (eine Reihe weniger)"},{"typ":"liste","zeilen":["5 · 3 = 15 und 1 · 3 = 3","15 + 3 = 18, also 6 · 3 = 18"],"titel":"6 · 3 (eine Reihe mehr)"},{"typ":"liste","zeilen":["5 · 3 = 15 und 2 · 3 = 6","15 + 6 = 21, also 7 · 3 = 21"],"titel":"7 · 3 (zwei Reihen mehr)"},{"typ":"liste","zeilen":["10 · 3 = 30 und 2 · 3 = 6","30 − 6 = 24, also 8 · 3 = 24"],"titel":"8 · 3 (zwei Reihen weniger)"}],"merk":"Überlege zuerst: Brauche ich plus oder minus?","probe":{"typ":"fragen","liste":[{"teile":["5 · 6 = 30 und 2 · 6 = 12. Dann ist 7 · 6 = ",{"a":"42"}],"r":["7*6"],"tipp":"Rechne plus.","weg":["30 + 12 = 42"]},{"teile":["10 · 3 = 30 und 1 · 3 = 3. Dann ist 9 · 3 = ",{"a":"27"}],"r":["9*3"],"tipp":"Rechne minus.","weg":["30 − 3 = 27"]},{"teile":["5 · 6 = 30 und 1 · 6 = 6. Dann ist 4 · 6 = ",{"a":"24"}],"r":["4*6"],"tipp":"Eine Reihe weniger.","weg":["30 − 6 = 24"]}]}},"G":{"titel":"Geteilt mit Mal","bausteine":[{"typ":"liste","zeilen":["Wie oft passt die 3 in die 21?","7 · 3 = 21","Also 21 : 3 = 7"],"titel":"21 : 3"},{"typ":"liste","zeilen":["0 : 3 = 0, denn 0 · 3 = 0"],"titel":"0 geteilt durch 3"}],"merk":"Suche in der Malreihe.","probe":{"typ":"fragen","liste":[{"teile":["45 : 5 = ",{"a":"9"}],"r":["45/5"],"tipp":"Wie oft passt die 5 in die 45?","weg":["9 · 5 = 45"]},{"teile":["70 : 10 = ",{"a":"7"}],"r":["70/10"],"tipp":"Wie oft passt die 10 in die 70?","weg":["7 · 10 = 70"]},{"teile":["30 : 5 = ",{"a":"6"}],"r":["30/5"],"tipp":"Wie oft passt die 5 in die 30?","weg":["6 · 5 = 30"]}]}},"D":{"titel":"Das Doppelte","bausteine":[{"typ":"liste","zeilen":["7 · 3 = 21","7 · 6 = 42","Das Doppelte von 21 ist 42."],"titel":"Beispiel mit 3 und 6"},{"typ":"liste","zeilen":["Ein Kind liest die Aufgabe vor.","Das andere Kind sagt das Ergebnis.","Richtig? Dann kommt ein Haken in die Tabelle."],"titel":"Nr. 3: Abfragen"}],"merk":"Die erste Zahl bleibt gleich, die zweite ist doppelt so groß: Dann ist auch das Ergebnis doppelt so groß.","probe":{"typ":"fragen","liste":[{"teile":["9 · 3 = 27. Dann ist 9 · 6 = ",{"a":"54"}],"r":["9*6"],"tipp":"Verdopple die 27.","weg":["27 + 27 = 54"]},{"teile":["6 · 5 = 30. Dann ist 6 · 10 = ",{"a":"60"}],"r":["6*10"],"tipp":"Verdopple die 30.","weg":["30 + 30 = 60"]},{"teile":["6 · 3 = 18. Dann ist 6 · 6 = ",{"a":"36"}],"r":["6*6"],"tipp":"Verdopple die 18.","weg":["18 + 18 = 36"]}]}},"D2":{"titel":"Geteilt mit Mal","bausteine":[{"typ":"liste","zeilen":["Wie oft passt die 3 in die 21?","7 · 3 = 21, also 21 : 3 = 7"],"titel":"21 : 3"},{"typ":"liste","zeilen":["Ich zerlege in 30 und 6.","30 : 3 = 10 und 6 : 3 = 2, zusammen 12"],"titel":"Große Zahlen: 36 : 3"}],"merk":"Große Zahlen zerlege ich in leichte Zahlen.","probe":{"typ":"fragen","liste":[{"teile":["39 : 3 = ",{"a":"13"}],"r":["39/3"],"tipp":"Zerlege in 30 und 9.","weg":["10 + 3 = 13"]},{"teile":["33 : 3 = ",{"a":"11"}],"r":["33/3"],"tipp":"Zerlege in 30 und 3.","weg":["10 + 1 = 11"]},{"teile":["27 : 3 = ",{"a":"9"}],"r":["27/3"],"tipp":"Wie oft passt die 3 in die 27?","weg":["9 · 3 = 27"]}]}},"B":{"titel":"Reihen mit 4 und 8","text":"Welche Nummer machst du?","verweis":[{"thema":"N","knopf":"Nr. 1 bis Nr. 3: Kernaufgaben"},{"thema":"G","knopf":"Nr. 4: Geteilt mit Mal"}]},"F":{"titel":"Vierer-Achter-Forscher","bausteine":[{"typ":"liste","zeilen":["10 · 3 = 30 und 2 · 3 = 6","30 + 6 = 36, also 12 · 3 = 36"],"titel":"Aufgaben über 10-mal: 12 · 3"},{"typ":"liste","zeilen":["Ich zerlege in 30 und 6.","30 : 3 = 10 und 6 : 3 = 2, zusammen 12"],"titel":"Große Zahlen teilen: 36 : 3"},{"typ":"liste","zeilen":["Ich drehe um: 3 · 5 = 15. Es fehlt die 5."],"titel":"15 : ? = 3"},{"typ":"liste","zeilen":["Ich rechne beide Seiten aus: 12 und 15.","12 \u003c 15"],"titel":"Vergleichen: 4 · 3 und 5 · 3"},{"typ":"liste","zeilen":["„Dreimal so groß wie 6“ heißt 3 · 6 = 18.","„Halb so groß wie 30“ heißt die Hälfte: 15."],"titel":"Rätsel"}],"merk":"Die Spitze zeigt immer zur kleineren Zahl.","probe":{"typ":"fragen","liste":[{"teile":["10 · 3 = 30 und 3 · 3 = 9. Dann ist 13 · 3 = ",{"a":"39"}],"r":["13*3"],"tipp":"Rechne plus.","weg":["30 + 9 = 39"]},{"teile":["18 : ",{"a":"6"}," = 3"],"r":["6"],"tipp":"Drehe um: 3 mal wie viel ist 18?","weg":["3 · 6 = 18"]},{"teile":["Meine Zahl ist halb so groß wie 50. Sie heißt ",{"a":"25"}],"r":["50/2"],"tipp":"Nimm die Hälfte.","weg":["25 + 25 = 50"]}]}}},"figuren":{"delfin":{"2":"D2","6":"F"},"seestern":{"6":"B"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Einmaleins mit 9 · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Einmaleins mit 9</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Einmaleins mit 9","woche":1,"aufgaben":{"1":"T","2":"G","3":"G","4":"T","5":"R","6":"P"},"themen":{"T":{"titel":"Der Neuner-Trick","bausteine":[{"typ":"bild","datei":"k2-12w1-neun.png","alt":"Punktefeld mit 4 Reihen zu je 10 Punkten","unter":"4 Reihen mit je 10 Punkten"},{"typ":"liste","zeilen":["Erst mal 10: 4 · 10 = 40","In jeder Reihe einer weniger: 40 − 4 = 36","Also 4 · 9 = 36"],"titel":"4 · 9"},{"typ":"liste","zeilen":["Ich knicke den 3. Finger von links ein.","Links stehen 2 Finger: 2 Zehner. Rechts stehen 7 Finger: 7 Einer.","3 · 9 = 27"],"titel":"Mit den Fingern: 3 · 9"}],"merk":"Erst mal 10, dann die erste Zahl wegnehmen.","probe":{"typ":"fragen","liste":[{"teile":["Links stehen 4 Finger, rechts stehen 5 Finger. Die Zahl heißt ",{"a":"45"}],"r":["45"],"tipp":"Links sind die Zehner.","weg":["4 Zehner und 5 Einer: 45"]},{"teile":["Links stehen 7 Finger. Eingeknickt ist der ",{"a":"8"},". Finger."],"r":["8"],"tipp":"Zähle von links: Der nächste Finger ist eingeknickt.","weg":["Der 8. Finger"]},{"teile":["Ich habe 7 Reihen mit je 10. In jeder Reihe nehme ich einen weg. Es fehlen ",{"a":"7"}],"r":["7"],"tipp":"Aus jeder Reihe einer.","weg":["7 Reihen, also fehlen 7"]}]}},"G":{"titel":"Geteilt und Wie oft?","bausteine":[{"typ":"liste","zeilen":["Wie oft passt die 8 in die 56?","7 · 8 = 56","Also 56 : 8 = 7"],"titel":"56 : 8"},{"typ":"liste","zeilen":["Ich denke an 5 · 8 = 40. Es fehlt noch eine 8.","6 · 8 = 48"],"titel":"? · 8 = 48"}],"merk":"Suche in der Malreihe.","probe":{"typ":"fragen","liste":[{"teile":["32 : 8 = ",{"a":"4"}],"r":["32/8"],"tipp":"Wie oft passt die 8 in die 32?","weg":["4 · 8 = 32"]},{"teile":["28 : 4 = ",{"a":"7"}],"r":["28/4"],"tipp":"Wie oft passt die 4 in die 28?","weg":["7 · 4 = 28"]},{"teile":[{"a":"6"}," · 4 = 24"],"r":["6"],"tipp":"Denk an 5 · 4 = 20.","weg":["6 · 4 = 24"]}]}},"R":{"titel":"Mal 3, mal 6, mal 9","bausteine":[{"typ":"liste","zeilen":["Mal 6 ist das Doppelte von mal 3.","So ist es auch bei mal 4 und mal 8: 7 · 4 = 28 und 7 · 8 = 56"],"titel":"Das Doppelte"},{"typ":"liste","zeilen":["Erst mal 10, dann die erste Zahl wegnehmen.","Oder: die Ergebnisse von mal 3 und mal 6 zusammenzählen."],"titel":"Mal 9"}],"merk":"Vergleiche die drei Ergebnisse. Was fällt dir auf?","probe":{"typ":"fragen","liste":[{"teile":["Das Doppelte von 14 ist ",{"a":"28"}],"r":["14+14"],"tipp":"Rechne plus.","weg":["14 + 14 = 28"]},{"teile":["6 · 2 = 12. Dann ist 6 · 4 = ",{"a":"24"}],"r":["6*4"],"tipp":"Verdopple die 12.","weg":["12 + 12 = 24"]},{"teile":["11 und 22 sind zusammen ",{"a":"33"}],"r":["11+22"],"tipp":"Rechne plus.","weg":["11 + 22 = 33"]}]}},"P":{"titel":"Wie viele Packungen?","bausteine":[{"typ":"liste","zeilen":["Wie oft passt die 8 in die 32?","32 : 8 = 4","Es sind 4 Packungen."],"titel":"32 Stifte, immer 8 in einer Packung"}],"merk":"Schreibe Rechnung und Antwort.","probe":{"typ":"fragen","liste":[{"teile":["40 Eier, immer 10 in einer Packung: ",{"a":"4"}," Packungen"],"r":["40/10"],"tipp":"Wie oft passt die 10 in die 40?","weg":["40 : 10 = 4"]},{"teile":["24 Dosen, immer 4 in einer Packung: ",{"a":"6"}," Packungen"],"r":["24/4"],"tipp":"Wie oft passt die 4 in die 24?","weg":["24 : 4 = 6"]},{"teile":["16 Kekse, immer 8 in einer Packung: ",{"a":"2"}," Packungen"],"r":["16/8"],"tipp":"Wie oft passt die 8 in die 16?","weg":["16 : 8 = 2"]}]}},"B":{"titel":"Reihe mit 9","text":"Welche Nummer machst du?","verweis":[{"thema":"T","knopf":"Nr. 1 und Nr. 2: Der Neuner-Trick"},{"thema":"G","knopf":"Nr. 3: Geteilt mit Mal"}]},"F":{"titel":"Neuner-Forscher","bausteine":[{"typ":"liste","zeilen":["Ich zähle: 8, 16, 24. Die 32 ist schon zu groß.","26 = 3 · 8 + 2","Passt es genau, schreibe ich + 0: 25 = 5 · 5 + 0"],"titel":"So oft es geht: 26 und die 8"},{"typ":"liste","zeilen":["Ich schreibe alle Zahlen auf, die passen könnten.","Dann streiche ich weg: Welche kann ich nicht teilen?"],"titel":"Rätsel"},{"typ":"liste","zeilen":["„Es gibt …“ stimmt schon, wenn ich ein Beispiel finde.","Finde ich keins, schreibe ich auf, warum es keins gibt."],"titel":"Kann das stimmen?"}],"merk":"Was übrig bleibt, kommt mit plus dazu.","probe":{"typ":"fragen","liste":[{"teile":["26 = 5 · 5 + ",{"a":"1"}],"r":["26-25"],"tipp":"5 · 5 = 25. Was fehlt bis 26?","weg":["25 + 1 = 26"]},{"teile":["30 = 7 · 4 + ",{"a":"2"}],"r":["30-28"],"tipp":"7 · 4 = 28. Was fehlt bis 30?","weg":["28 + 2 = 30"]},{"teile":["19 = 2 · 8 + ",{"a":"3"}],"r":["19-16"],"tipp":"2 · 8 = 16. Was fehlt bis 19?","weg":["16 + 3 = 19"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"B"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

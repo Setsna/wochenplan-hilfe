@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Zahlenstrahl · Woche 4</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Zahlenstrahl</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 4</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Zahlenstrahl","woche":4,"aufgaben":{"1":"A","2":"V","3":"N","4":"R","5":"O","6":"F"},"themen":{"A":{"titel":"Am Zahlenstrahl","bausteine":[{"typ":"bild","datei":"k2-02w4-strahl.png","alt":"Zahlenstrahl von 40 bis 50, die 42 ist markiert","unter":"Welche Zahl gehört in das Feld?"},{"typ":"liste","zeilen":["Links steht 40. Ich zähle die kleinen Striche.","40, 41, 42: Die Zahl ist 42.","Der längere Strich in der Mitte ist die 45."]},{"typ":"liste","zeilen":["Ich schaue: Liegt die Zahl vor oder nach der Mitte?","Dann schätze ich."],"titel":"Ohne kleine Striche"}],"merk":"Ich lese zuerst die Zehnerzahl links.","probe":{"typ":"fragen","liste":[{"teile":["Von 50 sind es 3 kleine Striche nach rechts. Die Zahl ist ",{"a":"53"}],"r":["50+3"],"tipp":"Zähle: 50, 51, 52 …","weg":["50, 51, 52, 53"]},{"teile":["Die Mitte zwischen 90 und 100 ist ",{"a":"95"}],"r":["95"],"tipp":"In der Mitte sind es 5 kleine Striche.","weg":["90 + 5 = 95"]},{"teile":["Von 80 sind es 2 kleine Striche nach rechts. Die Zahl ist ",{"a":"82"}],"r":["80+2"],"tipp":"Zähle: 80, 81 …","weg":["80, 81, 82"]}]}},"V":{"titel":"Vorgänger und Nachfolger","bausteine":[{"typ":"frage","text":["__, 64, __"],"hinweis":"Der Vorgänger ist 1 weniger. Der Nachfolger ist 1 mehr.","loesung":"63, 64, 65","titel":"Welche Zahlen stehen daneben?"}],"merk":"Vorgänger: 1 weniger. Nachfolger: 1 mehr. Beide heißen Nachbarzahlen.","probe":{"typ":"fragen","liste":[{"teile":["Der Vorgänger von 70 ist ",{"a":"69"}],"r":["70-1"],"tipp":"Vorgänger: 1 weniger.","weg":["70 − 1 = 69"]},{"teile":["Der Nachfolger von 96 ist ",{"a":"97"}],"r":["96+1"],"tipp":"Nachfolger: 1 mehr.","weg":["96 + 1 = 97"]},{"teile":["Der Nachfolger von 69 ist ",{"a":"70"}],"r":["69+1"],"tipp":"Nachfolger: 1 mehr.","weg":["69 + 1 = 70"]},{"teile":["Der Vorgänger von 54 ist ",{"a":"53"}],"r":["54-1"],"tipp":"Vorgänger: 1 weniger.","weg":["54 − 1 = 53"]}]}},"N":{"titel":"Nachbarzehner","bausteine":[{"typ":"bild","datei":"k2-02w4-zehner.png","alt":"Zahlenstrahl von 60 bis 70, die 64 ist markiert","unter":"Zwischen welchen Zehnern liegt die 64?"},{"typ":"liste","zeilen":["Links von 64 steht die 60.","Rechts von 64 steht die 70.","Ich schreibe: 60, 64, 70"]}],"merk":"Nachbarzehner sind der Zehner davor und der Zehner danach.","probe":{"typ":"fragen","liste":[{"teile":["Die Nachbarzehner von 82 sind ",{"a":"80"}," und ",{"a":"90"}],"r":["80","90"],"tipp":"Welcher Zehner kommt davor, welcher danach?","weg":["80, 82, 90"]},{"teile":["Die Nachbarzehner von 36 sind ",{"a":"30"}," und ",{"a":"40"}],"r":["30","40"],"tipp":"Welcher Zehner kommt davor, welcher danach?","weg":["30, 36, 40"]},{"teile":["Die Nachbarzehner von 19 sind ",{"a":"10"}," und ",{"a":"20"}],"r":["10","20"],"tipp":"Welcher Zehner kommt davor, welcher danach?","weg":["10, 19, 20"]}]}},"R":{"titel":"Zahlenrätsel","bausteine":[{"typ":"liste","zeilen":["Meine Zahl ist größer als 70 und kleiner als 80. Es kann 71, 72, 73 … sein.","Sie hat 1 Einer.","Es ist die 71."],"titel":"Ein Rätsel lösen"},{"typ":"liste","zeilen":["Denkt euch eine Zahl aus.","Schreibt einen Satz zu den Zehnern und einen Satz zu den Einern.","Prüft: Passt nur eine Zahl?"],"titel":"Ein Rätsel schreiben"}],"merk":"Lest Satz für Satz. Jeder Satz hilft.","probe":{"typ":"fragen","liste":[{"teile":["Meine Zahl steht zwischen 52 und 54. Sie heißt ",{"a":"53"}],"r":["53"],"tipp":"Welche Zahl liegt genau dazwischen?","weg":["52, 53, 54"]},{"teile":["Meine Zahl hat 9 Zehner und 2 Einer. Sie heißt ",{"a":"92"}],"r":["92"],"tipp":"Die Zehner stehen links.","weg":["9 Zehner und 2 Einer: 92"]},{"teile":["Meine Zahl hat die Nachbarzahlen 17 und 19. Sie heißt ",{"a":"18"}],"r":["18"],"tipp":"Welche Zahl liegt genau dazwischen?","weg":["17, 18, 19"]}]}},"O":{"titel":"Zahlen ordnen","bausteine":[{"typ":"liste","zeilen":["Ich schaue zuerst auf die Zehner: 5, 1 und 5","Die 19 hat die wenigsten Zehner. Sie ist die kleinste Zahl.","58 und 54 haben gleich viele Zehner. Ich vergleiche die Einer.","Geordnet: 19, 54, 58"],"titel":"58, 19, 54"}],"merk":"Sind die Zehner gleich? Dann vergleiche ich die Einer.","probe":{"typ":"fragen","liste":[{"teile":["Ordne: 61, 34, 18. ",{"a":"18"},", ",{"a":"34"},", ",{"a":"61"}],"r":["18","34","61"],"tipp":"Beginne mit der kleinsten Zahl.","weg":["18, 34, 61"]},{"teile":["Ordne: 73, 71, 45. ",{"a":"45"},", ",{"a":"71"},", ",{"a":"73"}],"r":["45","71","73"],"tipp":"Bei 73 und 71 sind die Zehner gleich.","weg":["45, 71, 73"]},{"teile":["Ordne: 96, 9, 69. ",{"a":"9"},", ",{"a":"69"},", ",{"a":"96"}],"r":["9","69","96"],"tipp":"Die 9 hat keinen Zehner.","weg":["9, 69, 96"]}]}},"F":{"titel":"Zahlenfolgen","bausteine":[{"typ":"liste","zeilen":["Von 1 bis 4 sind es 3 mehr. Von 4 bis 7 auch.","Regel: immer + 3","Weiter geht es mit 13 und 16."],"titel":"1, 4, 7, 10 …"},{"typ":"liste","zeilen":["Es werden immer 10 weniger.","Regel: immer − 10","Weiter geht es mit 65 und 55."],"titel":"95, 85, 75 …"}],"merk":"Erst die Regel finden, dann weiter.","probe":{"typ":"fragen","liste":[{"teile":["51, 53, 55 … Die Regel heißt: immer + ",{"a":"2"}],"r":["2"],"tipp":"Wie viel sind es von 51 bis 53?","weg":["51 + 2 = 53","53 + 2 = 55"]},{"teile":["12, 22, 32 … Die Regel heißt: immer + ",{"a":"10"},". Die nächste Zahl ist ",{"a":"42"}],"r":["10","42"],"tipp":"Wie viel sind es von 12 bis 22?","weg":["12 + 10 = 22","32 + 10 = 42"]},{"teile":["Regel immer − 1: 73, 72, 71, ",{"a":"70"},", ",{"a":"69"}],"r":["70","69"],"tipp":"Rechne immer 1 weg.","weg":["71 − 1 = 70","70 − 1 = 69"]}]}},"D":{"titel":"Folgen-Forscher","bausteine":[{"typ":"liste","zeilen":["Von 3 bis 7: + 4. Von 7 bis 6: − 1.","Dann wieder + 4 und − 1.","Regel: immer + 4, dann − 1","Weiter geht es mit 13 und 12."],"titel":"3, 7, 6, 10, 9 …"},{"typ":"liste","zeilen":["Ich suche eine Zahl, die nicht passt.","Finde ich eine? Dann stimmt der Satz nicht."],"titel":"Kann das stimmen? Jede Zahl …"},{"typ":"liste","zeilen":["Ich suche eine Zahl, die passt.","Finde ich eine? Dann stimmt der Satz."],"titel":"Kann das stimmen? Es gibt eine Zahl …"},{"typ":"liste","zeilen":["Ich suche so eine Zahl.","Finde ich doch eine? Dann stimmt der Satz nicht."],"titel":"Kann das stimmen? Es gibt keine Zahl …"}],"merk":"Ich vergleiche immer zwei Zahlen, die nebeneinander stehen.","probe":{"typ":"fragen","liste":[{"teile":["Regel + 2, dann − 1: 1, 3, 2, 4, ",{"a":"3"},", ",{"a":"5"}],"r":["3","5"],"tipp":"Nach der 4 kommt − 1.","weg":["4 − 1 = 3","3 + 2 = 5"]},{"teile":["41, 44, 47 … Die Regel heißt: immer + ",{"a":"3"},". Die nächste Zahl ist ",{"a":"50"}],"r":["3","50"],"tipp":"Wie viel sind es von 41 bis 44?","weg":["41 + 3 = 44","47 + 3 = 50"]},{"teile":["Regel + 10, dann − 1: 2, 12, 11, 21, ",{"a":"20"}],"r":["20"],"tipp":"Nach der 21 kommt − 1.","weg":["21 − 1 = 20"]}]}},"S":{"titel":"Nachbarn und Folgen","text":"Welche Nummer machst du?","verweis":[{"thema":"V","knopf":"Nr. 1: Vorgänger und Nachfolger"},{"thema":"N","knopf":"Nr. 2: Nachbarzehner"},{"thema":"F","knopf":"Nr. 3: Zahlenfolgen"}]}},"figuren":{"delfin":{"6":"D"},"seestern":{"6":"S"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

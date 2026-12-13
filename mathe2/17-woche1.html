@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Uhrzeiten · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Uhrzeiten</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Uhrzeiten","woche":1,"aufgaben":{"1":"S","2":"V","3":"M","4":"L","5":"D","6":"R"},"themen":{"S":{"titel":"Volle Stunden","bausteine":[{"typ":"bild","datei":"k2-17w1-sieben.png","alt":"Uhr mit zwei Zahlenreihen, es ist 7 Uhr","unter":"Rot und kurz: Stunden. Blau und lang: Minuten."},{"typ":"liste","zeilen":["Der blaue Zeiger steht auf der 12: volle Stunde.","Morgens ist es 7 Uhr.","Abends rechne ich plus 12: 7 + 12 = 19, also 19 Uhr."]}],"merk":"Ein Tag hat 24 Stunden. Die Uhr läuft zweimal herum.","probe":{"typ":"fragen","liste":[{"teile":["Zwei Tage haben ",{"a":"48"}," Stunden."],"r":["24+24"],"tipp":"Ein Tag hat 24 Stunden.","weg":["24 + 24 = 48"]},{"teile":["Ein halber Tag hat ",{"a":"12"}," Stunden."],"r":["24/2"],"tipp":"Die Uhr läuft einmal herum.","weg":["24 : 2 = 12"]},{"teile":["Eine Stunde hat ",{"a":"60"}," Minuten."],"r":["60"],"tipp":"Der blaue Zeiger läuft einmal herum.","weg":["60 Minuten"]}]}},"V":{"titel":"Halb und Viertel","bausteine":[{"typ":"bild","datei":"k2-17w1-halb.png","alt":"Uhr, es ist halb 6","unter":"05:30 Uhr oder 17:30 Uhr: halb 6"},{"typ":"liste","zeilen":["Der blaue Zeiger steht auf der 3: 15 Minuten.","05:15 Uhr: Viertel nach 5 oder viertel 6"],"titel":"Viertel nach"},{"typ":"liste","zeilen":["Der blaue Zeiger steht auf der 9: 45 Minuten.","06:45 Uhr: Viertel vor 7 oder drei viertel 7"],"titel":"Viertel vor"},{"typ":"liste","zeilen":["Mittags schreibe ich 12:20 Uhr, nachts 00:20 Uhr."],"titel":"Rot zwischen 12 und 1?"}],"merk":"An welcher Zahl ist der rote Zeiger schon vorbei? Das ist die Stunde.","probe":{"typ":"fragen","liste":[{"teile":["Halb 7 schreibe ich so: 06:",{"a":"30"}," Uhr"],"r":["30"],"tipp":"Eine halbe Stunde hat 30 Minuten.","weg":["06:30 Uhr"]},{"teile":["Viertel nach 8 schreibe ich so: 08:",{"a":"15"}," Uhr"],"r":["15"],"tipp":"Eine Viertelstunde hat 15 Minuten.","weg":["08:15 Uhr"]},{"teile":["Viertel vor 12 schreibe ich so: 11:",{"a":"45"}," Uhr"],"r":["45"],"tipp":"Der blaue Zeiger steht auf der 9.","weg":["11:45 Uhr"]}]}},"M":{"titel":"Auf 5 Minuten genau","bausteine":[{"typ":"bild","datei":"k2-17w1-funf.png","alt":"Uhr, es ist 3 Uhr 20","unter":"03:20 Uhr oder 15:20 Uhr"},{"typ":"liste","zeilen":["Der rote Zeiger ist an der 3 vorbei.","Der blaue Zeiger steht auf der 4: 4 · 5 = 20 Minuten","Nachmittag: 3 + 12 = 15, also 15:20 Uhr"]}],"merk":"Von Zahl zu Zahl sind es 5 Minuten. Zähle 5, 10, 15 …","probe":{"typ":"fragen","liste":[{"teile":["Der blaue Zeiger steht auf der 10. Das sind ",{"a":"50"}," Minuten."],"r":["10*5"],"tipp":"Rechne mal 5.","weg":["10 · 5 = 50"]},{"teile":["5 Uhr 20 am Nachmittag: ",{"a":"17"},":20 Uhr"],"r":["5+12"],"tipp":"Rechne plus 12.","weg":["5 + 12 = 17"]},{"teile":["Der blaue Zeiger steht auf der 2. Das sind ",{"a":"10"}," Minuten."],"r":["2*5"],"tipp":"Rechne mal 5.","weg":["2 · 5 = 10"]}]}},"L":{"titel":"Unsere Lernuhr","bausteine":[{"typ":"liste","zeilen":["Ein Kind sagt eine Uhrzeit von seiner Liste.","Das andere legt die Zeiger: erst den blauen, dann den roten.","Ist die Stunde größer als 12? Dann rechnet minus 12.","Dann schaut ihr am Lösungsblatt nach."],"titel":"So geht es"},{"typ":"bild","datei":"k2-17w1-halb2.png","alt":"Uhr, es ist halb 6","unter":"Halb 6: Der rote Zeiger steht zwischen 5 und 6."}],"merk":"Der rote Zeiger wandert mit. Nur bei vollen Stunden steht er genau auf der Zahl.","ohneProbe":"Hat jedes Kind alle Uhrzeiten eingestellt?"},"D":{"titel":"Wie viel Zeit ist vergangen?","bausteine":[{"typ":"bild","datei":"k2-17w1-span1.png","alt":"Zwei Uhren: 1 Uhr und 4 Uhr","unter":"Von 1 bis 4 Uhr: 3 Stunden"},{"typ":"bild","datei":"k2-17w1-span2.png","alt":"Zwei Uhren: 7 Uhr und 7 Uhr 20","unter":"Von 7:00 bis 7:20 Uhr: 20 Minuten"},{"typ":"liste","zeilen":["Steht der blaue Zeiger wieder an derselben Stelle? Dann sind es ganze Stunden.","Sonst zähle ich in Fünferschritten weiter."]}],"merk":"Dreh den blauen Zeiger auf deiner Lernuhr mit.","probe":{"typ":"fragen","liste":[{"teile":["Von 5 bis 9 Uhr vergehen ",{"a":"4"}," Stunden."],"r":["9-5"],"tipp":"Zähle die Stunden.","weg":["9 − 5 = 4"]},{"teile":["Von 6:00 bis 6:25 Uhr vergehen ",{"a":"25"}," Minuten."],"r":["25"],"tipp":"Zähle in Fünferschritten.","weg":["25 Minuten"]},{"teile":["Von 1:20 bis 1:50 Uhr vergehen ",{"a":"30"}," Minuten."],"r":["50-20"],"tipp":"Zähle von 20 bis 50.","weg":["50 − 20 = 30"]}]}},"R":{"titel":"Minuten: vergangen oder übrig?","bausteine":[{"typ":"liste","zeilen":["Ich schaue nur auf den blauen Zeiger.","Von der 12 bis zum Zeiger zähle ich in Fünferschritten.","Es ist 3:20 Uhr: 20 Minuten sind vergangen."],"titel":"S. 134 Nr. 1: Wie viele Minuten sind vergangen?"},{"typ":"liste","zeilen":["Vom Zeiger bis zur 12 zähle ich weiter.","Es ist 3:20 Uhr: 40 Minuten fehlen, denn 20 + 40 = 60."],"titel":"S. 134 Nr. 2: Wie viele fehlen noch?"}],"merk":"Vergangen und übrig sind zusammen immer 60 Minuten.","probe":{"typ":"fragen","liste":[{"teile":["Es ist 8:50 Uhr. ",{"a":"10"}," Minuten fehlen bis 9 Uhr."],"r":["60-50"],"tipp":"Zusammen sind es 60.","weg":["50 + 10 = 60"]},{"teile":["Es ist 5:20 Uhr. ",{"a":"20"}," Minuten sind seit 5 Uhr vergangen."],"r":["20"],"tipp":"Schau auf den blauen Zeiger.","weg":["20 Minuten"]},{"teile":["Es ist 8:10 Uhr. ",{"a":"50"}," Minuten fehlen bis 9 Uhr."],"r":["60-10"],"tipp":"Zusammen sind es 60.","weg":["10 + 50 = 60"]}]}},"B":{"titel":"Wie spät ist es?","text":"Welche Nummer machst du?","verweis":[{"thema":"S","knopf":"Nr. 1: Volle Stunden"},{"thema":"V","knopf":"Nr. 2: Halb und Viertel"},{"thema":"Z","knopf":"Nr. 3: Zeiger einzeichnen"}]},"Z":{"titel":"Zeiger einzeichnen","bausteine":[{"typ":"liste","zeilen":["Erst der blaue lange Zeiger: 15 Minuten, er zeigt auf die 3.","Dann der rote kurze Zeiger: ein kleines Stück hinter der 5."],"titel":"05:15 Uhr"},{"typ":"liste","zeilen":["Blau zeigt auf die 6. Rot steht in der Mitte zwischen 5 und 6."],"titel":"05:30 Uhr"}],"merk":"Steht vorn eine Zahl über 12? Dann rechne minus 12.","ohneProbe":"Ist der rote Zeiger kürzer als der blaue?"},"F":{"titel":"Zeit-Forscher","bausteine":[{"typ":"liste","zeilen":["Ist die Stunde größer als 12? Dann rechne ich minus 12.","Erst Blau, dann Rot. Rot wandert mit den Minuten mit."],"titel":"Zeiger einzeichnen"},{"typ":"liste","zeilen":["13:10 bis 14:10: 1 Stunde","14:10 bis 14:30: 20 Minuten","Zusammen: 1 h 20 min"],"titel":"Von 13:10 bis 14:30 Uhr"}],"merk":"Erst die ganzen Stunden, dann die Minuten.","probe":{"typ":"fragen","liste":[{"teile":["17:25 Uhr: Der rote Zeiger ist schon an der ",{"a":"5"}," vorbei."],"r":["17-12"],"tipp":"Rechne minus 12.","weg":["17 − 12 = 5"]},{"teile":["Von 16:20 bis 17:20 Uhr vergeht ",{"a":"1"}," Stunde."],"r":["1"],"tipp":"Der blaue Zeiger läuft einmal herum.","weg":["1 Stunde"]},{"teile":["Von 13:00 bis 14:25 Uhr: 1 h und ",{"a":"25"}," min"],"r":["25"],"tipp":"Erst bis 14:00 Uhr, dann weiter.","weg":["1 h 25 min"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"B"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

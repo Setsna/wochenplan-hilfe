@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Dividieren · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Dividieren</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Dividieren","woche":1,"aufgaben":{"1":"G","2":"G","3":"M","4":"G","5":"M","6":"W"},"themen":{"G":{"titel":"Gleich große Gruppen","bausteine":[{"typ":"bild","datei":"k2-09w1-gruppen.png","alt":"21 Punkte, immer 3 sind eingekreist, es sind 7 Gruppen","unter":"21 Punkte, immer 3 in eine Gruppe"},{"typ":"liste","zeilen":["Es sind 7 Gruppen.","21 : 3 = 7","Ich sage: 21 geteilt durch 3 ist gleich 7."]}],"merk":"Erst alles zusammen, dann eine Gruppe, dann die Anzahl der Gruppen.","probe":{"typ":"fragen","liste":[{"teile":["24 Punkte, immer 8 in eine Gruppe: 24 : 8 = ",{"a":"3"}],"r":["24/8"],"tipp":"Zeichne 24 Punkte und kreise ein.","weg":["24 : 8 = 3"]},{"teile":["40 Kinder, immer 5 in eine Gruppe: 40 : 5 = ",{"a":"8"}],"r":["40/5"],"tipp":"Wie oft passt die 5 in die 40?","weg":["40 : 5 = 8"]},{"teile":["70 Kinder, immer 10 in eine Gruppe: 70 : 10 = ",{"a":"7"}],"r":["70/10"],"tipp":"Wie viele Zehner hat 70?","weg":["70 : 10 = 7"]}]}},"M":{"titel":"Die Malaufgabe hilft","bausteine":[{"typ":"liste","zeilen":["Ich frage: Wie oft passt die 5 in die 40?","Ich suche in der 5er-Reihe: 8 · 5 = 40","40 : 5 = 8, denn 8 · 5 = 40"],"titel":"40 : 5"},{"typ":"liste","zeilen":["Ich zerlege in 80 und 4.","80 : 4 = 20 und 4 : 4 = 1, zusammen 21"],"titel":"Große Zahlen: 84 : 4"}],"merk":"Geteilt ist die Umkehraufgabe von Mal.","probe":{"typ":"fragen","liste":[{"teile":["35 : 5 = ",{"a":"7"},", denn ",{"a":"7"}," · 5 = 35"],"r":["35/5","35/5"],"tipp":"Suche in der 5er-Reihe.","weg":["7 · 5 = 35"]},{"teile":["90 : 10 = ",{"a":"9"},", denn ",{"a":"9"}," · 10 = 90"],"r":["90/10","90/10"],"tipp":"Wie viele Zehner hat 90?","weg":["9 · 10 = 90"]},{"teile":["80 : 10 = ",{"a":"8"},", denn ",{"a":"8"}," · 10 = 80"],"r":["80/10","80/10"],"tipp":"Wie viele Zehner hat 80?","weg":["8 · 10 = 80"]}]}},"W":{"titel":"Plus und Minus mit Rechenweg","bausteine":[{"typ":"liste","zeilen":["Erst plus die Zehner: 42 + 20 = 62","Dann plus die Einer: 62 + 5 = 67"],"titel":"42 + 25"},{"typ":"liste","zeilen":["Erst minus die Zehner: 68 − 20 = 48","Dann minus die Einer: 48 − 4 = 44"],"titel":"68 − 24"}],"merk":"Erst die Zehner, dann die Einer.","probe":{"typ":"fragen","liste":[{"teile":["31 + 26 = ",{"a":"57"}],"r":["31+26"],"tipp":"Rechne zuerst 31 + 20.","weg":["31 + 20 = 51","51 + 6 = 57"]},{"teile":["53 + 34 = ",{"a":"87"}],"r":["53+34"],"tipp":"Rechne zuerst 53 + 30.","weg":["53 + 30 = 83","83 + 4 = 87"]},{"teile":["89 − 36 = ",{"a":"53"}],"r":["89-36"],"tipp":"Rechne zuerst 89 − 30.","weg":["89 − 30 = 59","59 − 6 = 53"]}]}},"B":{"titel":"Einkreisen und teilen","text":"Welche Nummer machst du?","verweis":[{"thema":"G","knopf":"Nr. 1 bis Nr. 3: Gruppen"},{"thema":"M","knopf":"Nr. 4: Die Malaufgabe hilft"}]},"F":{"titel":"Teil-Forscher","bausteine":[{"typ":"liste","zeilen":["Mal: 7 · 5 = 35 und 5 · 7 = 35","Geteilt: 35 : 5 = 7 und 35 : 7 = 5"],"titel":"Aufgabenfamilie 7, 5, 35"},{"typ":"liste","zeilen":["Ich zerlege in 80 und 4.","80 : 4 = 20 und 4 : 4 = 1, zusammen 21"],"titel":"Große Zahlen: 84 : 4"},{"typ":"liste","zeilen":["Ich schreibe Zahlen auf, bei denen in Vierergruppen kein Kind übrig bleibt.","Dann prüfe ich die anderen Sätze."],"titel":"Rätsel"}],"merk":"Große Zahlen zerlege ich in leichte Zahlen.","probe":{"typ":"fragen","liste":[{"teile":["Familie 8, 5, 40: 8 · 5 = 40, 5 · 8 = 40, 40 : 5 = 8, 40 : 8 = ",{"a":"5"}],"r":["40/8"],"tipp":"Welche Zahl fehlt noch?","weg":["40 : 8 = 5"]},{"teile":["77 : 7 = ",{"a":"11"}],"r":["77/7"],"tipp":"Zerlege in 70 und 7.","weg":["70 : 7 = 10 und 7 : 7 = 1","10 + 1 = 11"]},{"teile":["Familie 7, 3, 21: 21 : 3 = 7 und 21 : 7 = ",{"a":"3"}],"r":["21/7"],"tipp":"Welche Zahl fehlt noch?","weg":["21 : 7 = 3"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"B"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

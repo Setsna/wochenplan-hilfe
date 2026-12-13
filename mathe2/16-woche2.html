@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Minus bis 100 üben · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Minus bis 100 üben</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Minus bis 100 üben","woche":2,"aufgaben":{"1":"R","2":"R","3":"R","4":"D","5":"U","6":"H"},"themen":{"R":{"titel":"Unser Rechenweg","bausteine":[{"typ":"liste","zeilen":["Schreibe die Aufgabe auf. Zieh einen Strich.","Erst minus die Zehner: 80 − 40 = 40","Dann minus die Einer: 40 − 7 = 33","Trage das Ergebnis oben ein: 80 − 47 = 33"],"titel":"80 − 47"}],"merk":"Erst minus die Zehner, dann minus die Einer.","probe":{"typ":"fragen","liste":[{"teile":["90 − 36 = ",{"a":"54"}],"r":["90-36"],"tipp":"Rechne zuerst 90 − 30.","weg":["90 − 30 = 60","60 − 6 = 54"]},{"teile":["60 − 45 = ",{"a":"15"}],"r":["60-45"],"tipp":"Rechne zuerst 60 − 40.","weg":["60 − 40 = 20","20 − 5 = 15"]},{"teile":["81 − 27 = ",{"a":"54"}],"r":["81-27"],"tipp":"Rechne zuerst 81 − 20.","weg":["81 − 20 = 61","61 − 7 = 54"]}]}},"D":{"titel":"Fehler-Detektive minus","bausteine":[{"typ":"liste","zeilen":["75 − 38 = 43, 70 − 30 = 40, 8 − 5 = 3","Ich vergleiche jede Zeile mit der Aufgabe.","8 − 5 ist falsch. Die Einer sind getauscht."],"titel":"Fehler suchen"},{"typ":"liste","zeilen":["75 − 30 = 45","45 − 8 = 37"],"titel":"Richtig rechnen"}],"merk":"Schaut genau: Muss es plus oder minus heißen?","probe":{"typ":"fragen","liste":[{"teile":["63 − 26 = ",{"a":"37"}],"r":["63-26"],"tipp":"Rechne zuerst 63 − 20.","weg":["63 − 20 = 43","43 − 6 = 37"]},{"teile":["94 − 58 = ",{"a":"36"}],"r":["94-58"],"tipp":"Rechne zuerst 94 − 50.","weg":["94 − 50 = 44","44 − 8 = 36"]},{"teile":["81 − 27 = ",{"a":"54"}],"r":["81-27"],"tipp":"Rechne zuerst 81 − 20.","weg":["81 − 20 = 61","61 − 7 = 54"]}]}},"U":{"titel":"Welche Zahlen passen?","bausteine":[{"typ":"liste","zeilen":["34 + a = 40: Nur eine Zahl passt, a = 6."],"titel":"Gleichung mit ="},{"typ":"liste","zeilen":["34 + a \u003c 40: Ich fange bei 0 an und setze ein.","34 + 5 = 39 passt. 34 + 6 = 40 passt nicht.","a = 0, 1, 2, 3, 4, 5"],"titel":"Ungleichung mit \u003c"},{"typ":"liste","zeilen":["81 − c > 77: c = 0, 1, 2, 3"],"titel":"Ungleichung mit >"}],"merk":"Die 0 nicht vergessen!","probe":{"typ":"fragen","liste":[{"teile":["77 + a = 80. a = ",{"a":"3"}],"r":["80-77"],"tipp":"Wie viel fehlt bis zur 80?","weg":["77 + 3 = 80"]},{"teile":["77 + a \u003c 80. Passt die 3? Schreibe ja oder nein. ",{"a":"nein"}],"r":["'nein'"],"tipp":"Setze ein: 77 + 3 = 80.","weg":["80 ist nicht kleiner als 80."]},{"teile":["77 + a \u003c 80. Es passen 0, 1 und ",{"a":"2"}],"r":["2"],"tipp":"Setze ein: 77 + 2 = 79.","weg":["79 \u003c 80"]}]}},"H":{"titel":"Minus von 100","bausteine":[{"typ":"liste","zeilen":["Erst minus die Zehner: 100 − 40 = 60","Dann minus die Einer: 60 − 6 = 54","Probe: 54 + 46 = 100"],"titel":"100 − 46"},{"typ":"liste","zeilen":["Ich rechne zuerst aus: das Doppelte oder die Hälfte.","Dann vergleiche ich und schreibe ja oder nein."],"titel":"Kann das stimmen?"}],"merk":"100 sind 10 Zehner.","probe":{"typ":"fragen","liste":[{"teile":["100 − 29 = ",{"a":"71"}],"r":["100-29"],"tipp":"Rechne zuerst 100 − 20.","weg":["100 − 20 = 80","80 − 9 = 71"]},{"teile":["100 − 57 = ",{"a":"43"}],"r":["100-57"],"tipp":"Rechne zuerst 100 − 50.","weg":["100 − 50 = 50","50 − 7 = 43"]},{"teile":["100 − 85 = ",{"a":"15"}],"r":["100-85"],"tipp":"Rechne zuerst 100 − 80.","weg":["100 − 80 = 20","20 − 5 = 15"]}]}},"S":{"titel":"Minus Schritt für Schritt","text":"Welche Nummer machst du?","verweis":[{"thema":"R","knopf":"Nr. 1 und Nr. 2: Unser Rechenweg"},{"thema":"M","knopf":"Nr. 3 und Nr. 4: Zahlenmauern"}]},"M":{"titel":"Zahlenmauern","bausteine":[{"typ":"bild","datei":"k2-16w2-mauer.png","alt":"Zahlenmauer: unten 18, 8, 14, darüber 26 und 22, oben fehlt 48","unter":"Zwei Steine zusammen ergeben den Stein darüber."},{"typ":"liste","zeilen":["18 + 8 = 26 und 8 + 14 = 22","26 + 22 = 48. Oben steht 48."],"titel":"Von unten nach oben"},{"typ":"liste","zeilen":["Oben 26, unten 18: 26 − 18 = 8"],"titel":"Ein Stein unten fehlt"}],"merk":"Nach oben plus, nach unten minus.","probe":{"typ":"fragen","liste":[{"teile":["Unten stehen 13 und 9. Darüber steht ",{"a":"22"}],"r":["13+9"],"tipp":"Rechne plus.","weg":["13 + 9 = 22"]},{"teile":["Oben steht 47, unten 20. Der andere Stein ist ",{"a":"27"}],"r":["47-20"],"tipp":"Rechne minus.","weg":["47 − 20 = 27"]},{"teile":["Oben steht 53, unten 41. Der andere Stein ist ",{"a":"12"}],"r":["53-41"],"tipp":"Rechne minus.","weg":["53 − 41 = 12"]}]}},"F":{"titel":"Zeichen-Forscher","bausteine":[{"typ":"liste","zeilen":["Ins Feld kommt: Zahl links minus Zahl oben.","Oben fehlt eine Zahl? Links 64, im Feld 50: 64 − 50 = 14"],"titel":"Rechentafel"},{"typ":"liste","zeilen":["Ich rechne beide Seiten aus: 23 + 14 = 37 und 50 − 12 = 38","37 \u003c 38"],"titel":"Vergleichen"},{"typ":"liste","zeilen":["5 ○ 3 ○ 1 = 1","Ich probiere von links nach rechts: 5 − 3 = 2, 2 − 1 = 1. Passt!"],"titel":"+ und − einsetzen"},{"typ":"liste","zeilen":["Ich rechne zuerst aus: das Doppelte oder die Hälfte.","Dann vergleiche ich und kreuze an."],"titel":"Kann das stimmen?"}],"merk":"Klappt es nicht? Ändere nur ein Zeichen und rechne neu.","probe":{"typ":"fragen","liste":[{"teile":["Links 49, im Feld 20. Oben steht ",{"a":"29"}],"r":["49-20"],"tipp":"Rechne links minus Feld.","weg":["49 − 20 = 29"]},{"teile":["6 − 4 − 1 = ",{"a":"1"}],"r":["6-4-1"],"tipp":"Rechne der Reihe nach.","weg":["6 − 4 − 1 = 1"]},{"teile":["36 + 12 ist ",{"a":"48"}],"r":["36+12"],"tipp":"Erst die Zehner, dann die Einer.","weg":["36 + 12 = 48"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"S"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

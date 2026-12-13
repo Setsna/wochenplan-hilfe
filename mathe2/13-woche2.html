@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Tabellen und Diagramme · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Tabellen und Diagramme</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Tabellen und Diagramme","woche":2,"aufgaben":{"1":"T","2":"T","3":"D","4":"U","5":"D","6":"Z"},"themen":{"T":{"titel":"Eine Tabelle lesen","bausteine":[{"typ":"liste","zeilen":["Ein Finger zeigt auf die Zeile: Um wen geht es?","Ein Finger zeigt auf die Spalte: Was ist gefragt?","Wo sich die Finger treffen, steht die Antwort.","„Beide Klassen“: Ich rechne die Zahlen in der Spalte zusammen."],"titel":"So finde ich die Antwort"},{"typ":"liste","zeilen":["insgesamt: zusammenrechnen, was gefragt ist. „Kein Tier“ ist kein Tier.","die meisten: die größte Zahl suchen"],"titel":"Wörter"}],"merk":"Die Zeile liegt, die Spalte steht.","probe":{"typ":"fragen","liste":[{"teile":["In der Spalte stehen 7 und 9. Zusammen sind das ",{"a":"16"}],"r":["7+9"],"tipp":"Rechne plus.","weg":["7 + 9 = 16"]},{"teile":["In der Zeile stehen 3, 1 und 8. Die größte Zahl ist ",{"a":"8"}],"r":["8"],"tipp":"Vergleiche alle drei.","weg":["8 ist am größten."]},{"teile":["In der Spalte stehen 2, 0 und 6. Zusammen sind das ",{"a":"8"}],"r":["2+0+6"],"tipp":"Rechne plus.","weg":["2 + 0 + 6 = 8"]}]}},"D":{"titel":"Ein Diagramm lesen","bausteine":[{"typ":"bild","datei":"k2-13w2-obst.png","alt":"Säulendiagramm: Apfel 6, Banane 4, Mango 8, Kiwi 2","unter":"Lieblingsobst: Ein Kästchen ist ein Kind."},{"typ":"liste","zeilen":["Ich fahre mit dem Finger an der Säule hoch.","Dann gehe ich nach links zur Zahl: Apfel 6.","Die höchste Säule ist Mango: Das nannten die meisten."]}],"merk":"Stehen Würfel da? Dann zähle ich die Würfel.","probe":{"typ":"fragen","liste":[{"teile":["Schau auf das Bild oben. Banane nannten ",{"a":"4"}," Kinder."],"r":["4"],"tipp":"Fahre an der Säule hoch, dann nach links.","weg":["Banane: 4"]},{"teile":["Schau auf das Bild oben. Am wenigsten nannten Kiwi: ",{"a":"2"}," Kinder."],"r":["2"],"tipp":"Suche die kleinste Säule.","weg":["Kiwi: 2"]},{"teile":["Schau auf das Bild oben. Mango und Kiwi zusammen: ",{"a":"10"}," Kinder."],"r":["8+2"],"tipp":"Rechne plus.","weg":["8 + 2 = 10"]}]}},"U":{"titel":"Unsere Umfrage","bausteine":[{"typ":"liste","zeilen":["Schreibt vier Spiele in die Tabelle.","Fragt 10 Kinder. Jedes Kind sagt nur ein Spiel.","Macht für jedes Kind einen Strich. Der fünfte Strich geht quer.","Zählt die Striche und schreibt die Anzahl auf."],"titel":"So geht es"},{"typ":"bild","datei":"k2-13w2-farbe.png","alt":"Säulendiagramm: rot 3, blau 5, grün 2","unter":"So werden aus Zahlen Säulen: rot 3, blau 5, grün 2"}],"merk":"Die Zahl unter der Säule zeigt: Welches Spiel ist das?","ohneProbe":"Zählt nach: Sind es zusammen 10 Striche?"},"Z":{"titel":"Tabelle und Diagramm im Heft","bausteine":[{"typ":"liste","zeilen":["Ein Bündel sind 5. Ich zähle in Fünfern weiter."],"titel":"Strichlisten lesen"},{"typ":"bild","datei":"k2-13w2-farbe.png","alt":"Säulendiagramm: rot 3, blau 5, grün 2","unter":"So zeichne ich ein Diagramm"},{"typ":"liste","zeilen":["Erst zwei Linien mit dem Lineal.","Links die Zahlen von unten nach oben, unten die Namen.","Dann male ich für jedes Kind ein Kästchen an."]}],"merk":"Zwischen den Säulen bleibt Platz.","probe":{"typ":"fragen","liste":[{"teile":["1 Bündel und 4 Striche sind ",{"a":"9"}],"r":["5+4"],"tipp":"Ein Bündel sind 5.","weg":["5 + 4 = 9"]},{"teile":["2 Bündel und 1 Strich sind ",{"a":"11"}],"r":["5+5+1"],"tipp":"Ein Bündel sind 5.","weg":["5 + 5 + 1 = 11"]},{"teile":["9 Kinder nannten Rad fahren. Die Säule ist ",{"a":"9"}," Kästchen hoch."],"r":["9"],"tipp":"Ein Kästchen ist ein Kind.","weg":["9 Kästchen"]}]}},"B":{"titel":"Tabelle und Diagramm","bausteine":[{"typ":"bild","datei":"k2-13w2-quer.png","alt":"Diagramm mit liegenden Streifen: Apfel 6, Banane 4, Mango 8, Kiwi 2","unter":"Lieblingsobst: Ein Kästchen ist ein Kind."},{"typ":"liste","zeilen":["Die Streifen liegen. Ich fange links an.","Ich lese die Zahl in der Tabelle und male so viele Kästchen an."],"titel":"Nr. 1: Diagramm zeichnen"},{"typ":"liste","zeilen":["Ich zähle die Kästchen im Streifen und schreibe die Zahl auf."],"titel":"Nr. 2: Tabelle ausfüllen"},{"typ":"liste","zeilen":["Ich rechne die Zahlen in der Zeile zusammen.","Dann rechne ich die Zahlen in der Spalte zusammen."],"titel":"Nr. 3: Zusammen"}],"merk":"Der längste Streifen zeigt: Das nannten die meisten.","probe":{"typ":"fragen","liste":[{"teile":["Ein Streifen hat 9 Kästchen. Das sind ",{"a":"9"}," Kinder."],"r":["9"],"tipp":"Ein Kästchen ist ein Kind.","weg":["9 Kinder"]},{"teile":["In der Zeile stehen 3, 1 und 8. Zusammen sind das ",{"a":"12"}],"r":["3+1+8"],"tipp":"Rechne plus.","weg":["3 + 1 + 8 = 12"]},{"teile":["In der Spalte stehen 9 und 7. Zusammen sind das ",{"a":"16"}],"r":["9+7"],"tipp":"Rechne plus.","weg":["9 + 7 = 16"]}]}},"F":{"titel":"Daten-Forscher","bausteine":[{"typ":"liste","zeilen":["Ein Turm ist 40 m hoch. Ein Kästchen sind 10 m.","40 : 10 = 4. Die Säule ist 4 Kästchen hoch."],"titel":"Ein Kästchen ist mehr als 1"},{"typ":"liste","zeilen":["Ich suche zuerst beide Klassen mit der 1.","Dann trage ich a und b ein und rechne zusammen."],"titel":"Daten ordnen"},{"typ":"liste","zeilen":["50 Kinder, 20 sind in Gruppe 1. Es bleiben 50 − 20 = 30.","Zwei gleiche Gruppen: 30 : 2 = 15"],"titel":"Zwei gleich große Gruppen"}],"merk":"Lies zuerst: Wie viel ist ein Kästchen?","probe":{"typ":"fragen","liste":[{"teile":["Ein Kästchen sind 5 m. 15 m sind ",{"a":"3"}," Kästchen."],"r":["15/5"],"tipp":"Wie oft passt die 5 in die 15?","weg":["15 : 5 = 3"]},{"teile":["Ein Kästchen sind 10 m. 60 m sind ",{"a":"6"}," Kästchen."],"r":["60/10"],"tipp":"Wie oft passt die 10 in die 60?","weg":["60 : 10 = 6"]},{"teile":["60 Kinder, 20 sind in Gruppe 1, der Rest in zwei gleichen Gruppen. In Gruppe 2 sind ",{"a":"20"}," Kinder."],"r":["40/2"],"tipp":"Rechne zuerst 60 − 20.","weg":["60 − 20 = 40","40 : 2 = 20"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"B"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

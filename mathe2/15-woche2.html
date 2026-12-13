@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Quadrat, Rechteck, Kreis · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Quadrat, Rechteck, Kreis</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Quadrat, Rechteck, Kreis","woche":2,"aufgaben":{"1":"S","2":"Q","3":"R","4":"P","5":"K","6":"M"},"themen":{"S":{"titel":"Strecken und Wege","bausteine":[{"typ":"liste","zeilen":["Ich messe jede Strecke einzeln und schreibe sie auf.","Dann rechne ich alles zusammen."],"titel":"Wege messen (Nr. 1)"},{"typ":"liste","zeilen":["Der Strich über den Buchstaben heißt: die Strecke von C nach D.","Ich mache einen kleinen Strich und lege die 0 an.","Ich ziehe die Linie bis zur richtigen Zahl."],"titel":"Strecken zeichnen (Nr. 2)"}],"merk":"Schreibe die zwei Buchstaben an die Enden.","probe":{"typ":"fragen","liste":[{"teile":["3 cm + 5 cm + 3 cm + 5 cm = ",{"a":"16"}," cm"],"r":["3+5+3+5"],"tipp":"Rechne der Reihe nach.","weg":["3 + 5 + 3 + 5 = 16"]},{"teile":["Die Strecke von A nach B ist 11 cm lang. Ich ziehe die Linie von 0 bis ",{"a":"11"}],"r":["11"],"tipp":"Ich fange bei 0 an.","weg":["11"]},{"teile":["6 cm + 1 cm + 6 cm + 1 cm = ",{"a":"14"}," cm"],"r":["6+1+6+1"],"tipp":"Rechne der Reihe nach.","weg":["6 + 1 + 6 + 1 = 14"]}]}},"Q":{"titel":"Quadrate zeichnen","bausteine":[{"typ":"liste","zeilen":["1. Ich zeichne die erste Seite.","2. An beiden Enden zeichne ich einen rechten Winkel. Die Mittellinie vom Geodreieck liegt auf der ersten Seite.","3. Diese Seiten sind genauso lang wie die erste.","4. Ich verbinde die Enden."],"titel":"So geht es"}],"merk":"Beim Quadrat sind alle vier Seiten gleich lang.","probe":{"typ":"fragen","liste":[{"teile":["Eine Seite vom Quadrat ist 11 cm lang. Die anderen sind ",{"a":"11"}," cm lang."],"r":["11"],"tipp":"Alle Seiten sind gleich lang.","weg":["11 cm"]},{"teile":["Ein Quadrat hat ",{"a":"4"}," rechte Winkel."],"r":["4"],"tipp":"Zähle die Ecken.","weg":["4 Ecken"]},{"teile":["Ein Quadrat hat ",{"a":"4"}," gleich lange Seiten."],"r":["4"],"tipp":"Zähle die Seiten.","weg":["4 Seiten"]}]}},"R":{"titel":"Rechtecke zeichnen","bausteine":[{"typ":"bild","datei":"k2-15w2-recht.png","alt":"Rechteck, 6 cm lang und 3 cm breit","unter":"6 cm lang, 3 cm breit (hier verkleinert)"},{"typ":"liste","zeilen":["1. Ich zeichne die lange Seite.","2. An beiden Enden zeichne ich einen rechten Winkel.","3. Beide Seiten sind 3 cm hoch.","4. Ich verbinde die Enden."]}],"merk":"Seiten gegenüber sind gleich lang.","probe":{"typ":"fragen","liste":[{"teile":["Ein Rechteck ist 9 cm lang. Die Seite gegenüber ist ",{"a":"9"}," cm lang."],"r":["9"],"tipp":"Seiten gegenüber sind gleich lang.","weg":["9 cm"]},{"teile":["Ein Rechteck ist 3 cm breit. Die Seite gegenüber ist ",{"a":"3"}," cm lang."],"r":["3"],"tipp":"Seiten gegenüber sind gleich lang.","weg":["3 cm"]},{"teile":["Ein Rechteck hat ",{"a":"4"}," rechte Winkel."],"r":["4"],"tipp":"Zähle die Ecken.","weg":["4 Ecken"]}]}},"P":{"titel":"Zeichnen und prüfen","bausteine":[{"typ":"bild","datei":"k2-15w2-recht.png","alt":"Rechteck, 6 cm lang und 3 cm breit","unter":"6 cm lang, 3 cm breit (hier verkleinert)"},{"typ":"liste","zeilen":["Ich messe jede Seite mit dem Lineal.","Ich lege die Spitze gegenüber der langen Seite in jede Ecke. Passt sie genau?","Kreis: Ich messe von Rand zu Rand durch den Mittelpunkt."],"titel":"Prüfen"}],"merk":"1 mm mehr oder weniger ist in Ordnung, beim Kreis 2 mm.","ohneProbe":"Habt ihr beide Blätter geprüft und angekreuzt?"},"K":{"titel":"Kreise mit dem Zirkel","bausteine":[{"typ":"bild","datei":"k2-15w2-kreis.png","alt":"Kreis mit rotem Mittelpunkt, grünem Radius und blauem Durchmesser","unter":"rot: Mittelpunkt, grün: Radius, blau: Durchmesser"},{"typ":"liste","zeilen":["Ich stelle den Zirkel am Lineal auf den Radius ein.","Ich steche ein, fasse oben an und drehe.","Im Buch steht der Durchmesser? Dann teile ich ihn zuerst durch 2.","Durchmesser 9 cm: Die Hälfte ist 4 cm 5 mm."]}],"merk":"Der Durchmesser ist doppelt so lang wie der Radius.","probe":{"typ":"fragen","liste":[{"teile":["Radius 9 cm. Der Durchmesser ist ",{"a":"18"}," cm."],"r":["9+9"],"tipp":"Verdopple.","weg":["9 + 9 = 18"]},{"teile":["Durchmesser 20 cm. Der Radius ist ",{"a":"10"}," cm."],"r":["20/2"],"tipp":"Halbiere.","weg":["20 : 2 = 10"]},{"teile":["Radius 11 cm. Der Durchmesser ist ",{"a":"22"}," cm."],"r":["11+11"],"tipp":"Verdopple.","weg":["11 + 11 = 22"]}]}},"M":{"titel":"Muster mit Kreisen","bausteine":[{"typ":"bild","datei":"k2-15w2-muster.png","alt":"Vier Kreise, die sich überschneiden, auf Kästchen","unter":"Radius 2 Kästchen, Mittelpunkte 3 Kästchen auseinander"},{"typ":"liste","zeilen":["Ich nehme Kästchenpapier. Ein halbes Kästchen geht auch: Ich stelle den Zirkel auf die Mitte.","Zuerst zeichne ich alle Mittelpunkte.","Ich zähle die Kästchen vom Mittelpunkt bis zum Rand: Das ist der Radius.","Ich stelle den Zirkel ein und zeichne. Zum Schluss male ich an."]}],"merk":"Fang mit dem größten Kreis an.","ohneProbe":"Liegen alle Mittelpunkte auf dem richtigen Kästchen?"},"V":{"titel":"Vierecke und Kreise","bausteine":[{"typ":"liste","zeilen":["Ich prüfe die Ecken mit dem Geodreieck. Sind alle rechte Winkel?","Nein: Ich schreibe X.","Ja: Ich messe die Seiten. Alle gleich lang? Q. Sonst R."],"titel":"Nr. 1: Was ist es?"},{"typ":"liste","zeilen":["Ich messe die Seiten, die schon da sind.","Ich zeichne gegenüber Seiten, die genauso lang sind."],"titel":"Nr. 2: fertig zeichnen"},{"typ":"bild","datei":"k2-15w2-kreis.png","alt":"Kreis mit rotem Mittelpunkt, grünem Radius und blauem Durchmesser","unter":"rot: Mittelpunkt, grün: Radius, blau: Durchmesser"},{"typ":"liste","zeilen":["Radius: vom Mittelpunkt bis zum Rand","Durchmesser: von Rand zu Rand durch den Mittelpunkt"],"titel":"Nr. 3 und Nr. 4"}],"merk":"Die Zirkelspitze bleibt bei allen drei Kreisen im roten Punkt.","probe":{"typ":"fragen","liste":[{"teile":["Vier rechte Winkel, Seiten 9 cm und 3 cm. Ist es ein Quadrat oder ein Rechteck? ",{"a":"Rechteck"}],"r":["'Rechteck'"],"tipp":"Die Seiten sind nicht alle gleich lang.","weg":["Rechteck"]},{"teile":["Radius 3 cm. Der Durchmesser ist ",{"a":"6"}," cm."],"r":["3+3"],"tipp":"Verdopple.","weg":["3 + 3 = 6"]},{"teile":["Vier rechte Winkel, alle Seiten 11 cm. Ist es ein Quadrat oder ein Rechteck? ",{"a":"Quadrat"}],"r":["'Quadrat'"],"tipp":"Alle Seiten sind gleich lang.","weg":["Quadrat"]}]}}},"figuren":{"seestern":{"6":"V"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

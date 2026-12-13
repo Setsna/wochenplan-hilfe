@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Verwandte Aufgaben · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Verwandte Aufgaben</h1>
+  <p id="kopfUnter">Mathe · Klasse 2 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Verwandte Aufgaben","woche":2,"aufgaben":{"1":"P","2":"M","3":"V","4":"Z","5":"E","6":"S"},"themen":{"P":{"titel":"Plus: kleine Aufgabe hilft","bausteine":[{"typ":"liste","zeilen":["Die kleine Aufgabe: 5 + 3 = 8","Die 4 Zehner bleiben.","45 + 3 = 48"],"titel":"45 + 3"}],"merk":"Ich rechne die Einer. Die Zehner bleiben.","probe":{"typ":"rechnen","op":"+","a":[21,97],"b":[1,8],"text":"Rechne: ","tipp":"Rechne zuerst nur die Einer.","weg":["Rechne zuerst die Einer.","Die Zehner bleiben.","{a} + {b} = {e}"],"min":1,"max":99,"nicht":[[0,78],[1,4],[1,14],[1,24],[1,29],[1,34],[1,39],[1,44],[1,76],[2,7],[2,8],[2,16],[2,58],[2,74],[2,78],[2,83],[2,84],[2,98],[3,3],[3,4],[3,6],[3,13],[3,14],[3,15],[3,17],[3,24],[3,26],[3,44],[3,53],[3,54],[3,57],[3,63],[3,72],[3,77],[4,1],[4,3],[4,4],[4,5],[4,14],[4,15],[4,24],[4,25],[4,34],[4,35],[4,44],[4,45],[4,54],[4,55],[4,56],[4,82],[4,85],[5,4],[5,13],[5,14],[5,24],[5,25],[5,35],[5,44],[5,55],[5,64],[5,74],[6,3],[6,13],[6,23],[6,33],[6,44],[6,53],[6,54],[6,81],[6,91],[7,2],[7,11],[7,12],[7,33],[7,42],[7,43],[7,53],[7,62],[7,63],[7,73],[8,2],[8,42],[8,92],[9,90],[11,7],[12,7],[13,3],[13,5],[13,6],[14,1],[14,3],[14,4],[14,5],[15,3],[15,4],[15,45],[16,2],[16,64],[16,84],[17,3],[23,6],[24,1],[24,3],[24,4],[24,5],[25,4],[25,5],[26,3],[29,1],[33,6],[33,7],[34,1],[34,4],[35,4],[35,5],[39,1],[42,7],[42,8],[43,7],[44,1],[44,3],[44,4],[44,5],[44,6],[45,3],[45,4],[45,15],[53,3],[53,6],[53,7],[54,3],[54,4],[54,6],[55,4],[55,5],[56,4],[57,3],[58,2],[62,7],[63,3],[63,7],[64,5],[64,16],[72,3],[73,7],[74,2],[74,5],[76,1],[77,3],[78,0],[78,2],[81,6],[82,4],[83,2],[84,2],[84,16],[85,4],[90,9],[91,6],[92,8],[98,2]],"ohneUebergang":true}},"M":{"titel":"Minus: kleine Aufgabe hilft","bausteine":[{"typ":"liste","zeilen":["Die kleine Aufgabe: 9 − 4 = 5","Die 5 Zehner bleiben.","59 − 4 = 55"],"titel":"59 − 4"}],"merk":"Ich rechne die Einer. Die Zehner bleiben.","probe":{"typ":"rechnen","op":"−","a":[22,99],"b":[1,8],"text":"Rechne: ","tipp":"Rechne zuerst nur die Einer.","weg":["Rechne zuerst die Einer.","Die Zehner bleiben.","{a} − {b} = {e}"],"min":20,"max":99,"nicht":[[4,1],[4,2],[4,3],[5,2],[6,3],[6,4],[7,6],[8,5],[10,1],[10,3],[10,6],[14,1],[14,2],[14,3],[15,2],[16,3],[16,4],[17,6],[18,5],[20,2],[20,3],[20,6],[24,1],[24,2],[27,6],[28,5],[30,3],[30,6],[30,25],[32,22],[34,1],[34,2],[35,15],[36,3],[36,4],[37,6],[38,5],[40,3],[40,4],[40,6],[40,35],[44,1],[44,2],[44,3],[46,3],[46,4],[47,6],[48,5],[50,1],[50,2],[50,3],[50,4],[50,5],[50,7],[50,10],[50,45],[53,13],[54,3],[55,2],[55,55],[58,5],[59,4],[60,4],[60,5],[60,6],[60,7],[60,55],[63,3],[65,2],[70,2],[70,3],[70,4],[70,5],[70,65],[74,4],[78,5],[78,28],[80,5],[80,6],[80,7],[80,8],[80,75],[82,2]],"ohneUebergang":true}},"V":{"titel":"Vom Zehner weg","bausteine":[{"typ":"bild","datei":"k2-05w2-weg.png","alt":"Hunderterfeld: 70 Felder gelb, die letzten 8 durchgestrichen","unter":"Die Aufgabe heißt 70 − 8."},{"typ":"liste","zeilen":["Aus einem Zehner nehme ich 8 weg: 10 − 8 = 2","6 Zehner bleiben: 60 + 2 = 62","70 − 8 = 62"]}],"merk":"Es bleibt ein Zehner weniger. Dazu kommt der Rest aus dem angebrochenen Zehner.","probe":{"typ":"fragen","liste":[{"teile":["30 − 8 = ",{"a":"22"}],"r":["30-8"],"tipp":"Rechne 10 − 8.","weg":["10 − 8 = 2","20 + 2 = 22"]},{"teile":["90 − 9 = ",{"a":"81"}],"r":["90-9"],"tipp":"Rechne 10 − 9.","weg":["10 − 9 = 1","80 + 1 = 81"]},{"teile":["20 − 7 = ",{"a":"13"}],"r":["20-7"],"tipp":"Rechne 10 − 7.","weg":["10 − 7 = 3","10 + 3 = 13"]}]}},"Z":{"titel":"Zum nächsten Zehner","bausteine":[{"typ":"bild","datei":"k2-05w2-erg.png","alt":"Hunderterfeld: 46 Felder gelb, 4 Felder blau bis zur 50","unter":"Wie viele Felder fehlen bis zum nächsten Zehner?"},{"typ":"liste","zeilen":["Der nächste Zehner ist 50.","6 Einer und 4 Einer sind 10 Einer.","46 + 4 = 50"]}],"merk":"Die Einer ergeben zusammen 10.","probe":{"typ":"fragen","liste":[{"teile":["48 + ",{"a":"2"}," = 50"],"r":["50-48"],"tipp":"Wie viel fehlt?","weg":["48 + 2 = 50"]},{"teile":["59 + ",{"a":"1"}," = 60"],"r":["60-59"],"tipp":"Wie viel fehlt?","weg":["59 + 1 = 60"]},{"teile":["86 + ",{"a":"4"}," = 90"],"r":["90-86"],"tipp":"Wie viel fehlt?","weg":["86 + 4 = 90"]}]}},"E":{"titel":"Wie viel fehlt?","bausteine":[{"typ":"liste","zeilen":["Die Zehner sind gleich.","Ich schaue auf die Einer: von 2 bis 7 fehlen 5.","62 + 5 = 67"],"titel":"62 + ? = 67"}],"merk":"Sind die Zehner gleich? Dann schaue ich nur auf die Einer.","probe":{"typ":"fragen","liste":[{"teile":["31 + ",{"a":"8"}," = 39"],"r":["39-31"],"tipp":"Wie viel fehlt?","weg":["31 + 8 = 39"]},{"teile":["52 + ",{"a":"6"}," = 58"],"r":["58-52"],"tipp":"Wie viel fehlt?","weg":["52 + 6 = 58"]},{"teile":["94 + ",{"a":"2"}," = 96"],"r":["96-94"],"tipp":"Wie viel fehlt?","weg":["94 + 2 = 96"]}]}},"S":{"titel":"Päckchen fortsetzen","bausteine":[{"typ":"liste","zeilen":["Die erste Zahl bleibt gleich.","Die zweite Zahl wird immer um 2 kleiner.","Die nächste Aufgabe: 90 − 5 = 85"],"titel":"90 − 9 , 90 − 7"}],"merk":"Ich schaue zuerst auf die erste Zahl und dann auf die zweite.","probe":{"typ":"fragen","liste":[{"teile":["20 − 5 , 20 − 7. Die nächste Aufgabe heißt ",{"a":"20"}," − ",{"a":"9"}," = ",{"a":"11"}],"r":["20","9","20-9"],"tipp":"Was passiert mit der zweiten Zahl?","weg":["Die zweite Zahl wird um 2 größer.","20 − 9 = 11"]},{"teile":["90 − 1 , 90 − 2 , 90 − 3. Die nächste Aufgabe heißt ",{"a":"90"}," − ",{"a":"4"}," = ",{"a":"86"}],"r":["90","4","90-4"],"tipp":"Was passiert mit der zweiten Zahl?","weg":["Die zweite Zahl wird um 1 größer.","90 − 4 = 86"]},{"teile":["30 − 9 , 30 − 8. Die nächste Aufgabe heißt ",{"a":"30"}," − ",{"a":"7"}," = ",{"a":"23"}],"r":["30","7","30-7"],"tipp":"Was passiert mit der zweiten Zahl?","weg":["Die zweite Zahl wird um 1 kleiner.","30 − 7 = 23"]}]}},"K":{"titel":"Kleine Aufgabe hilft","text":"Welche Nummer machst du?","verweis":[{"thema":"P","knopf":"Nr. 1: Plus"},{"thema":"M","knopf":"Nr. 2: Minus"},{"thema":"Z","knopf":"Nr. 3: Zum nächsten Zehner"}]},"F":{"titel":"Aufgaben-Forscher","bausteine":[{"typ":"liste","zeilen":["Erst zum nächsten Zehner: 37 + 3 = 40","Dann weiter: 40 + 10 = 50","3 + 10 = 13, also 37 + 13 = 50"],"titel":"37 + ? = 50"},{"typ":"liste","zeilen":["Erst zurück zum Zehner: 47 − 7 = 40","Dann weiter: 40 − 10 = 30","7 + 10 = 17, also 47 − 17 = 30"],"titel":"47 − ? = 30"},{"typ":"liste","zeilen":["Beide Zahlen liegen nah beieinander.","Von 64 bis 70 fehlen 6.","70 − 64 = 6"],"titel":"70 − 64"},{"typ":"liste","zeilen":["Wenn du zu meiner Zahl 5 addierst, erhältst du 20.","Ich rechne zurück: 20 − 5 = 15"],"titel":"Zahlenrätsel"}],"merk":"Erst zum Zehner, dann weiter.","probe":{"typ":"fragen","liste":[{"teile":["26 + ",{"a":"14"}," = 40"],"r":["40-26"],"tipp":"Rechne erst bis zum nächsten Zehner.","weg":["26 + 4 = 30","30 + 10 = 40","4 + 10 = 14, also 26 + 14 = 40"]},{"teile":["67 + ",{"a":"23"}," = 90"],"r":["90-67"],"tipp":"Rechne erst bis zum nächsten Zehner.","weg":["67 + 3 = 70","70 + 20 = 90","3 + 20 = 23, also 67 + 23 = 90"]},{"teile":["36 − ",{"a":"6"}," = 30"],"r":["36-30"],"tipp":"Wie viele Einer musst du wegnehmen?","weg":["36 − 6 = 30"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"K"}}};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

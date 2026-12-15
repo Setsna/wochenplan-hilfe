@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Schlüsselwörter, ß und V · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Schlüsselwörter, ß und V</h1>
+  <p id="kopfUnter">Deutsch · Klasse 2 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Schlüsselwörter, ß und V","woche":2,"aufgaben":{"1":"S","2":"S","3":"B","4":"V","5":"S"},"themen":{"S":{"titel":"Schlüsselwörter","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Schlüsselwörter sind besonders wichtige Wörter in einem Text.","Mit ihnen verstehst du den Text besser und merkst dir mehr."]},{"typ":"liste","titel":"So gehst du vor","zeilen":["1. Lies den ganzen Text.","2. Lies ihn noch einmal Satz für Satz.","3. Markiere in jedem Satz ein oder zwei Wörter. Nicht zu viele!","4. Lies die Frage. Suche das Schlüsselwort im Text."]}],"merk":"Schlüsselwörter sind die wichtigsten Wörter.","probe":{"typ":"fragen","liste":[{"teile":["Der Fuchs lebt im Wald. Wo lebt er? Im ",{"a":"Wald","exakt":true},"."],"r":["'Wald'"],"tipp":"Lies den Satz noch einmal."},{"teile":["Der Fuchs hat ein rotes Fell. Was ist rot? Das ",{"a":"Fell","exakt":true},"."],"r":["'Fell'"],"tipp":"Lies den Satz noch einmal."},{"teile":["Der Fuchs frisst Mäuse. Was frisst er? ",{"a":"Mäuse","exakt":true}],"r":["'Mäuse'"],"tipp":"Lies den Satz noch einmal."}]}},"B":{"titel":"Merkwörter mit ß","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Nur nach einem langen Selbstlaut, Umlaut oder Zwielaut kann ß stehen.","Wörter mit ß sind Merkwörter. Du übst sie."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Wort","langer Laut vor ß"],"fest":1,"zeilen":[["die Soße","o"],["gießen","ie"],["der Strauß","au"]]}],"merk":"Vor ß klingt der Laut lang.","probe":{"typ":"fragen","liste":[{"teile":["Welcher lange Laut steht vor ß? der Spieß: ",{"a":"ie","exakt":true}],"r":["'ie'"],"tipp":"Sprich das Wort langsam."},{"teile":["Welcher lange Laut steht vor ß? draußen: ",{"a":"au","exakt":true}],"r":["'au'"],"tipp":"Sprich das Wort langsam."},{"teile":["Welcher lange Laut steht vor ß? beißen: ",{"a":"ei","exakt":true}],"r":["'ei'"],"tipp":"Sprich das Wort langsam."}]}},"V":{"titel":"Merkwörter mit V/v","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["V/v klingt manchmal wie f und manchmal wie w.","Du kannst es nicht hören. Du musst es dir merken."]},{"typ":"tabelle","titel":"Beispiele","kopf":["klingt wie f","klingt wie w"],"fest":1,"zeilen":[["der Vorhang","das Video"],["vergessen","die Vitamine"]]},{"typ":"liste","titel":"vom, von oder vor?","zeilen":["Lies den ganzen Satz. Was klingt richtig?","Am Satzanfang schreibst du groß."]}],"merk":"Wörter mit V muss ich mir merken. Ich übe sie.","probe":{"typ":"fragen","liste":[{"teile":["vom, von oder vor? Das Bild ist ",{"a":"von","exakt":true}," Lisa."],"r":["'von'"],"tipp":"Lies den ganzen Satz."},{"teile":["vom, von oder vor? Ich warte ",{"a":"vor","exakt":true}," der Tür."],"r":["'vor'"],"tipp":"Lies den ganzen Satz."},{"teile":["vom, von oder vor? Er springt ",{"a":"vom","exakt":true}," Stuhl."],"r":["'vom'"],"tipp":"Lies den ganzen Satz."}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

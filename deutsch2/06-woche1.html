@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Nach dem ABC ordnen · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Nach dem ABC ordnen</h1>
+  <p id="kopfUnter">Deutsch · Klasse 2 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Nach dem ABC ordnen","woche":1,"aufgaben":{"1":"A","2":"V","3":"M","4":"E","5":"Z","6":"O"},"themen":{"A":{"titel":"Das ABC","bausteine":[{"typ":"liste","titel":"Das ABC hat 26 Buchstaben","zeilen":["A B C D E F G H I J K L M N O P Q R S T U V W X Y Z"]},{"typ":"liste","titel":"Nr. 1 und 4: Buchstaben eintragen","zeilen":["Sprich das ABC leise mit.","Welcher Buchstabe fehlt? Schau, was davor und danach steht."]},{"typ":"liste","titel":"Nr. 2 und 3","zeilen":["Nr. 2: Ein Kind liest links, das andere rechts. Dann tauscht ihr.","Nr. 3: Schreibe wie im Muster: nach dem Komma beginnt eine neue Zeile."]}],"merk":"Das ABC hat 26 Buchstaben. Jeder Buchstabe hat seinen Platz.","probe":{"typ":"fragen","liste":[{"teile":["Was kommt nach G? ",{"a":"H","exakt":true}],"r":["'H'"],"tipp":"Sprich das ABC."},{"teile":["Was kommt vor K? ",{"a":"J","exakt":true}],"r":["'J'"],"tipp":"Sprich das ABC."},{"teile":["Was kommt nach U? ",{"a":"V","exakt":true}],"r":["'V'"],"tipp":"Sprich das ABC."}]}},"V":{"titel":"ABC verbinden und prüfen","bausteine":[{"typ":"liste","titel":"Nr. 1: Verbinden","zeilen":["Fange bei A an. Suche B. Ziehe einen Strich.","Dann die kleinen Buchstaben: a, b, c …"]},{"typ":"liste","titel":"Nr. 2: Streichen","zeilen":["Lies die Reihe Buchstabe für Buchstabe. Sprich das ABC leise mit.","Passt ein Buchstabe nicht in die Reihe? Streiche ihn durch."]}],"merk":"Ich spreche das ABC leise mit.","ohneProbe":"Suche jetzt den Buchstaben A."},"M":{"titel":"Anfang, Mitte, Ende","bausteine":[{"typ":"tabelle","titel":"Das ABC hat drei Teile","kopf":["Teil","Buchstaben"],"fest":1,"zeilen":[["Anfang","A bis H"],["Mitte","I bis P"],["Ende","Q bis Z"]]},{"typ":"liste","titel":"Nr. 1 und 3","zeilen":["Trage die fehlenden Buchstaben ein. Sprich leise mit.","Prüfe: Hast du keinen vergessen?"]}],"merk":"Steht der Buchstabe am Anfang, in der Mitte oder am Ende?","probe":{"typ":"fragen","liste":[{"teile":["Anfang, Mitte oder Ende? D steht am ",{"a":"Anfang","exakt":true},"."],"r":["'Anfang'"],"tipp":"Anfang ist A bis H."},{"teile":["Anfang, Mitte oder Ende? W steht am ",{"a":"Ende","exakt":true},"."],"r":["'Ende'"],"tipp":"Ende ist Q bis Z."},{"teile":["Anfang, Mitte oder Ende? L steht in der ",{"a":"Mitte","exakt":true},"."],"r":["'Mitte'"],"tipp":"Mitte ist I bis P."}]}},"E":{"titel":"Nach dem ersten Buchstaben ordnen","bausteine":[{"typ":"liste","titel":"Schritt für Schritt","zeilen":["1. Färbe den ersten Buchstaben.","2. Welcher kommt im ABC zuerst?","3. Schreibe die Wörter in dieser Reihenfolge auf."]},{"typ":"tabelle","titel":"Beispiel","kopf":["Wörter","Geordnet"],"fest":1,"zeilen":[["Tisch, Lampe, Dose","Dose, Lampe, Tisch"]]}],"merk":"Ich schaue auf den ersten Buchstaben.","probe":{"typ":"fragen","liste":[{"teile":["Was kommt zuerst: Rose oder Gabel? ",{"a":"Gabel","exakt":true}],"r":["'Gabel'"],"tipp":"G kommt vor R."},{"teile":["Was kommt zuerst: Wolke oder Kamm? ",{"a":"Kamm","exakt":true}],"r":["'Kamm'"],"tipp":"K kommt vor W."},{"teile":["Was kommt zuerst: Pinsel oder Fuchs? ",{"a":"Fuchs","exakt":true}],"r":["'Fuchs'"],"tipp":"F kommt vor P."}]}},"Z":{"titel":"Nach dem zweiten und dritten Buchstaben","bausteine":[{"typ":"liste","titel":"Schritt für Schritt","zeilen":["1. Der erste Buchstabe ist gleich? Schau auf den zweiten.","2. Ist der auch gleich? Schau auf den dritten.","3. Färbe den Buchstaben, der entscheidet. Nummeriere."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Wörter","Geordnet"],"fest":1,"zeilen":[["Hut, Hand, Herz","Hand, Herz, Hut"],["Tasse, Tafel, Tanne","Tafel, Tanne, Tasse"]]}],"merk":"Ist der erste Buchstabe gleich, schaue ich auf den zweiten.","probe":{"typ":"fragen","liste":[{"teile":["Was kommt zuerst: Lupe oder Lampe? ",{"a":"Lampe","exakt":true}],"r":["'Lampe'"],"tipp":"Schau auf den zweiten Buchstaben: a oder u?"},{"teile":["Was kommt zuerst: Rabe oder Rock? ",{"a":"Rabe","exakt":true}],"r":["'Rabe'"],"tipp":"Schau auf den zweiten Buchstaben."},{"teile":["Was kommt zuerst: Kette oder Keks? ",{"a":"Keks","exakt":true}],"r":["'Keks'"],"tipp":"Schau auf den dritten Buchstaben: t oder k?"}]}},"O":{"titel":"Wörter ordnen","bausteine":[{"typ":"liste","titel":"So gehst du vor","zeilen":["Nr. 1: Schau auf den ersten Buchstaben.","Nr. 2: Der erste ist gleich. Schau auf den zweiten.","Nr. 3: Die ersten zwei sind gleich. Schau auf den dritten.","Hake jedes Wort ab, das du geschrieben hast."]}],"merk":"Der erste Buchstabe, der anders ist, entscheidet.","probe":{"typ":"fragen","liste":[{"teile":["Was kommt im ABC zuerst: Hose oder Gabel? ",{"a":"Gabel","exakt":true}],"r":["'Gabel'"],"tipp":"Schau auf den ersten Buchstaben."},{"teile":["Was kommt zuerst: Tasse oder Tanne? ",{"a":"Tanne","exakt":true}],"r":["'Tanne'"],"tipp":"Die ersten zwei sind gleich. Schau auf den dritten."},{"teile":["Was kommt zuerst: Tulpe oder Rose? ",{"a":"Rose","exakt":true}],"r":["'Rose'"],"tipp":"Schau auf den ersten Buchstaben."}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

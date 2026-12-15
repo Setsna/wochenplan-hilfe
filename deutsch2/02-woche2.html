@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Nomen und Mehrzahl · Woche 2</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Nomen und Mehrzahl</h1>
+  <p id="kopfUnter">Deutsch · Klasse 2 · Woche 2</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Nomen und Mehrzahl","woche":2,"aufgaben":{"1":"M","2":"P","3":"P","4":"S","5":"W","6":"D"},"themen":{"M":{"titel":"Einzahl und Mehrzahl","bausteine":[{"typ":"liste","titel":"Schritt für Schritt","zeilen":["1. Sprich: ein …, viele …","2. Schreibe „die“ davor. Die Mehrzahl hat immer den Artikel „die“.","3. Nicht sicher? Schau in die Wörterliste ab S. 110 oder frag deinen Partner.","Nr. 3: Mache die Nomenprobe. Sie steht bei Aufgabe 2."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Einzahl","Mehrzahl"],"fest":1,"zeilen":[["der Stuhl","die Stühle"],["die Tasse","die Tassen"],["das Buch","die Bücher"],["das Fenster","die Fenster"]]},{"typ":"frage","titel":"Und hier?","text":"die Blume: Wie heißt die Mehrzahl?","hinweis":"Sprich: eine Blume, viele …","loesung":"die Blumen"}],"merk":"Die Mehrzahl hat immer den Artikel „die“.","probe":{"typ":"fragen","liste":[{"teile":["der Tag – die ",{"a":"Tage","exakt":true}],"r":["'Tage'"],"tipp":"Sprich: ein Tag, viele …"},{"teile":["die Lampe – die ",{"a":"Lampen","exakt":true}],"r":["'Lampen'"],"tipp":"Sprich: eine Lampe, viele …"},{"teile":["das Schaf – die ",{"a":"Schafe","exakt":true}],"r":["'Schafe'"],"tipp":"Sprich: ein Schaf, viele …"},{"teile":["das Heft – die ",{"a":"Hefte","exakt":true}],"r":["'Hefte'"],"tipp":"Sprich: ein Heft, viele …"}]}},"P":{"titel":"Die Nomenprobe","bausteine":[{"typ":"liste","titel":"Schritt für Schritt","zeilen":["1. Ist es ein Mensch, ein Tier, eine Pflanze oder ein Ding?","2. Passt ein Artikel davor?","3. Gibt es eine Mehrzahl?","Ja? Dann ist es ein Nomen. Du schreibst es groß."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Wort","Nomenprobe","Nomen?"],"fest":1,"zeilen":[["FROSCH","der Frosch – die Frösche","ja"],["HAMMER","der Hammer – die Hämmer","ja"],["SCHÖN","kein Artikel, keine Mehrzahl","nein"]]},{"typ":"frage","titel":"Und hier?","text":"Ist LACHT ein Nomen?","hinweis":"Passt ein Artikel? Gibt es eine Mehrzahl?","loesung":"Nein. Du schreibst es klein: lacht."}],"merk":"Passt ein Artikel? Gibt es eine Mehrzahl? Dann ist es meist ein Nomen.","probe":{"typ":"fragen","liste":[{"teile":["Mache die Nomenprobe. WOLKE: die Wolke – die ",{"a":"Wolken","exakt":true}],"r":["'Wolken'"],"tipp":"Sprich: eine Wolke, viele …"},{"teile":["Schreibe richtig, groß oder klein? Die Wolke ist WEISS. Die Wolke ist ",{"a":"weiß","exakt":true}],"r":["'weiß'"],"tipp":"Passt ein Artikel davor? Nein."},{"teile":["Schreibe richtig: die LAMPE. Die ",{"a":"Lampe","exakt":true}],"r":["'Lampe'"],"tipp":"Mache die Nomenprobe: die Lampe – die Lampen."}]}},"S":{"titel":"Das Mehrzahl-Memory","bausteine":[{"typ":"liste","titel":"Die Spielregel","zeilen":["1. Schneidet alle Karten aus. Legt sie verdeckt auf den Tisch.","2. Dreh zwei Karten um. Lies sie laut.","3. Ein Paar? Dann behältst du es. Kein Paar? Dreh die Karten wieder um.","4. Dann ist dein Partner dran."]},{"typ":"tabelle","titel":"Das ist ein Paar","kopf":["Einzahl","Mehrzahl"],"fest":1,"zeilen":[["der Stuhl","die Stühle"]]}],"merk":"Ein Paar sind Einzahl und Mehrzahl vom gleichen Nomen.","ohneProbe":"Das übst du im Spiel mit deinem Partner."},"W":{"titel":"Sätze über den Schulweg","bausteine":[{"typ":"liste","titel":"Schritt für Schritt","zeilen":["1. Wähle Wörter vom Blatt, die zu deinem Weg passen.","2. Nimm einen Satzanfang.","3. Mach daraus einen ganzen Satz. Er sagt, wer etwas tut."]},{"typ":"tabelle","titel":"Ganzer Satz oder nicht?","kopf":["kein ganzer Satz","ganzer Satz"],"fest":1,"zeilen":[["durch den Park","Ich laufe durch den Park."],["viele Vögel","Ich höre viele Vögel."],["am Kiosk","Am Kiosk kaufe ich Wasser."]]},{"typ":"frage","titel":"Und hier?","text":"„über die Brücke“: Wie wird das ein ganzer Satz?","hinweis":"Beginne so: Ich gehe …","loesung":"Ich gehe über die Brücke."},{"typ":"liste","titel":"Prüfe deinen Satz","zeilen":["Satzanfang groß? Nomen groß?","Satzzeichen am Ende?"]}],"merk":"Ein ganzer Satz sagt, wer etwas tut.","ohneProbe":"Schreibe jetzt deinen ersten Satz auf das Blatt."},"D":{"titel":"Sätze richtig schreiben","bausteine":[{"typ":"liste","titel":"Nr. 1: Wörter","zeilen":["Mache bei jedem Wort die Nomenprobe. Sie steht bei Aufgabe 2."]},{"typ":"liste","titel":"Nr. 2: Sätze","zeilen":["1. Such die Nomen im Satz. Sie sind groß.","2. Der Satzanfang ist auch groß.","3. Alle anderen Wörter schreibst du klein."]},{"typ":"tabelle","titel":"Beispiel","kopf":["So steht es da","So schreibst du es"],"fest":1,"zeilen":[["DIE BIENE FLIEGT ZUR BLUME.","Die Biene fliegt zur Blume."]]}],"merk":"Nomen und Satzanfänge schreibe ich groß.","probe":{"typ":"fragen","liste":[{"teile":["DER FROSCH QUAKT. Schreibe das Nomen richtig: ",{"a":"Frosch","exakt":true}],"r":["'Frosch'"],"tipp":"der Frosch – die Frösche"},{"teile":["DER WAL TAUCHT. Schreibe das letzte Wort richtig: ",{"a":"taucht","exakt":true}],"r":["'taucht'"],"tipp":"Ist es ein Nomen? Passt ein Artikel?"},{"teile":["DORT STEHT EIN STUHL. Schreibe das erste Wort richtig: ",{"a":"Dort","exakt":true}],"r":["'Dort'"],"tipp":"Es ist der Satzanfang."}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

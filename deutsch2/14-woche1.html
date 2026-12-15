@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilfe · Adjektive und mein Buch · Woche 1</title>
+<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+</head>
+<body>
+<header>
+  <h1 id="kopfTitel">Hilfe: Adjektive und mein Buch</h1>
+  <p id="kopfUnter">Deutsch · Klasse 2 · Woche 1</p>
+</header>
+<main>
+  <p class="frage">Bei welcher Aufgabe brauchst du Hilfe? Tippe auf die Nummer aus deinem Wochenplan.</p>
+  <nav id="nummern" aria-label="Aufgaben im Wochenplan"></nav>
+
+  <section id="verweis" class="karte" hidden>
+    <h2 id="verweisTitel" style="margin-top:0"></h2>
+    <p id="verweisText"></p>
+    <div id="verweisKnoepfe" class="knoepfe"></div>
+    <p id="verweisMerk" class="merk" hidden></p>
+  </section>
+
+  <section id="thema" hidden>
+    <h2 id="titel"></h2>
+    <div class="karte">
+      <h3>So geht es</h3>
+      <div id="erklaerung" aria-live="polite"></div>
+      <div class="knoepfe">
+        <button id="weiter" class="haupt">Weiter</button>
+        <button id="vonvorn" class="zweit">Von vorn</button>
+      </div>
+      <p id="merk" class="merk" hidden></p>
+    </div>
+    <div class="karte" id="probe">
+      <h3>Jetzt du!</h3>
+      <div id="probeAufgabe"></div>
+      <p id="meldung" aria-live="polite"></p>
+      <div class="knoepfe">
+        <button id="pruefen" class="haupt">Prüfen</button>
+        <button id="weg" class="zweit" hidden>Zeig mir den Weg</button>
+        <button id="neu" class="zweit">Neue Aufgabe</button>
+      </div>
+    </div>
+    <p id="ohneProbe" class="karte" hidden></p>
+  </section>
+</main>
+<footer>
+  <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
+</footer>
+<script>window.WOCHE = {"klasse":2,"lb":"Adjektive und mein Buch","woche":1,"aufgaben":{"1":"A","2":"W","3":"W","4":"B","5":"P"},"themen":{"A":{"titel":"Adjektive mit Endung","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Adjektive sagen, wie etwas ist.","Steht das Adjektiv vor einem Nomen, bekommt es eine Endung."]},{"typ":"tabelle","titel":"Beispiele","kopf":["ohne Nomen","vor einem Nomen"],"fest":1,"zeilen":[["Der Frosch ist grün.","der grüne Frosch"],["Das Buch ist dick.","ein dickes Buch"],["Der Stift ist neu.","mit einem neuen Stift"]]},{"typ":"liste","titel":"Tipp","zeilen":["Lies den Satz still. Klingt er richtig?","Hake die Adjektive ab, die du schon genommen hast."]}],"merk":"Vor einem Nomen bekommt das Adjektiv eine Endung.","probe":{"typ":"fragen","liste":[{"teile":["Ich trage einen blauen Pulli. Die Endung von „blauen“ heißt: ",{"a":"en","exakt":true}],"r":["'en'"],"tipp":"Was steht nach „blau“?"},{"teile":["Die nette Oma lacht. Die Endung von „nette“ heißt: ",{"a":"e","exakt":true}],"r":["'e'"],"tipp":"Was steht nach „nett“?"},{"teile":["Ich esse ein süßes Brötchen. Die Endung von „süßes“ heißt: ",{"a":"es","exakt":true}],"r":["'es'"],"tipp":"Was steht nach „süß“?"}]}},"W":{"titel":"Adjektive weiterschwingen","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Am Ende klingen g und k fast gleich. Auch b und p, d und t.","Setze ein Nomen dahinter. Dann schwinge weiter."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Ich höre …","weiterschwingen","also"],"fest":1,"zeilen":[["flin…","ein flin-ker Hase","flink"],["hal…","das hal-be Brot","halb"],["frem…","ein frem-des Land","fremd"]]}],"merk":"Ich schwinge das Adjektiv weiter. Dann höre ich den Buchstaben.","probe":{"typ":"fragen","liste":[{"teile":["d oder t? blonde Locken, also: blon",{"a":"d","exakt":true}],"r":["'d'"],"tipp":"Sprich langsam."},{"teile":["b oder p? ein trüber Tag, also: trü",{"a":"b","exakt":true}],"r":["'b'"],"tipp":"Sprich langsam."},{"teile":["g oder k? ein schlanker Baum, also: schlan",{"a":"k","exakt":true}],"r":["'k'"],"tipp":"Sprich langsam."}]}},"B":{"titel":"Mein Buch","bausteine":[{"typ":"tabelle","titel":"Wörter zu Büchern","kopf":["Wort","Das ist …"],"fest":1,"zeilen":[["der Titel","der Name vom Buch"],["der Autor, die Autorin","Diese Person schreibt das Buch."],["der Illustrator, die Illustratorin","Diese Person malt die Bilder."],["der Verlag","Diese Firma macht das Buch."]]},{"typ":"tabelle","titel":"Ein Beispiel","kopf":["Angabe","Beispielbuch"],"fest":1,"zeilen":[["Titel","Pia im Zoo"],["Autorin","Eva Kern"],["Bilder von","Max Roth"],["Verlag","Sonnen-Verlag"]]},{"typ":"liste","titel":"Tipp","zeilen":["Was vorn nicht steht, findest du oft innen auf den ersten Seiten.","Steht etwas nicht im Buch? Mach einen Strich."]}],"merk":"Der Titel ist der Name vom Buch. Die Autorin schreibt, die Illustratorin malt.","ohneProbe":"Schau jetzt vorn auf dein Buch."},"P":{"titel":"Plakat-Vorlagen","bausteine":[{"typ":"liste","titel":"So gehst du vor","zeilen":["Schneide alle Teile aus. Ein schmaler Rand darf bleiben.","Schreibe deinen Namen hinten auf jedes Teil.","Lege alle Teile in dein Fach."]}],"merk":"Auf mein Plakat kommen Titel, Hauptpersonen und meine Meinung.","ohneProbe":"Nimm jetzt deine Schere."}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=23"></script>
+</body>
+</html>

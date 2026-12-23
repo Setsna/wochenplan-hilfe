@@ -56,14 +56,14 @@
     for (i = 0; i < n; i++) {
       var o = Math.floor(a / Math.pow(10, i)) % 10, s = Math.floor(b / Math.pow(10, i)) % 10;
       var hat = i < lb, unten = s + ein, vor = '', t, ziffer, ueb = 0, d;
-      // Ingo, 03.12.2026: Sprechweise wie im Unterricht – „Wie viel fehlen von … bis …?“ (K3 und K4), Übertrag zuerst: „1 + 3 = 4“
+      // Ingo, 03.12.2026: Sprechweise wie im Unterricht, seit 23.12.2026 mit „fehlt“ – „Wie viel fehlt von … bis …?“ (K3 und K4), Übertrag zuerst: „1 + 3 = 4“
       if (ein && hat) vor = '1 + ' + s + ' = ' + unten + '. '; else if (ein) vor = 'Unten steht nur der Übertrag 1. ';
       if (!hat && !ein) { t = 'Unten steht nichts. Schreibe ' + o + '.'; ziffer = o; }
       else if (o >= unten) {
         d = o - unten;
-        if (i === n - 1 && d === 0) { t = 'Wie viel fehlen von ' + unten + ' bis ' + o + '? → 0. Fertig!'; ziffer = ''; }
-        else { t = 'Wie viel fehlen von ' + unten + ' bis ' + o + '? → ' + d; ziffer = d; }
-      } else { d = o + 10 - unten; t = 'Wie viel fehlen von ' + unten + ' bis ' + (o + 10) + '? → ' + d + ' → Übertrag 1'; ziffer = d; ueb = 1; }
+        if (i === n - 1 && d === 0) { t = 'Wie viel fehlt von ' + unten + ' bis ' + o + '? → 0. Fertig!'; ziffer = ''; }
+        else { t = 'Wie viel fehlt von ' + unten + ' bis ' + o + '? → ' + d; ziffer = d; }
+      } else { d = o + 10 - unten; t = 'Wie viel fehlt von ' + unten + ' bis ' + (o + 10) + '? → ' + d + ' → Übertrag 1'; ziffer = d; ueb = 1; }
       ein = ueb;
       schritte.push({ i: i, text: NAMEN[i] + ': ' + vor + t, ziffer: ziffer, ueb: ueb });
     }

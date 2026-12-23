@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilfe · Minus mit Rechenweg · Woche 2</title>
-<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+<link rel="stylesheet" href="../assets/hilfe.css?v=24">
 </head>
 <body>
 <header>
@@ -33,6 +33,12 @@
       </div>
       <p id="merk" class="merk" hidden></p>
     </div>
+    <div class="karte" id="film" hidden>
+      <h3>Film dazu</h3>
+      <p id="filmText"></p>
+      <video id="filmBild" controls playsinline preload="none"></video>
+      <div class="knoepfe"><button id="filmKnopf" class="haupt">Film abspielen</button></div>
+    </div>
     <div class="karte" id="probe">
       <h3>Jetzt du!</h3>
       <div id="probeAufgabe"></div>
@@ -50,6 +56,6 @@
   <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
 </footer>
 <script>window.WOCHE = {"klasse":2,"lb":"Minus mit Rechenweg","woche":2,"aufgaben":{"1":"R","2":"R","3":"Z","4":"U","5":"G","6":"G"},"themen":{"R":{"titel":"Unser Rechenweg","bausteine":[{"typ":"liste","zeilen":["Schreibe die Aufgabe auf. Zieh einen Strich.","Erst minus die Zehner: 68 − 20 = 48","Dann minus die Einer: 48 − 5 = 43","Trage das Ergebnis oben ein: 68 − 25 = 43"],"titel":"68 − 25"}],"merk":"Erst minus die Zehner, dann minus die Einer.","probe":{"typ":"fragen","liste":[{"teile":["58 − 23 = ",{"a":"35"}],"r":["58-23"],"tipp":"Rechne zuerst 58 − 20.","weg":["58 − 20 = 38","38 − 3 = 35"]},{"teile":["86 − 42 = ",{"a":"44"}],"r":["86-42"],"tipp":"Rechne zuerst 86 − 40.","weg":["86 − 40 = 46","46 − 2 = 44"]},{"teile":["99 − 64 = ",{"a":"35"}],"r":["99-64"],"tipp":"Rechne zuerst 99 − 60.","weg":["99 − 60 = 39","39 − 4 = 35"]}]}},"Z":{"titel":"Zurück über den Zehner","bausteine":[{"typ":"bild","datei":"k2-06w2-feld.png","alt":"Hunderterfeld: 62 Felder gelb, die letzten 7 durchgestrichen","unter":"Die Aufgabe heißt 62 − 7."},{"typ":"liste","zeilen":["Erst zurück zum Zehner: 62 − 2 = 60","Von der 7 bleiben noch 5: 60 − 5 = 55"]}],"merk":"Erst zurück zum Zehner, dann weiter.","probe":{"typ":"fragen","liste":[{"teile":["51 − 7 = ",{"a":"44"}],"r":["51-7"],"tipp":"Rechne zuerst zurück zum Zehner.","weg":["51 − 1 = 50","50 − 6 = 44"]},{"teile":["84 − 9 = ",{"a":"75"}],"r":["84-9"],"tipp":"Rechne zuerst zurück zum Zehner.","weg":["84 − 4 = 80","80 − 5 = 75"]},{"teile":["93 − 5 = ",{"a":"88"}],"r":["93-5"],"tipp":"Rechne zuerst zurück zum Zehner.","weg":["93 − 3 = 90","90 − 2 = 88"]}]}},"U":{"titel":"Triffst du genau die Null?","bausteine":[{"typ":"liste","zeilen":["Erst zurück zum Zehner, dann weiter.","62 − 2 = 60 und 60 − 5 = 55. Also 62 − 7 = 55"],"titel":"Nr. 1: Über den Zehner"},{"typ":"liste","zeilen":["60 − 12 = 48","48 − 12 = 36","36 − 12 = 24","24 − 12 = 12","12 − 12 = 0","Ja, genau null!"],"titel":"Nr. 2: Start 60, immer minus 12"}],"merk":"Kannst du nichts mehr wegnehmen und es ist nicht 0? Dann heißt die Antwort nein.","probe":{"typ":"fragen","liste":[{"teile":["Start 80, immer minus 16: 80, 64, ",{"a":"48"},", 32, 16, ",{"a":"0"}],"r":["64-16","16-16"],"tipp":"Rechne immer minus 16.","weg":["64 − 16 = 48","16 − 16 = 0"]},{"teile":["51 − 7 = ",{"a":"44"}],"r":["51-7"],"tipp":"Rechne zuerst zurück zum Zehner.","weg":["51 − 1 = 50","50 − 6 = 44"]},{"teile":["84 − 9 = ",{"a":"75"}],"r":["84-9"],"tipp":"Rechne zuerst zurück zum Zehner.","weg":["84 − 4 = 80","80 − 5 = 75"]}]}},"G":{"titel":"Zwei große Zahlen","bausteine":[{"typ":"liste","zeilen":["Erst minus die Zehner: 91 − 30 = 61","Dann minus die Einer: 61 − 7 = 54","91 − 37 = 54"],"titel":"91 − 37"},{"typ":"liste","zeilen":["62 − 7: Erst zurück zum Zehner, 62 − 2 = 60.","Dann weiter: 60 − 5 = 55"],"titel":"Sind es nur Einer?"}],"merk":"Die erste Zahl bleibt immer ganz stehen.","probe":{"typ":"fragen","liste":[{"teile":["92 − 26 = ",{"a":"66"}],"r":["92-26"],"tipp":"Rechne zuerst 92 − 20.","weg":["92 − 20 = 72","72 − 6 = 66"]},{"teile":["72 − 35 = ",{"a":"37"}],"r":["72-35"],"tipp":"Rechne zuerst 72 − 30.","weg":["72 − 30 = 42","42 − 5 = 37"]},{"teile":["62 − 48 = ",{"a":"14"}],"r":["62-48"],"tipp":"Rechne zuerst 62 − 40.","weg":["62 − 40 = 22","22 − 8 = 14"]}]}},"S":{"titel":"Schritt für Schritt minus","text":"Welche Nummer machst du?","verweis":[{"thema":"Z","knopf":"Nr. 1 und Nr. 3: Zurück über den Zehner"},{"thema":"R","knopf":"Nr. 2: Unser Rechenweg"}]},"F":{"titel":"Rechen-Forscher minus","bausteine":[{"typ":"liste","zeilen":["Nimm die Zahl links und die Zahl oben.","Links 64, oben 5: 64 − 5 = 59","Links 64, oben 9: 64 − 9 = 55"],"titel":"Rechentafel"},{"typ":"liste","zeilen":["Rechne jedes Feld nach.","Ist ein Ergebnis anders? Dann ist da der Fehler."],"titel":"Fehler finden"},{"typ":"liste","zeilen":["91 − 37: Erst 91 − 30 = 61, dann 61 − 7 = 54"],"titel":"Ganzer Rechenweg"}],"merk":"Immer die Zahl links minus die Zahl oben.","probe":{"typ":"fragen","liste":[{"teile":["Links 66, oben 9. Ins Feld kommt ",{"a":"57"}],"r":["66-9"],"tipp":"Rechne minus.","weg":["66 − 9 = 57"]},{"teile":["Links 82, oben 7. Ins Feld kommt ",{"a":"75"}],"r":["82-7"],"tipp":"Rechne minus.","weg":["82 − 7 = 75"]},{"teile":["92 − 26 = ",{"a":"66"}],"r":["92-26"],"tipp":"Rechne zuerst 92 − 20.","weg":["92 − 20 = 72","72 − 6 = 66"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"S"}}};</script>
-<script src="../assets/hilfe.js?v=23"></script>
+<script src="../assets/hilfe.js?v=24"></script>
 </body>
 </html>

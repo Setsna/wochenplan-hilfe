@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilfe · Kurz, lang und ie · Woche 1</title>
-<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+<link rel="stylesheet" href="../assets/hilfe.css?v=24">
 </head>
 <body>
 <header>
@@ -33,6 +33,12 @@
       </div>
       <p id="merk" class="merk" hidden></p>
     </div>
+    <div class="karte" id="film" hidden>
+      <h3>Film dazu</h3>
+      <p id="filmText"></p>
+      <video id="filmBild" controls playsinline preload="none"></video>
+      <div class="knoepfe"><button id="filmKnopf" class="haupt">Film abspielen</button></div>
+    </div>
     <div class="karte" id="probe">
       <h3>Jetzt du!</h3>
       <div id="probeAufgabe"></div>
@@ -50,6 +56,6 @@
   <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
 </footer>
 <script>window.WOCHE = {"klasse":2,"lb":"Kurz, lang und ie","woche":1,"aufgaben":{"1":"K","2":"S","3":"I","4":"R","5":"S","6":"B"},"themen":{"K":{"titel":"Kurz oder lang?","bausteine":[{"typ":"tabelle","titel":"So hörst du es","kopf":["Selbstlaut","Zeichen","Bewegung"],"fest":1,"zeilen":[["kurz","Punkt ·","wie ein Fingertipp"],["lang","Strich –","wie ein Gummiband"]]},{"typ":"liste","titel":"Schritt für Schritt","zeilen":["1. Schwinge das Wort. Setze Silbenbögen.","2. Färbe den Selbstlaut in der ersten Silbe.","3. Sprich langsam: kurz oder lang? Setze Punkt oder Strich.","4. Schreibe die Wörter geordnet ins Schreibheft."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Wort","Selbstlaut"],"fest":1,"zeilen":[["Kat-ze","a kurz"],["Ha-se","a lang"],["Kis-sen","i kurz"],["Mie-te","i lang"]]}],"merk":"Selbstlaute klingen kurz oder lang.","probe":{"typ":"fragen","liste":[{"teile":["kurz oder lang? Das o in „Ofen“ ist ",{"a":"lang","exakt":true},"."],"r":["'lang'"],"tipp":"Sprich langsam: Ooofen."},{"teile":["kurz oder lang? Das u in „Suppe“ ist ",{"a":"kurz","exakt":true},"."],"r":["'kurz'"],"tipp":"Tippe oder ziehe."},{"teile":["kurz oder lang? Das erste e in „Esel“ ist ",{"a":"lang","exakt":true},"."],"r":["'lang'"],"tipp":"Sprich langsam."}]}},"S":{"titel":"Ein Wort passt nicht","bausteine":[{"typ":"liste","titel":"Schritt für Schritt","zeilen":["1. Schau auf den Kasten vorn: Strich heißt lang, Punkt heißt kurz.","2. Sprich jedes Wort der Reihe langsam.","3. Ein Wort klingt anders. Streiche es.","4. Schreibe die drei passenden Wörter ins Schreibheft."]},{"typ":"tabelle","titel":"Beispiel: langes i","kopf":["Wort","passt?"],"fest":1,"zeilen":[["Klavier","ja, lang"],["Kissen","nein, kurz: streichen"]]}],"merk":"Ich spreche jedes Wort langsam und höre genau.","ohneProbe":"Schau jetzt auf den Kasten vorn in der ersten Reihe."},"I":{"titel":"Wörter mit ie","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Klingt das i in einem Wort lang, schreibst du meist ie.","Meist heißt: nicht immer. Es gibt Ausnahmen, zum Beispiel Igel."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Wort","i klingt"],"fest":1,"zeilen":[["Klavier","lang: ie"],["Kissen","kurz: i"]]},{"typ":"liste","titel":"Nr. 2 und 3","zeilen":["Lies den ganzen Satz. Welches Wort passt?","Nr. 3: Lest die Sätze zu zweit, erst langsam, dann schnell."]}],"merk":"Klingt das i lang, schreibe ich meist ie.","probe":{"typ":"fragen","liste":[{"teile":["i oder ie? Unter den Lippen ist das K",{"a":"i","exakt":true},"nn."],"r":["'i'"],"tipp":"Klingt das i lang?"},{"teile":["i oder ie? Ich w",{"a":"i","exakt":true},"ll rennen."],"r":["'i'"],"tipp":"Klingt das i lang?"},{"teile":["i oder ie? Kein Streit, sondern Fr",{"a":"ie","exakt":true},"den."],"r":["'ie'"],"tipp":"Klingt das i lang?"}]}},"R":{"titel":"Reimwörter mit ie","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Reimwörter klingen am Ende gleich.","Oft schreibst du das Ende auch gleich: der Reimbaustein.","Nur der Anfang ändert sich. Umrahme den Reimbaustein."]},{"typ":"tabelle","titel":"Beispiel","kopf":["Wort","Reimwort"],"fest":1,"zeilen":[["Kiel","Stiel"]]}],"merk":"Reimwörter haben oft den gleichen Reimbaustein.","probe":{"typ":"fragen","liste":[{"teile":["Der Reimbaustein von Miete und Niete heißt ",{"a":"iete","exakt":true},"."],"r":["'iete'"],"tipp":"Was ist am Ende gleich?"},{"teile":["Der Reimbaustein von Bier und Klavier heißt ",{"a":"ier","exakt":true},"."],"r":["'ier'"],"tipp":"Was ist am Ende gleich?"}]}},"B":{"titel":"i oder ie?","bausteine":[{"typ":"liste","titel":"Schritt für Schritt","zeilen":["1. Lies den Tipp. Welches Wort ist gemeint?","2. Sprich das Wort langsam: Ist das i kurz oder lang?","3. Kurz: i. Lang: ie.","4. Schreibe das Wort in die richtige Spalte."]}],"merk":"Kurzes i: i. Langes i: meist ie.","probe":{"typ":"fragen","liste":[{"teile":["i oder ie? die M",{"a":"ie","exakt":true},"te"],"r":["'ie'"],"tipp":"Sprich langsam: kurz oder lang?"},{"teile":["i oder ie? die K",{"a":"i","exakt":true},"ste"],"r":["'i'"],"tipp":"Sprich langsam: kurz oder lang?"},{"teile":["i oder ie? der St",{"a":"i","exakt":true},"ft"],"r":["'i'"],"tipp":"Sprich langsam: kurz oder lang?"}]}}},"fach":"Deutsch"};</script>
-<script src="../assets/hilfe.js?v=23"></script>
+<script src="../assets/hilfe.js?v=24"></script>
 </body>
 </html>

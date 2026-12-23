@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilfe · Selbstlaute, Mitlaute, Umlaute · Woche 1</title>
-<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+<link rel="stylesheet" href="../assets/hilfe.css?v=24">
 </head>
 <body>
 <header>
@@ -33,6 +33,12 @@
       </div>
       <p id="merk" class="merk" hidden></p>
     </div>
+    <div class="karte" id="film" hidden>
+      <h3>Film dazu</h3>
+      <p id="filmText"></p>
+      <video id="filmBild" controls playsinline preload="none"></video>
+      <div class="knoepfe"><button id="filmKnopf" class="haupt">Film abspielen</button></div>
+    </div>
     <div class="karte" id="probe">
       <h3>Jetzt du!</h3>
       <div id="probeAufgabe"></div>
@@ -50,6 +56,6 @@
   <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
 </footer>
 <script>window.WOCHE = {"klasse":2,"lb":"Selbstlaute, Mitlaute, Umlaute","woche":1,"aufgaben":{"1":"S","2":"U","3":"M","4":"I","5":"M","6":"L"},"themen":{"S":{"titel":"Selbstlaute und Mitlaute","bausteine":[{"typ":"liste","titel":"Selbstlaute","zeilen":["A, E, I, O, U sind die Königsbuchstaben. Bei ihnen klingt nur der Laut selbst."]},{"typ":"liste","titel":"Mitlaute","zeilen":["Alle anderen Buchstaben sind Mitlaute. Bei ihnen klingt ein Selbstlaut mit: be, ef, ka."]},{"typ":"liste","titel":"Nr. 4 und 5","zeilen":["Färbe die Mitlaute grün. Es sind 21.","Schreibe erst die 5 Selbstlaute, dann die Mitlaute nach dem ABC."]}],"merk":"A, E, I, O, U sind Selbstlaute. Alle anderen Buchstaben sind Mitlaute.","probe":{"typ":"fragen","liste":[{"teile":["Selbstlaut oder Mitlaut? Der Buchstabe M ist ein ",{"a":"Mitlaut","exakt":true},"."],"r":["'Mitlaut'"],"tipp":"Sprich: em. Hörst du das e?"},{"teile":["Selbstlaut oder Mitlaut? Der Buchstabe O ist ein ",{"a":"Selbstlaut","exakt":true},"."],"r":["'Selbstlaut'"],"tipp":"A, E, I, O, U"},{"teile":["Selbstlaut oder Mitlaut? Der Buchstabe R ist ein ",{"a":"Mitlaut","exakt":true},"."],"r":["'Mitlaut'"],"tipp":"Sprich: er. Hörst du das e?"}]}},"U":{"titel":"Umlaute","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Ä, Ö und Ü heißen Umlaute. Sie haben zwei Punkte.","Sprich deutlich: Mutter oder Mütter?"]},{"typ":"tabelle","titel":"Beispiele","kopf":["Umlaut","Wort"],"fest":1,"zeilen":[["ä","Mädchen"],["ö","König"],["ü","grün"]]},{"typ":"liste","titel":"Nr. 2 und 3","zeilen":["Suche die Wörter mit Umlaut im Text. Schreibe sie in die richtige Zeile.","Sprich das Wort zum Bild. Welchen Umlaut hörst du?"]}],"merk":"Ä, Ö und Ü heißen Umlaute.","probe":{"typ":"fragen","liste":[{"teile":["ä, ö oder ü? Sie fliegt am Meer: die M",{"a":"ö","exakt":true},"we"],"r":["'ö'"],"tipp":"Sprich langsam."},{"teile":["ä, ö oder ü? Ich will schlafen, ich bin m",{"a":"ü","exakt":true},"de."],"r":["'ü'"],"tipp":"Sprich langsam."},{"teile":["ä, ö oder ü? Ich putze mir die Z",{"a":"ä","exakt":true},"hne."],"r":["'ä'"],"tipp":"Sprich langsam."}]}},"M":{"titel":"Mehrzahl mit Umlaut","bausteine":[{"typ":"tabelle","titel":"Aus a, o, u wird oft ä, ö, ü","kopf":["Einzahl","Mehrzahl"],"fest":1,"zeilen":[["der Schrank","die Schränke"],["der Sohn","die Söhne"],["die Kuh","die Kühe"]]},{"typ":"liste","titel":"So geht es","zeilen":["Sprich mit Artikel: der Schrank, die Schränke.","Färbe a, o, u gelb und ä, ö, ü grün."]}],"merk":"In der Mehrzahl wird aus a, o, u oft ä, ö, ü.","probe":{"typ":"fragen","liste":[{"teile":["Mehrzahl: der Saft, die ",{"a":"Säfte","exakt":true}],"r":["'Säfte'"],"tipp":"Aus a wird ä."},{"teile":["Mehrzahl: der Bach, die ",{"a":"Bäche","exakt":true}],"r":["'Bäche'"],"tipp":"Aus a wird ä."},{"teile":["Mehrzahl: die Wurst, die ",{"a":"Würste","exakt":true}],"r":["'Würste'"],"tipp":"Aus u wird ü."}]}},"I":{"titel":"ü, ö oder i?","bausteine":[{"typ":"liste","titel":"Hör genau","zeilen":["Bei i und e ist dein Mund breit.","Bei ü und ö ist dein Mund rund."]},{"typ":"tabelle","titel":"Beispiele","kopf":["breit","rund"],"fest":1,"zeilen":[["Biene","Bühne"],["Kiste","Küste"],["lesen","lösen"]]},{"typ":"liste","titel":"Nr. 2","zeilen":["Schau auf den Buchstaben im Kasten. In jeder Reihe passt ein Wort nicht. Streiche es."]}],"merk":"Erst spreche ich deutlich, dann schreibe ich.","probe":{"typ":"fragen","liste":[{"teile":["ü, ö oder i? die H",{"a":"ü","exakt":true},"tte"],"r":["'ü'"],"tipp":"Ist dein Mund rund oder breit?"},{"teile":["ü, ö oder i? die Fl",{"a":"ö","exakt":true},"te"],"r":["'ö'"],"tipp":"Ist dein Mund rund oder breit?"},{"teile":["ü, ö oder i? das K",{"a":"i","exakt":true},"ssen"],"r":["'i'"],"tipp":"Ist dein Mund rund oder breit?"}]}},"L":{"titel":"Laute am Wortanfang","bausteine":[{"typ":"liste","titel":"Schritt für Schritt","zeilen":["1. Lies das Wort. Schau auf den ersten Buchstaben.","2. A, E, I, O, U: Selbstlaut. Ä, Ö, Ü: Umlaut. Alle anderen: Mitlaut.","3. Schreibe das Wort in die richtige Spalte."]},{"typ":"liste","titel":"Nr. 2","zeilen":["Suche Wörter mit ä, ö oder ü. Nomen schreibst du groß."]}],"merk":"A, E, I, O, U sind Selbstlaute, Ä, Ö, Ü sind Umlaute.","ohneProbe":"Lies jetzt das erste Wort."}},"fach":"Deutsch"};</script>
-<script src="../assets/hilfe.js?v=23"></script>
+<script src="../assets/hilfe.js?v=24"></script>
 </body>
 </html>

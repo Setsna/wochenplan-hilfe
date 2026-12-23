@@ -68,6 +68,9 @@ ul.b-liste li { padding:10px 14px; border-radius:10px; margin-bottom:8px; backgr
 .neu { background-color:var(--feld) !important; }
 .b-tabelle tr.neu td { background:var(--feld); }
 
+/* Film zum Thema: zusätzlich zur Erklärung, lädt erst beim Antippen */
+#film video { display:block; width:100%; aspect-ratio:16/9; margin-top:10px; border-radius:12px; background:var(--hell); }
+
 /* Knöpfe, Merkkasten, Probeaufgabe */
 .knoepfe { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
 button.haupt, button.zweit { min-height:56px; padding:0 26px; font-size:22px; font-weight:bold; border-radius:14px; font-family:inherit; }

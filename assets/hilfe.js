@@ -659,10 +659,26 @@
     erklaere(bausteine, ''); $('titel').scrollIntoView({ behavior: 'smooth' });
   }
 
+  // ---------- Film zum Thema (23.12.2026): kommt zur Erklärung dazu, ersetzt sie nie ----------
+  // Lädt erst, wenn das Kind auf Abspielen tippt (preload=none), und hält an, sobald ein anderes Thema aufgeht.
+  function filmZeigen(f) {
+    var v = $('filmBild'), k = $('filmKnopf'); if (!v) return;
+    if (v.pause) v.pause();
+    $('film').hidden = !f; if (!f) return;
+    var pfad = '../assets/filme/' + f.datei;
+    if (v.getAttribute('src') !== pfad + '.mp4') { v.setAttribute('poster', pfad + '.jpg'); v.setAttribute('src', pfad + '.mp4'); }
+    v.setAttribute('aria-label', 'Film: ' + f.titel);
+    $('filmText').textContent = '„' + f.titel + '“, ' + f.dauer + '. Setz Kopfhörer auf.';
+    k.textContent = 'Film abspielen';
+    v.onplay = function () { k.textContent = 'Anhalten'; }; v.onpause = function () { k.textContent = 'Film abspielen'; };
+    k.onclick = function () { if (v.paused) v.play(); else v.pause(); };
+  }
+
   // ---------- Themen und Nummern ----------
   function oeffne(key, ueberschrift) {
     thema = W.themen[key];
     var verweis = !!thema.verweis;
+    filmZeigen(verweis ? null : thema.film);
     $('verweis').hidden = !verweis; $('thema').hidden = verweis;
     if (verweis) {
       $('verweisTitel').textContent = ueberschrift; $('verweisText').textContent = thema.text;
@@ -681,6 +697,7 @@
   $('kopfUnter').textContent = (W.fach || 'Mathe') + ' · Klasse ' + W.klasse + ' · Woche ' + W.woche;
   // Nummern-Knöpfe. zuordnung = Plan-Nummer -> Thema
   function baueNummern(zuordnung) {
+    filmZeigen(null);
     $('nummern').innerHTML = ''; $('verweis').hidden = true; $('thema').hidden = true;
     Object.keys(zuordnung).forEach(function (nr) {
       var b = h('button', { 'aria-pressed': 'false', 'aria-label': 'Aufgabe ' + nr, text: nr });

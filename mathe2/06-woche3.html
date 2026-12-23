@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilfe · Umkehraufgaben · Woche 3</title>
-<link rel="stylesheet" href="../assets/hilfe.css?v=23">
+<link rel="stylesheet" href="../assets/hilfe.css?v=24">
 </head>
 <body>
 <header>
@@ -33,6 +33,12 @@
       </div>
       <p id="merk" class="merk" hidden></p>
     </div>
+    <div class="karte" id="film" hidden>
+      <h3>Film dazu</h3>
+      <p id="filmText"></p>
+      <video id="filmBild" controls playsinline preload="none"></video>
+      <div class="knoepfe"><button id="filmKnopf" class="haupt">Film abspielen</button></div>
+    </div>
     <div class="karte" id="probe">
       <h3>Jetzt du!</h3>
       <div id="probeAufgabe"></div>
@@ -50,6 +56,6 @@
   <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
 </footer>
 <script>window.WOCHE = {"klasse":2,"lb":"Umkehraufgaben","woche":3,"aufgaben":{"1":"U","2":"U","3":"P","4":"R","5":"R","6":"U"},"themen":{"U":{"titel":"Aufgabe und Umkehraufgabe","bausteine":[{"typ":"liste","zeilen":["Aus plus wird minus.","Fang mit dem Ergebnis an: 36 − 5 = 31","Du bist wieder am Anfang."],"titel":"31 + 5 = 36"},{"typ":"liste","zeilen":["Aus minus wird plus.","Fang mit dem Ergebnis an: 55 + 7 = 62"],"titel":"62 − 7 = 55"}],"merk":"Die Umkehraufgabe fängt mit dem Ergebnis an.","probe":{"typ":"fragen","liste":[{"teile":["42 + 6 = 48. Die Umkehraufgabe: ",{"a":"48"}," − ",{"a":"6"}," = ",{"a":"42"}],"r":["48","6","48-6"],"tipp":"Fang mit dem Ergebnis an.","weg":["48 − 6 = 42"]},{"teile":["84 + 7 = 91. Die Umkehraufgabe: ",{"a":"91"}," − ",{"a":"7"}," = ",{"a":"84"}],"r":["91","7","91-7"],"tipp":"Fang mit dem Ergebnis an.","weg":["91 − 7 = 84"]},{"teile":["57 − 4 = 53. Die Umkehraufgabe: ",{"a":"53"}," + ",{"a":"4"}," = ",{"a":"57"}],"r":["53","4","53+4"],"tipp":"Fang mit dem Ergebnis an.","weg":["53 + 4 = 57"]}]}},"P":{"titel":"Richtig oder falsch?","bausteine":[{"typ":"liste","zeilen":["Prüfe mit der Umkehraufgabe: 81 + 5 = 86","86 ist nicht 87. Also falsch.","Richtig ist 87 − 5 = 82."],"titel":"Stimmt 87 − 5 = 81?"}],"merk":"Kommt die erste Zahl heraus, ist alles richtig.","probe":{"typ":"fragen","liste":[{"teile":["49 − 6 = 43. Prüfe: 43 + 6 = ",{"a":"49"}],"r":["43+6"],"tipp":"Rechne plus.","weg":["43 + 6 = 49","Das ist die 49. Also richtig!"]},{"teile":["61 − 8 = 54. Prüfe: 54 + 8 = ",{"a":"62"}],"r":["54+8"],"tipp":"Rechne plus.","weg":["54 + 8 = 62","Das ist nicht die 61. Also falsch!"]},{"teile":["92 − 5 = 87. Prüfe: 87 + 5 = ",{"a":"92"}],"r":["87+5"],"tipp":"Rechne plus.","weg":["87 + 5 = 92","Das ist die 92. Also richtig!"]}]}},"R":{"titel":"Rechnen und prüfen","bausteine":[{"typ":"liste","zeilen":["Rechnen: 64 − 20 = 44, dann 44 − 7 = 37. Also 64 − 27 = 37","Prüfen: 37 + 20 = 57, dann 57 + 7 = 64","Die 64 kommt heraus. Richtig!"],"titel":"Minus prüfe ich mit Plus"},{"typ":"liste","zeilen":["Rechnen: 46 + 30 = 76, dann 76 + 7 = 83. Also 46 + 37 = 83","Prüfen: 83 − 30 = 53, dann 53 − 7 = 46","Die 46 kommt heraus. Richtig!"],"titel":"Plus prüfe ich mit Minus"}],"merk":"Rechne eine Aufgabe und prüfe sie gleich. Erst dann kommt die nächste.","probe":{"typ":"fragen","liste":[{"teile":["17 + 66 = 83. Die Umkehraufgabe: ",{"a":"83"}," − ",{"a":"66"}," = ",{"a":"17"}],"r":["83","66","83-66"],"tipp":"Fang mit dem Ergebnis an.","weg":["83 − 66 = 17"]},{"teile":["52 − 34 = 18. Die Umkehraufgabe: ",{"a":"18"}," + ",{"a":"34"}," = ",{"a":"52"}],"r":["18","34","18+34"],"tipp":"Fang mit dem Ergebnis an.","weg":["18 + 34 = 52"]},{"teile":["21 + 49 = 70. Die Umkehraufgabe: ",{"a":"70"}," − ",{"a":"49"}," = ",{"a":"21"}],"r":["70","49","70-49"],"tipp":"Fang mit dem Ergebnis an.","weg":["70 − 49 = 21"]}]}},"S":{"titel":"Umkehraufgaben","text":"Welche Nummer machst du?","verweis":[{"thema":"U","knopf":"Nr. 1 und Nr. 2: Umkehraufgabe"},{"thema":"P","knopf":"Nr. 3: Richtig oder falsch?"}]},"F":{"titel":"Knobel-Forscher","bausteine":[{"typ":"liste","zeilen":["Ein Hund hat 4 Beine, ein Huhn hat 2 Beine.","Fang mit 1 Hund an: 4 Beine. Es fehlen 8 Beine, das sind 4 Hühner.","2 Hunde: 8 Beine. Es fehlen 4 Beine, das sind 2 Hühner.","3 Hunde haben schon 12 Beine. Dann ist kein Huhn da. Das zählt nicht.","Geht es einmal nicht auf? Dann nimm einen Hund mehr."],"titel":"Hunde und Hühner: 12 Beine"}],"merk":"Nimm vom ersten Tier immer eins mehr: 1, 2, 3 und so weiter.","probe":{"typ":"fragen","liste":[{"teile":["1 Hund und Hühner haben zusammen 10 Beine. Es sind ",{"a":"3"}," Hühner."],"r":["3"],"tipp":"Ein Hund hat 4 Beine. Wie viele Beine fehlen?","weg":["10 − 4 = 6 Beine","6 Beine sind 3 Hühner."]},{"teile":["2 Hunde und 4 Hühner haben zusammen ",{"a":"16"}," Beine."],"r":["8+8"],"tipp":"Rechne erst die Beine der Hunde.","weg":["2 Hunde: 8 Beine. 4 Hühner: 8 Beine.","8 + 8 = 16"]},{"teile":["3 Hunde und 4 Hühner haben zusammen ",{"a":"20"}," Beine."],"r":["12+8"],"tipp":"Rechne erst die Beine der Hunde.","weg":["3 Hunde: 12 Beine. 4 Hühner: 8 Beine.","12 + 8 = 20"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"S"}}};</script>
-<script src="../assets/hilfe.js?v=23"></script>
+<script src="../assets/hilfe.js?v=24"></script>
 </body>
 </html>

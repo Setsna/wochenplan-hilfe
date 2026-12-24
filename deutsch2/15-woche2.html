@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilfe · Wortbausteine · Woche 2</title>
-<link rel="stylesheet" href="../assets/hilfe.css?v=25">
+<link rel="stylesheet" href="../assets/hilfe.css?v=27">
 </head>
 <body>
 <header>
@@ -39,6 +39,12 @@
       <video id="filmBild" controls playsinline preload="none"></video>
       <div class="knoepfe"><button id="filmKnopf" class="haupt">Film abspielen</button></div>
     </div>
+    <div class="karte" id="film2" hidden>
+      <h3>Noch ein Film dazu</h3>
+      <p id="filmText2"></p>
+      <video id="filmBild2" controls playsinline preload="none"></video>
+      <div class="knoepfe"><button id="filmKnopf2" class="haupt">Film abspielen</button></div>
+    </div>
     <div class="karte" id="probe">
       <h3>Jetzt du!</h3>
       <div id="probeAufgabe"></div>
@@ -55,7 +61,7 @@
 <footer>
   <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
 </footer>
-<script>window.WOCHE = {"klasse":2,"lb":"Wortbausteine","woche":2,"aufgaben":{"1":"Z","2":"Z","3":"F","4":"F","5":"Z"},"themen":{"Z":{"titel":"Zusammengesetzte Nomen","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Zwei Nomen werden ein neues Nomen. Nur der Anfang ist groß.","Der Artikel kommt vom zweiten Nomen."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Nomen 1","Nomen 2","neues Nomen"],"fest":1,"zeilen":[["der Zucker","die Dose","die Zuckerdose"],["der Tee","der Löffel","der Teelöffel"],["das Auto","der Reifen","der Autoreifen"]]},{"typ":"liste","titel":"Kein Buchstabe geht verloren","zeilen":["der Bus + die Spur: die Busspur. Beide s bleiben stehen."]},{"typ":"liste","titel":"Auf dem Blatt","zeilen":["Nr. 2 ist eine Wortfamilie. Hilfe dazu findest du bei Aufgabe 3 und 4."]}],"merk":"Der Artikel kommt vom zweiten Nomen.","probe":{"typ":"fragen","liste":[{"teile":["der Garten + der Zaun: ",{"a":"der","exakt":true}," Gartenzaun"],"r":["'der'"],"tipp":"Welches Nomen steht hinten?"},{"teile":["das Fenster + die Bank: ",{"a":"die","exakt":true}," Fensterbank"],"r":["'die'"],"tipp":"Welches Nomen steht hinten?"},{"teile":["der Schrank + das Fach: ",{"a":"das","exakt":true}," Schrankfach"],"r":["'das'"],"tipp":"Welches Nomen steht hinten?"}]},"film":{"datei":"nomen","titel":"Zwei Nomen werden eins","dauer":"etwa 1 Minute"}},"F":{"titel":"Wortfamilien","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Wörter einer Wortfamilie haben den gleichen Wortstamm.","Es können Nomen, Verben und Adjektive sein."]},{"typ":"tabelle","titel":"Beispiel: Familie Ruhe","kopf":["Wort","Wortart"],"fest":1,"zeilen":[["die Ruhe","Nomen"],["ausruhen","Verb"],["ruhig","Adjektiv"]]},{"typ":"liste","titel":"Tipp","zeilen":["Klingt ein Wort nur ähnlich, gehört es nicht dazu. Frag dich: Hat es damit zu tun?","Manchmal wird aus au ein äu."]}],"merk":"Wörter einer Wortfamilie haben den gleichen Wortstamm.","probe":{"typ":"fragen","liste":[{"teile":["Welches Wort gehört zur Familie trinken: Trinkflasche oder Tinte? ",{"a":"Trinkflasche","exakt":true}],"r":["'Trinkflasche'"],"tipp":"Wo steht „trink“?"},{"teile":["Welches Wort gehört zur Familie singen: Singvogel oder Sense? ",{"a":"Singvogel","exakt":true}],"r":["'Singvogel'"],"tipp":"Wo steht „sing“?"},{"teile":["Welches Wort gehört zur Familie lesen: Leser oder Löwe? ",{"a":"Leser","exakt":true}],"r":["'Leser'"],"tipp":"Wo steht „les“?"}]}}},"fach":"Deutsch"};</script>
-<script src="../assets/hilfe.js?v=25"></script>
+<script>window.WOCHE = {"klasse":2,"lb":"Wortbausteine","woche":2,"aufgaben":{"1":"Z","2":"Z","3":"F","4":"F","5":"Z"},"themen":{"Z":{"titel":"Zusammengesetzte Nomen","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Zwei Nomen werden ein neues Nomen. Nur der Anfang ist groß.","Der Artikel kommt vom zweiten Nomen."]},{"typ":"tabelle","titel":"Beispiele","kopf":["Nomen 1","Nomen 2","neues Nomen"],"fest":1,"zeilen":[["der Zucker","die Dose","die Zuckerdose"],["der Tee","der Löffel","der Teelöffel"],["das Auto","der Reifen","der Autoreifen"]]},{"typ":"liste","titel":"Beide Buchstaben bleiben stehen","zeilen":["Treffen sich zwei gleiche Buchstaben, bleiben beide stehen: der Bus + die Spur: die Busspur."]},{"typ":"liste","titel":"Auf dem Blatt","zeilen":["Nr. 2 ist eine Wortfamilie. Hilfe dazu findest du bei Aufgabe 3 und 4."]}],"merk":"Der Artikel kommt vom zweiten Nomen.","probe":{"typ":"fragen","liste":[{"teile":["der Garten + der Zaun: ",{"a":"der","exakt":true}," Gartenzaun"],"r":["'der'"],"tipp":"Welches Nomen steht hinten?"},{"teile":["das Fenster + die Bank: ",{"a":"die","exakt":true}," Fensterbank"],"r":["'die'"],"tipp":"Welches Nomen steht hinten?"},{"teile":["der Schrank + das Fach: ",{"a":"das","exakt":true}," Schrankfach"],"r":["'das'"],"tipp":"Welches Nomen steht hinten?"}]},"film":{"datei":"nomen","titel":"Zwei Nomen werden eins","dauer":"etwa 1 Minute"}},"F":{"titel":"Wortfamilien","bausteine":[{"typ":"liste","titel":"Das ist wichtig","zeilen":["Wörter einer Wortfamilie haben den gleichen Wortstamm.","Es können Nomen, Verben und Adjektive sein."]},{"typ":"tabelle","titel":"Beispiel: Familie Ruhe","kopf":["Wort","Wortart"],"fest":1,"zeilen":[["die Ruhe","Nomen"],["ausruhen","Verb"],["ruhig","Adjektiv"]]},{"typ":"liste","titel":"Tipp","zeilen":["Klingt ein Wort nur ähnlich, gehört es nicht dazu. Frag dich: Hat es damit zu tun?","Manchmal wird aus au ein äu."]}],"merk":"Wörter einer Wortfamilie haben den gleichen Wortstamm.","probe":{"typ":"fragen","liste":[{"teile":["Welches Wort gehört zur Familie trinken: Trinkflasche oder Tinte? ",{"a":"Trinkflasche","exakt":true}],"r":["'Trinkflasche'"],"tipp":"Wo steht „trink“?"},{"teile":["Welches Wort gehört zur Familie singen: Singvogel oder Sense? ",{"a":"Singvogel","exakt":true}],"r":["'Singvogel'"],"tipp":"Wo steht „sing“?"},{"teile":["Welches Wort gehört zur Familie lesen: Leser oder Löwe? ",{"a":"Leser","exakt":true}],"r":["'Leser'"],"tipp":"Wo steht „les“?"}]}}},"fach":"Deutsch"};</script>
+<script src="../assets/hilfe.js?v=27"></script>
 </body>
 </html>

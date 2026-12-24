@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilfe · Einmaleins mit 2, 5 und 10 · Woche 2</title>
-<link rel="stylesheet" href="../assets/hilfe.css?v=25">
+<link rel="stylesheet" href="../assets/hilfe.css?v=27">
 </head>
 <body>
 <header>
@@ -39,6 +39,12 @@
       <video id="filmBild" controls playsinline preload="none"></video>
       <div class="knoepfe"><button id="filmKnopf" class="haupt">Film abspielen</button></div>
     </div>
+    <div class="karte" id="film2" hidden>
+      <h3>Noch ein Film dazu</h3>
+      <p id="filmText2"></p>
+      <video id="filmBild2" controls playsinline preload="none"></video>
+      <div class="knoepfe"><button id="filmKnopf2" class="haupt">Film abspielen</button></div>
+    </div>
     <div class="karte" id="probe">
       <h3>Jetzt du!</h3>
       <div id="probeAufgabe"></div>
@@ -56,6 +62,6 @@
   <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
 </footer>
 <script>window.WOCHE = {"klasse":2,"lb":"Einmaleins mit 2, 5 und 10","woche":2,"aufgaben":{"1":"K","2":"N","3":"N","4":"G","5":"N","6":"E"},"themen":{"K":{"titel":"Kernaufgaben","bausteine":[{"typ":"liste","zeilen":["1 · 4 = 4","Das Doppelte: 2 · 4 = 8","Das Zehnfache: 10 · 4 = 40","Davon die Hälfte: 5 · 4 = 20"],"titel":"Beispiel: mit 4"}],"merk":"Kernaufgaben: 1-mal, 2-mal, 5-mal, 10-mal.","probe":{"typ":"fragen","liste":[{"teile":["10 · 6 = ",{"a":"60"}],"r":["10*6"],"tipp":"Das sind 6 Zehner.","weg":["10 · 6 = 60"]},{"teile":["10 · 6 = 60. Dann ist 5 · 6 = ",{"a":"30"}],"r":["5*6"],"tipp":"Nimm die Hälfte von 60.","weg":["5 · 6 = 30"]},{"teile":["2 · 9 = ",{"a":"18"}],"r":["2*9"],"tipp":"Verdopple die 9.","weg":["9 + 9 = 18"]}]}},"N":{"titel":"Von der Kernaufgabe weiter","bausteine":[{"typ":"liste","zeilen":["Kernaufgabe: 5 · 4 = 20","Eine Reihe mehr: 1 · 4 = 4","20 + 4 = 24, also 6 · 4 = 24"],"titel":"6 · 4"},{"typ":"liste","zeilen":["Kernaufgabe: 10 · 4 = 40","Eine Reihe weniger: 1 · 4 = 4","40 − 4 = 36, also 9 · 4 = 36"],"titel":"9 · 4"},{"typ":"liste","zeilen":["Ich suche in der Reihe mit 4: 4, 8, 12, 16, 20.","Die 20 ist die fünfte Zahl: 5 · 4 = 20"],"titel":"Wie oft?   ? · 4 = 20"}],"merk":"Suche die Kernaufgabe, die am nächsten liegt.","probe":{"typ":"fragen","liste":[{"teile":["5 · 4 = 20 und 2 · 4 = 8. Dann ist 7 · 4 = ",{"a":"28"}],"r":["7*4"],"tipp":"Rechne 20 + 8.","weg":["20 + 8 = 28"]},{"teile":["10 · 4 = 40 und 2 · 4 = 8. Dann ist 8 · 4 = ",{"a":"32"}],"r":["8*4"],"tipp":"Rechne 40 − 8.","weg":["40 − 8 = 32"]},{"teile":["5 · 6 = 30. Eine Reihe mehr: 6 · 6 = ",{"a":"36"}],"r":["6*6"],"tipp":"Es kommen 6 dazu.","weg":["30 + 6 = 36"]},{"teile":[{"a":"4"}," · 4 = 16"],"r":["4"],"tipp":"Suche in der Reihe mit 4: 4, 8, 12, 16.","weg":["4 · 4 = 16"]}]}},"G":{"titel":"Gleiche Ergebnisse","bausteine":[{"typ":"liste","zeilen":["Rechne zuerst die Aufgabe mit 5.","Überlege dann: Wie viele Zehner sind das?","Beispiel mit 4 und 8: 6 · 4 = 24 und 3 · 8 = 24"],"titel":"Nr. 1"},{"typ":"liste","zeilen":["Ein Kind liest die Aufgabe vor.","Das andere Kind sagt das Ergebnis.","Richtig? Dann kommt ein Haken in die Tabelle."],"titel":"Nr. 3"}],"merk":"10 ist das Doppelte von 5.","probe":{"typ":"fragen","liste":[{"teile":["Die Hälfte von 14 ist ",{"a":"7"}],"r":["14/2"],"tipp":"Teile in zwei gleiche Teile.","weg":["7 + 7 = 14"]},{"teile":["Die Hälfte von 12 ist ",{"a":"6"}],"r":["12/2"],"tipp":"Teile in zwei gleiche Teile.","weg":["6 + 6 = 12"]},{"teile":["Das Doppelte von 9 ist ",{"a":"18"}],"r":["9+9"],"tipp":"Rechne plus.","weg":["9 + 9 = 18"]}]}},"E":{"titel":"Mal 1 und mal 0","bausteine":[{"typ":"liste","zeilen":["8 Teller mit je 1 Apfel.","Das sind 8 Äpfel: 8 · 1 = 8"],"titel":"8 · 1"},{"typ":"liste","zeilen":["8 leere Teller.","Da ist kein Apfel: 8 · 0 = 0"],"titel":"8 · 0"},{"typ":"liste","zeilen":["Kein einziger Teller. Da ist auch kein Apfel: 0 · 8 = 0"],"titel":"0 · 8"}],"merk":"Mal 1: Die Zahl bleibt gleich. Mal 0: Es kommt 0 heraus.","probe":{"typ":"fragen","liste":[{"teile":["9 · 1 = ",{"a":"9"}],"r":["9*1"],"tipp":"Die Zahl bleibt gleich.","weg":["9 · 1 = 9"]},{"teile":["9 · 0 = ",{"a":"0"}],"r":["9*0"],"tipp":"9 leere Teller.","weg":["9 · 0 = 0"]},{"teile":["2 · 1 = ",{"a":"2"}],"r":["2*1"],"tipp":"2 Teller mit je 1 Apfel.","weg":["2 · 1 = 2"]}]}},"B":{"titel":"Kernaufgaben helfen","text":"Welche Nummer machst du?","verweis":[{"thema":"N","knopf":"Nr. 1 und Nr. 2: Nachbarn"},{"thema":"K","knopf":"Nr. 3: Kernaufgaben"},{"thema":"E","knopf":"Nr. 4: Mal 1 und mal 0"}]},"F":{"titel":"Reihen-Forscher","bausteine":[{"typ":"liste","zeilen":["10 · 4 = 40 und 2 · 4 = 8","40 + 8 = 48, also 12 · 4 = 48"],"titel":"12 · 4"},{"typ":"liste","zeilen":["Die Aufgabe ist umgedreht: 5 · 4 = 20"],"titel":"Wie oft?   20 = ? · 4"},{"typ":"liste","zeilen":["Ich probiere der Reihe nach: 2 · 12, 3 · 8, 4 · 6.","Die Tauschaufgaben zählen mit, zum Beispiel 8 · 3 und 6 · 4."],"titel":"Malaufgaben zu 24"},{"typ":"liste","zeilen":["Ich probiere mehrere Zahlen aus.","Passt ein Beispiel nicht, ist der Satz falsch."],"titel":"Kann das stimmen?"}],"merk":"Große Aufgaben setze ich aus Kernaufgaben zusammen.","probe":{"typ":"fragen","liste":[{"teile":["10 · 4 = 40 und 1 · 4 = 4. Dann ist 11 · 4 = ",{"a":"44"}],"r":["11*4"],"tipp":"Rechne 40 + 4.","weg":["40 + 4 = 44"]},{"teile":["36 = ",{"a":"9"}," · 4"],"r":["9"],"tipp":"Denk an 10 · 4 = 40.","weg":["9 · 4 = 36"]},{"teile":["10 · 8 = 80 und 2 · 8 = 16. Dann ist 12 · 8 = ",{"a":"96"}],"r":["12*8"],"tipp":"Rechne 80 + 16.","weg":["80 + 16 = 96"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"B"}}};</script>
-<script src="../assets/hilfe.js?v=25"></script>
+<script src="../assets/hilfe.js?v=27"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilfe · Einmaleins mit 3 und 6 · Woche 1</title>
-<link rel="stylesheet" href="../assets/hilfe.css?v=25">
+<link rel="stylesheet" href="../assets/hilfe.css?v=27">
 </head>
 <body>
 <header>
@@ -39,6 +39,12 @@
       <video id="filmBild" controls playsinline preload="none"></video>
       <div class="knoepfe"><button id="filmKnopf" class="haupt">Film abspielen</button></div>
     </div>
+    <div class="karte" id="film2" hidden>
+      <h3>Noch ein Film dazu</h3>
+      <p id="filmText2"></p>
+      <video id="filmBild2" controls playsinline preload="none"></video>
+      <div class="knoepfe"><button id="filmKnopf2" class="haupt">Film abspielen</button></div>
+    </div>
     <div class="karte" id="probe">
       <h3>Jetzt du!</h3>
       <div id="probeAufgabe"></div>
@@ -56,6 +62,6 @@
   <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
 </footer>
 <script>window.WOCHE = {"klasse":2,"lb":"Einmaleins mit 3 und 6","woche":1,"aufgaben":{"1":"N","2":"G","3":"N","4":"V","5":"G","6":"N"},"themen":{"N":{"titel":"Von der Kernaufgabe weiter","bausteine":[{"typ":"liste","zeilen":["2 · 8 = 16 und noch einmal 2 · 8 = 16","16 + 16 = 32, also 4 · 8 = 32"],"titel":"4 · 8"},{"typ":"liste","zeilen":["5 · 8 = 40 und 2 · 8 = 16","40 + 16 = 56, also 7 · 8 = 56"],"titel":"7 · 8"},{"typ":"liste","zeilen":["10 · 8 = 80 und 1 · 8 = 8","80 − 8 = 72, also 9 · 8 = 72"],"titel":"9 · 8"}],"merk":"Überlege zuerst: Brauche ich plus oder minus?","probe":{"typ":"fragen","liste":[{"teile":["5 · 8 = 40 und 1 · 8 = 8. Dann ist 6 · 8 = ",{"a":"48"}],"r":["6*8"],"tipp":"Rechne plus.","weg":["40 + 8 = 48"]},{"teile":["10 · 8 = 80 und 2 · 8 = 16. Dann ist 8 · 8 = ",{"a":"64"}],"r":["8*8"],"tipp":"Rechne minus.","weg":["80 − 16 = 64"]},{"teile":["10 · 4 = 40 und 1 · 4 = 4. Dann ist 9 · 4 = ",{"a":"36"}],"r":["9*4"],"tipp":"Rechne minus.","weg":["40 − 4 = 36"]}]}},"G":{"titel":"Geteilt und Wie oft?","bausteine":[{"typ":"liste","zeilen":["Wie oft passt die 8 in die 24?","3 · 8 = 24","Also 24 : 8 = 3"],"titel":"24 : 8"},{"typ":"liste","zeilen":["0 : 8 = 0, denn 0 · 8 = 0"],"titel":"0 geteilt durch 8"},{"typ":"liste","zeilen":["Auch hier frage ich: Wie oft die 8?","40 = 5 · 8"],"titel":"40 = ? · 8"}],"merk":"Suche in der Malreihe.","probe":{"typ":"fragen","liste":[{"teile":["32 : 8 = ",{"a":"4"}],"r":["32/8"],"tipp":"Wie oft passt die 8 in die 32?","weg":["4 · 8 = 32"]},{"teile":["28 : 4 = ",{"a":"7"}],"r":["28/4"],"tipp":"Wie oft passt die 4 in die 28?","weg":["7 · 4 = 28"]},{"teile":["16 = ",{"a":"4"}," · 4"],"r":["16/4"],"tipp":"Wie oft passt die 4 in die 16?","weg":["4 · 4 = 16"]}]}},"V":{"titel":"Gerecht verteilen","bausteine":[{"typ":"liste","zeilen":["Ich verteile reihum: Jedes Kind bekommt immer eine Karte.","Ich höre auf, wenn keine Karte mehr da ist.","20 : 4 = 5. Jedes Kind bekommt 5 Karten."],"titel":"20 Karten an 4 Kinder"}],"merk":"Gerecht heißt: Alle bekommen gleich viel.","probe":{"typ":"fragen","liste":[{"teile":["16 Karten an 2 Kinder. Jedes Kind bekommt ",{"a":"8"}," Karten."],"r":["16/2"],"tipp":"Teile in 2 gleiche Teile.","weg":["16 : 2 = 8"]},{"teile":["20 Karten an 5 Kinder. Jedes Kind bekommt ",{"a":"4"}," Karten."],"r":["20/5"],"tipp":"Wie oft passt die 5 in die 20?","weg":["20 : 5 = 4"]},{"teile":["30 Karten an 10 Kinder. Jedes Kind bekommt ",{"a":"3"}," Karten."],"r":["30/10"],"tipp":"Wie oft passt die 10 in die 30?","weg":["30 : 10 = 3"]}]}},"D2":{"titel":"Geteilt, auch mit großen Zahlen","bausteine":[{"typ":"liste","zeilen":["Wie oft passt die 8 in die 24?","3 · 8 = 24, also 24 : 8 = 3"],"titel":"24 : 8"},{"typ":"liste","zeilen":["Ich zerlege in 40 und 20.","40 : 4 = 10 und 20 : 4 = 5, zusammen 15"],"titel":"Große Zahlen: 60 : 4"}],"merk":"Große Zahlen zerlege ich in leichte Zahlen.","probe":{"typ":"fragen","liste":[{"teile":["44 : 4 = ",{"a":"11"}],"r":["44/4"],"tipp":"Zerlege in 40 und 4.","weg":["10 + 1 = 11"]},{"teile":["56 : 4 = ",{"a":"14"}],"r":["56/4"],"tipp":"Zerlege in 40 und 16.","weg":["40 : 4 = 10 und 16 : 4 = 4","10 + 4 = 14"]},{"teile":["32 : 8 = ",{"a":"4"}],"r":["32/8"],"tipp":"Wie oft passt die 8 in die 32?","weg":["4 · 8 = 32"]}]}},"B":{"titel":"Reihen mit 3 und 6","text":"Welche Nummer machst du?","verweis":[{"thema":"N","knopf":"Nr. 1 bis Nr. 3: Kernaufgaben"},{"thema":"G","knopf":"Nr. 4: Geteilt mit Mal"}]},"F":{"titel":"Dreier-Sechser-Forscher","bausteine":[{"typ":"liste","zeilen":["10 · 8 = 80 und 2 · 8 = 16","80 + 16 = 96, also 12 · 8 = 96"],"titel":"Aufgaben über 10-mal: 12 · 8"},{"typ":"liste","zeilen":["Ich zerlege in 40 und 20.","40 : 4 = 10 und 20 : 4 = 5, zusammen 15"],"titel":"Große Zahlen teilen: 60 : 4"},{"typ":"liste","zeilen":["Ich probiere der Reihe nach: 2 · 20, 4 · 10, 5 · 8.","Die Tauschaufgaben zählen mit."],"titel":"Malaufgaben zu 40"},{"typ":"liste","zeilen":["2 Kinder bekommen je 20, denn 40 : 2 = 20.","4 Kinder bekommen je 10, 8 Kinder je 5."],"titel":"40 Karten verteilen"}],"merk":"Doppelt so viele Kinder: Jedes bekommt halb so viel.","probe":{"typ":"fragen","liste":[{"teile":["10 · 4 = 40 und 2 · 4 = 8. Dann ist 12 · 4 = ",{"a":"48"}],"r":["12*4"],"tipp":"Rechne plus.","weg":["40 + 8 = 48"]},{"teile":["20 Karten an 10 Kinder. Jedes Kind bekommt ",{"a":"2"}," Karten."],"r":["20/10"],"tipp":"Wie oft passt die 10 in die 20?","weg":["20 : 10 = 2"]},{"teile":["45 = 5 · ",{"a":"9"}],"r":["9"],"tipp":"In welcher Reihe ist 5-mal gleich 45?","weg":["5 · 9 = 45"]}]}}},"figuren":{"delfin":{"2":"D2","6":"F"},"seestern":{"6":"B"}}};</script>
-<script src="../assets/hilfe.js?v=25"></script>
+<script src="../assets/hilfe.js?v=27"></script>
 </body>
 </html>

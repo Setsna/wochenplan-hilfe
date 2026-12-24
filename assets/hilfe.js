@@ -453,7 +453,7 @@
     }
     function feld(id, i) { return h('input', { inputmode: 'numeric', maxlength: 1, autocomplete: 'off', 'aria-label': (id === 'b' ? 'untere Zahl' : 'Ergebnis') + ', ' + NAMEN[n - 1 - i], 'data-f': id + i }); }
     var idx = z(a).map(function (_, i) { return i; });
-    zeile('kopf', '', kopf); zeile('klein z10', '', z(''));
+    zeile('kopf', '', kopf);   // ohne kleine rote 10 über dem Minuenden, wie auf den Folien (Ingo, 24.12.2026)
     zeile('za', '', z(a));
     zeile('zb' + (eingabe && eingabe.b ? ' ein' : ''), '–', eingabe && eingabe.b ? idx.map(function (i) { return feld('b', i); }) : z(b));
     zeile('klein zue strich', '', z(''));
@@ -475,7 +475,7 @@
     r.schritte.forEach(function (s, nr) { schritte.push(function () {
       aus(); ['za', 'zb', 'zs'].forEach(function (k) { g.zelle(k, s.i).classList.add('aktiv'); });
       g.zelle('zs', s.i).textContent = s.ziffer;
-      if (s.ueb) { g.zelle('z10', s.i).textContent = '10'; g.zelle('zue', s.i + 1).textContent = '1'; }
+      if (s.ueb) g.zelle('zue', s.i + 1).textContent = '1';
       sag(bs.schritte && bs.schritte[nr] ? bs.schritte[nr] : s.text);   // eigene Sprechweise der Folie (z. B. Klasse 4)
     }); });
     (bs.schritte_plus || []).forEach(function (t) { schritte.push(function () { aus(); sag(t); }); });
@@ -512,7 +512,7 @@
       sag(bs.schritte && bs.schritte[nr] ? bs.schritte[nr] : s.text);
     }); });
     (bs.schritte || []).slice(r.schritte.length).concat(bs.schritte_plus || []).forEach(function (t) { schritte.push(function () { aus(); sag(t); }); });
-    return { el: h('div', {}, h('p', { text: 'Wir rechnen ' + bs.z.join(' + ') + '.' }), h('div', { klasse: 'reihe' }, g, ol)), schritte: schritte };
+    return { el: h('div', {}, h('p', { text: 'Wir rechnen ' + bs.z.map(pu).join(' + ') + '.' }), h('div', { klasse: 'reihe' }, g, ol)), schritte: schritte };
   };
   BAU.mal = function (bs) {
     var a = bs.a, b = bs.b || bs.f, m = mal(a, b), erg = m.erg;
@@ -578,7 +578,7 @@
         rs.split('').forEach(function (c, j) { setz(x.pos - rs.length + 1 + j, rw + 1, c, 'orange'); });
         if (!letzte) setz(x.pos + 1, rw + 1, x.down, 'rot');
         else if (x.rem) { setz(qx + r.runden.length, 0, 'R', 'rot'); setz(qx + r.runden.length + 1, 0, String(x.rem), 'rot'); }
-        if (letzte && bs.probe !== false) ol.appendChild(h('li', { klasse: 'probe', text: 'Probe: ' + r.q + ' · ' + bs.b + (r.r ? ' + ' + r.r : '') + ' = ' + bs.a }));
+        if (letzte && bs.probe !== false) ol.appendChild(h('li', { klasse: 'probe', text: 'Probe: ' + pu(r.q) + ' · ' + bs.b + (r.r ? ' + ' + r.r : '') + ' = ' + pu(bs.a) }));
       });
       row += 2;
     });
@@ -661,16 +661,21 @@
 
   // ---------- Film zum Thema (23.12.2026): kommt zur Erklärung dazu, ersetzt sie nie ----------
   // Lädt erst, wenn das Kind auf Abspielen tippt (preload=none), und hält an, sobald ein anderes Thema aufgeht.
+  // Ein Thema kann einen Film haben oder eine Liste mit zwei Filmen (24.12.2026).
   function filmZeigen(f) {
-    var v = $('filmBild'), k = $('filmKnopf'); if (!v) return;
+    var L = !f ? [] : f.length === undefined ? [f] : f;
+    filmKarte('', L[0]); filmKarte('2', L[1]);
+  }
+  function filmKarte(nr, f) {
+    var v = $('filmBild' + nr), k = $('filmKnopf' + nr), w = $('filmBild' + (nr ? '' : '2')); if (!v) return;
     if (v.pause) v.pause();
-    $('film').hidden = !f; if (!f) return;
+    $('film' + nr).hidden = !f; if (!f) return;
     var pfad = '../assets/filme/' + f.datei;
     if (v.getAttribute('src') !== pfad + '.mp4') { v.setAttribute('poster', pfad + '.jpg'); v.setAttribute('src', pfad + '.mp4'); }
     v.setAttribute('aria-label', 'Film: ' + f.titel);
-    $('filmText').textContent = '„' + f.titel + '“, ' + f.dauer + '. Setz Kopfhörer auf.';
+    $('filmText' + nr).textContent = '„' + f.titel + '“, ' + f.dauer + '. Setz Kopfhörer auf.';
     k.textContent = 'Film abspielen';
-    v.onplay = function () { k.textContent = 'Anhalten'; }; v.onpause = function () { k.textContent = 'Film abspielen'; };
+    v.onplay = function () { k.textContent = 'Anhalten'; if (w && w.pause) w.pause(); }; v.onpause = function () { k.textContent = 'Film abspielen'; };
     k.onclick = function () { if (v.paused) v.play(); else v.pause(); };
   }
 

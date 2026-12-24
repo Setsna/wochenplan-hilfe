@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilfe · Einmaleins mit 7, Teilen mit Rest · Woche 2</title>
-<link rel="stylesheet" href="../assets/hilfe.css?v=25">
+<link rel="stylesheet" href="../assets/hilfe.css?v=27">
 </head>
 <body>
 <header>
@@ -39,6 +39,12 @@
       <video id="filmBild" controls playsinline preload="none"></video>
       <div class="knoepfe"><button id="filmKnopf" class="haupt">Film abspielen</button></div>
     </div>
+    <div class="karte" id="film2" hidden>
+      <h3>Noch ein Film dazu</h3>
+      <p id="filmText2"></p>
+      <video id="filmBild2" controls playsinline preload="none"></video>
+      <div class="knoepfe"><button id="filmKnopf2" class="haupt">Film abspielen</button></div>
+    </div>
     <div class="karte" id="probe">
       <h3>Jetzt du!</h3>
       <div id="probeAufgabe"></div>
@@ -56,6 +62,6 @@
   <p><b>Brauchst du noch Hilfe?</b> Frag erst deinen Partner. Dann fragst du Herrn Hahn.</p>
 </footer>
 <script>window.WOCHE = {"klasse":2,"lb":"Einmaleins mit 7, Teilen mit Rest","woche":2,"aufgaben":{"1":"N","2":"N","3":"G","4":"R","5":"R","6":"R"},"themen":{"N":{"titel":"Von der Kernaufgabe weiter","bausteine":[{"typ":"liste","zeilen":["2 · 9 = 18 und noch einmal 2 · 9 = 18","18 + 18 = 36, also 4 · 9 = 36"],"titel":"4 · 9"},{"typ":"liste","zeilen":["5 · 9 = 45 und 2 · 9 = 18","45 + 18 = 63, also 7 · 9 = 63"],"titel":"7 · 9"},{"typ":"liste","zeilen":["10 · 9 = 90 und 2 · 9 = 18","90 − 18 = 72, also 8 · 9 = 72"],"titel":"8 · 9"}],"merk":"Überlege zuerst: Brauche ich plus oder minus?","probe":{"typ":"fragen","liste":[{"teile":["5 · 6 = 30 und 2 · 6 = 12. Dann ist 7 · 6 = ",{"a":"42"}],"r":["7*6"],"tipp":"Rechne plus.","weg":["30 + 12 = 42"]},{"teile":["10 · 6 = 60 und 1 · 6 = 6. Dann ist 9 · 6 = ",{"a":"54"}],"r":["9*6"],"tipp":"Rechne minus.","weg":["60 − 6 = 54"]},{"teile":["10 · 9 = 90 und 1 · 9 = 9. Dann ist 9 · 9 = ",{"a":"81"}],"r":["9*9"],"tipp":"Rechne minus.","weg":["90 − 9 = 81"]}]}},"G":{"titel":"Geteilt mit Mal","bausteine":[{"typ":"liste","zeilen":["Wie oft passt die 9 in die 54?","6 · 9 = 54","Also 54 : 9 = 6"],"titel":"54 : 9"}],"merk":"Suche in der Malreihe.","probe":{"typ":"fragen","liste":[{"teile":["24 : 6 = ",{"a":"4"}],"r":["24/6"],"tipp":"Wie oft passt die 6 in die 24?","weg":["4 · 6 = 24"]},{"teile":["45 : 9 = ",{"a":"5"}],"r":["45/9"],"tipp":"Wie oft passt die 9 in die 45?","weg":["5 · 9 = 45"]},{"teile":["48 : 8 = ",{"a":"6"}],"r":["48/8"],"tipp":"Wie oft passt die 8 in die 48?","weg":["6 · 8 = 48"]}]}},"R":{"titel":"Teilen mit Rest","bausteine":[{"typ":"bild","datei":"k2-12w2-rest.png","alt":"13 Punkte, dreimal 4 eingekreist, 1 roter Punkt bleibt übrig","unter":"13 Kinder, immer 4 in eine Gruppe"},{"typ":"liste","zeilen":["Es sind 3 Gruppen. 1 Kind bleibt übrig.","13 : 4 = 3 Rest 1","Ich prüfe: 3 · 4 = 12 und 12 + 1 = 13","Bleibt nichts übrig, ist der Rest 0: 12 : 4 = 3 Rest 0"]}],"merk":"Der Rest ist immer kleiner als eine Gruppe. Bleibt nichts übrig? Dann können alle mitspielen.","probe":{"typ":"fragen","liste":[{"teile":["19 : 6 = ",{"a":"3"}," Rest ",{"a":"1"}],"r":["3","19-18"],"tipp":"Wie oft passt die 6 in die 19?","weg":["3 · 6 = 18 und 18 + 1 = 19"]},{"teile":["22 : 4 = ",{"a":"5"}," Rest ",{"a":"2"}],"r":["5","22-20"],"tipp":"Wie oft passt die 4 in die 22?","weg":["5 · 4 = 20 und 20 + 2 = 22"]},{"teile":["10 : 4 = ",{"a":"2"}," Rest ",{"a":"2"}],"r":["2","10-8"],"tipp":"Wie oft passt die 4 in die 10?","weg":["2 · 4 = 8 und 8 + 2 = 10"]}]}},"B":{"titel":"Reihe mit 7","text":"Welche Nummer machst du?","verweis":[{"thema":"N","knopf":"Nr. 1 und Nr. 2: Kernaufgaben"},{"thema":"G","knopf":"Nr. 3: Geteilt mit Mal"},{"thema":"R","knopf":"Nr. 4: Teilen mit Rest"}]},"F":{"titel":"Rest-Forscher","bausteine":[{"typ":"liste","zeilen":["Ich prüfe mit Mal und rechne den Rest dazu.","13 : 4 = 3 Rest 1, denn 3 · 4 + 1 = 13","Ist der Rest zu groß? Dann passt noch eine Gruppe hinein."],"titel":"Richtig oder falsch?"},{"typ":"liste","zeilen":["Eine Woche hat 7 Tage. 5 Wochen sind 35 Tage.","40 : 7 = 5 Rest 5","Das sind 5 Wochen und 5 Tage."],"titel":"Wochen und Tage: 40 Tage"}],"merk":"R ist die Abkürzung für Rest.","probe":{"typ":"fragen","liste":[{"teile":["5 · 4 + 2 = ",{"a":"22"}],"r":["20+2"],"tipp":"Rechne zuerst 5 · 4.","weg":["20 + 2 = 22"]},{"teile":["26 : 5 = 5 Rest ",{"a":"1"}],"r":["26-25"],"tipp":"5 · 5 = 25. Was fehlt bis 26?","weg":["25 + 1 = 26"]},{"teile":["9 Tage sind 1 Woche und ",{"a":"2"}," Tage."],"r":["9-7"],"tipp":"Eine Woche hat 7 Tage.","weg":["9 − 7 = 2"]}]}}},"figuren":{"delfin":{"6":"F"},"seestern":{"6":"B"}}};</script>
-<script src="../assets/hilfe.js?v=25"></script>
+<script src="../assets/hilfe.js?v=27"></script>
 </body>
 </html>

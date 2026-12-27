@@ -61,7 +61,7 @@
       if (!hat && !ein) { t = 'Unten steht nichts. Schreibe ' + o + '.'; ziffer = o; }
       else if (o >= unten) {
         d = o - unten;
-        if (i === n - 1 && d === 0) { t = 'Wie viel fehlt von ' + unten + ' bis ' + o + '? → 0. Fertig!'; ziffer = ''; }
+        if (i === n - 1 && d === 0) { t = 'Wie viel fehlt von ' + unten + ' bis ' + o + '? → 0. Eine 0 ganz vorn schreibst du nicht. Fertig!'; ziffer = ''; }
         else { t = 'Wie viel fehlt von ' + unten + ' bis ' + o + '? → ' + d; ziffer = d; }
       } else { d = o + 10 - unten; t = 'Wie viel fehlt von ' + unten + ' bis ' + (o + 10) + '? → ' + d + ' → Übertrag 1'; ziffer = d; ueb = 1; }
       ein = ueb;
@@ -133,7 +133,8 @@
     throw new Error('unbekannte Art: ' + art);
   }
 
-  function zufall(p, rnd) {
+  // zuletzt = Aufgabe von eben (nur für fragen): Dieselbe Frage kommt nie zweimal hintereinander, wenn die Liste eine andere hat (27.12.2026)
+  function zufall(p, rnd, zuletzt) {
     rnd = rnd || Math.random;
     var a, b, q, i, u;
     if (p.typ === 'minus' && p.tausend) {                                       // 1000 − b, dreimal Übertrag
@@ -235,6 +236,7 @@
         else { a = zz(p.a); b = zz(p.b); erg = op === '+' ? a + b : op === '−' ? a - b : a * b; }
         if (erg < (p.min === undefined ? 0 : p.min) || (p.max !== undefined && erg > p.max) || a === b) continue;
         if (p.nicht && p.nicht.some(function (x) { return x[0] === a && x[1] === b; })) continue;   // 05.12.2026: Planaufgaben der Woche nicht als Probe
+        if (p.ohneZehnerzahl && a % 10 === 0) continue;                          // 27.12.2026: 60 · 9 gibt es nichts zu zerlegen
         // ohneUebergang (05.12.2026): keine Stelle geht über 9 (plus) bzw. unter 0 (minus), z. B. 257 + 30, nicht 636 + 70
         if (p.ohneUebergang && (op === '+' || op === '−')) {
           var ueb = false;
@@ -246,8 +248,20 @@
         // {zerlegung}/{teilprodukte} (05.12.2026): 134 · 2 = 100 · 2 + 30 · 2 + 4 · 2 = 200 + 60 + 8
         var stz = String(a).split('').map(function (c, k, l) { return Number(c) * Math.pow(10, l.length - 1 - k); }).filter(function (x) { return x; });
         var zerl = stz.map(function (x) { return x + ' · ' + b; }).join(' + '), tprod = stz.map(function (x) { return x * b; }).join(' + ');
-        var fuell = function (s) { return s.replace(/\{zerlegung\}/g, zerl).replace(/\{teilprodukte\}/g, tprod).replace(/\{a\}/g, pu(a)).replace(/\{b\}/g, pu(b)).replace(/\{e\}/g, pu(erg)).replace(/\{r\}/g, rest); };
-        return { art: 'luecken', teile: tl, tipp: p.tipp || '', weg: p.weg ? [{ typ: 'liste', zeilen: p.weg.map(fuell) }] : [] };
+        // {a0}/{e0} (27.12.2026): ohne die Nullen am Ende des Ergebnisses, 2.400 : 4 = 600 → 24 : 4 = 6
+        var nullen = Math.pow(10, /0*$/.exec(String(erg))[0].length); if (!erg) nullen = 1;
+        var fuell = function (s) { return s.replace(/\{a0\}/g, pu(a / nullen)).replace(/\{e0\}/g, pu(erg / nullen)).replace(/\{zerlegung\}/g, zerl).replace(/\{teilprodukte\}/g, tprod).replace(/\{a\}/g, pu(a)).replace(/\{b\}/g, pu(b)).replace(/\{e\}/g, pu(erg)).replace(/\{r\}/g, rest); };
+        // wegArt (27.12.2026, HM4-13): „Zeig mir den Weg“ mit echten Schritten, danach die Zeilen aus weg (z. B. die Probe).
+        // 'schriftlich' = Rechenraster (nur + und −), 'schritte' = zweite Zahl stellenweise: 25.500 + 3.000 = 28.500, dann 28.500 + 400 = 28.900
+        var weg = [], plusMinus = op === '+' || op === '−';
+        if (p.wegArt && !plusMinus) throw new Error('wegArt geht nur mit + und −');
+        if (p.wegArt === 'schriftlich') weg.push(op === '+' ? { typ: 'rechnung', z: [a, b] } : { typ: 'minus', a: a, b: b });
+        if (p.wegArt === 'schritte') {
+          var stand = a, zs = String(b).split('').map(function (c, k, l) { return Number(c) * Math.pow(10, l.length - 1 - k); }).filter(function (x) { return x; });
+          weg.push({ typ: 'liste', zeilen: zs.map(function (x) { var neu = op === '+' ? stand + x : stand - x, t = pu(stand) + ' ' + op + ' ' + pu(x) + ' = ' + pu(neu); stand = neu; return t; }) });
+        }
+        if (p.weg && p.weg.length) weg.push({ typ: 'liste', zeilen: p.weg.map(fuell) });
+        return { art: 'luecken', teile: tl, tipp: p.tipp || '', weg: weg };
       }
       throw new Error('keine Rechenaufgabe gefunden');
     }
@@ -322,7 +336,10 @@
       throw new Error('keine Malprobe gefunden');
     }
     if (p.typ === 'einheiten') return einheiten(p, rnd);
-    if (p.typ === 'fragen') { var f = wahl(rnd, p.liste); return { art: 'luecken', teile: f.teile, tipp: f.tipp || '', weg: f.weg ? [{ typ: 'liste', zeilen: f.weg }] : [], r: f.r }; }
+    if (p.typ === 'fragen') {
+      var eben = zuletzt ? JSON.stringify(zuletzt.teile) : '', andere = p.liste.filter(function (x) { return JSON.stringify(x.teile) !== eben; });
+      var f = wahl(rnd, andere.length ? andere : p.liste); return { art: 'luecken', teile: f.teile, tipp: f.tipp || '', weg: f.weg ? [{ typ: 'liste', zeilen: f.weg }] : [], r: f.r };
+    }
     throw new Error('unbekannte Probe: ' + p.typ);
   }
 
@@ -335,6 +352,9 @@
     if (km) { var nk = km[2].replace(/0+$/, ''); return String(Number(km[1])) + (nk ? ',' + nk : ''); }
     return /^\d+$/.test(s) ? String(Number(s)) : s;
   }
+  // Wort-Antworten wie Endungen und Vorsilben (27.12.2026): „-er“, „–er“ und „ver-“ gelten wie „er“ und „ver“.
+  // Nur wenn die Antwort Buchstaben und keine Ziffern hat. In Mathe zählt jedes Minuszeichen weiter.
+  function ohneStrich(s, soll) { return /[a-zäöüß]/i.test(soll) && !/\d/.test(soll) ? s.replace(/^[\s\-\u2010-\u2015\u2212]+|[\s\-\u2010-\u2015\u2212]+$/g, '') : s; }
   // s = Ergebnisziffern von links, so breit wie das Ergebnis
   function pruefePlus(z, s) {
     var r = plus(z), n = r.stellen, soll = String(r.erg).split(''), st, i;
@@ -350,14 +370,14 @@
   function pruefeLuecken(aufgabe, eingaben) {
     var soll = aufgabe.teile.filter(function (t) { return typeof t === 'object'; }), falsch = [], nurGross = true;
     soll.forEach(function (t, i) {
-      var ein = String(eingaben[i] == null ? '' : eingaben[i]);
+      var ein = ohneStrich(String(eingaben[i] == null ? '' : eingaben[i]), t.a), a = ohneStrich(t.a, t.a);
       if (t.exakt) {   // Deutsch: Groß- und Kleinschreibung zählt
         var e = ein.trim().replace(/\s+/g, ' ');
-        if (e !== t.a) { falsch.push(i); if (e.toLowerCase() !== t.a.toLowerCase()) nurGross = false; }
+        if (e !== a) { falsch.push(i); if (e.toLowerCase() !== a.toLowerCase()) nurGross = false; }
         return;
       }
       if (/:/.test(t.a)) ein = ein.replace(/[.,]/g, ':');                       // 14.30 oder 14,30 gilt als 14:30
-      if (norm(ein) !== norm(t.a)) { falsch.push(i); nurGross = false; }
+      if (norm(ein) !== norm(a)) { falsch.push(i); nurGross = false; }
     });
     // Nur Groß- und Kleinschreibung falsch (Ingo, 30.11.2026): eigene Meldung statt Sach-Tipp
     if (falsch.length && nurGross) return { ok: false, falsch: falsch, text: 'Fast! Achte auf Groß- und Kleinschreibung.' };
@@ -374,6 +394,7 @@
     var soll = zf(a - b);
     for (st = 0; st < n; st++) {
       i = n - 1 - st;
+      if (soll[i] === '' && ein.s[i] === '0') continue;                          // 27.12.2026 (HM3-15): 1000 − 368, eine 0 ganz vorn ist nicht falsch
       if ((ein.s[i] || '') !== soll[i]) {
         var s = r.schritte[st], vorher = st > 0 && r.schritte[st - 1].ueb;
         return { ok: false, falsch: ['s' + i], text: 'Schau dir die ' + NAMEN[st] + ' noch einmal an.' + (s.ueb ? ' Tipp: Oben 10 dazu, unten 1 mehr.' : vorher ? ' Tipp: Denk an die kleine 1.' : '') };
@@ -609,10 +630,20 @@
   }
 
   // ---------- Probeaufgabe ----------
+  // Antwort ist nur <, = oder > (27.12.2026): drei Tasten zum Antippen, auf der iPad-Tastatur liegen die Zeichen erst auf der dritten Ebene
+  function zeichenTasten(feld) {
+    var box = h('div', { klasse: 'knoepfe zeichen', role: 'group', 'aria-label': 'Tippe das Zeichen an' });
+    [['<', 'kleiner als'], ['=', 'gleich'], ['>', 'größer als']].forEach(function (z) {
+      var b = h('button', { klasse: 'zweit', type: 'button', 'aria-label': z[1], text: z[0] });
+      b.onclick = function () { feld.value = z[0]; feld.classList.remove('falsch'); };
+      box.appendChild(b);
+    });
+    return box;
+  }
   function neueProbe() {
     var ziel = $('probeAufgabe'); ziel.innerHTML = ''; versuche = 0;
     $('meldung').textContent = ''; $('meldung').className = ''; $('weg').hidden = true;
-    probe = zufall(thema.probe);
+    probe = zufall(thema.probe, null, probe);
     if (probe.art === 'minus') {
       ziel.appendChild(h('p', { text: 'Rechne: ' + probe.a + ' − ' + probe.b + (probe.schreiben ? '. Schreibe die zweite Zahl selbst darunter.' : '') }));
       probeFeld = minusRaster(probe.a, probe.b, { b: probe.schreiben }); ziel.appendChild(probeFeld);
@@ -620,14 +651,16 @@
       ziel.appendChild(h('p', { text: 'Rechne: ' + probe.z.join(' + ') }));
       probeFeld = plusRaster(probe.z, true); ziel.appendChild(probeFeld);
     } else {
-      var p = h('p', { klasse: 'luecken' }), nr = 0;
+      var p = h('p', { klasse: 'luecken' }), nr = 0, zeichen = [];
       probe.teile.forEach(function (t) {
         if (typeof t === 'string') p.appendChild(h('span', { text: t }));
         else if (/^\d+$/.test(t.a)) p.appendChild(h('input', { inputmode: 'numeric', autocomplete: 'off', size: Math.max(3, t.a.length + 1), 'aria-label': 'Antwort ' + (++nr), 'data-l': nr - 1 }));
+        else if (/^[<=>]$/.test(t.a)) { var zf = h('input', { inputmode: 'none', autocomplete: 'off', maxlength: 1, size: 3, 'aria-label': 'Antwort ' + (++nr), 'data-l': nr - 1 }); p.appendChild(zf); zeichen.push(zf); }
         // Wörter (Deutsch, 29.11.2026): keine Autokorrektur und keine automatische Großschreibung, sonst schreibt das iPad die Antwort für das Kind
         else p.appendChild(h('input', { inputmode: 'text', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', size: Math.max(3, t.a.length + 1), 'aria-label': 'Antwort ' + (++nr), 'data-l': nr - 1 }));
       });
       ziel.appendChild(p); probeFeld = p;
+      zeichen.forEach(function (f) { ziel.appendChild(zeichenTasten(f)); });
     }
   }
   function pruefen() {
